@@ -399,14 +399,14 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
       <div class="db-grid">
         <div class="db-block yellow">
           <div class="db-block-title">📂 CONSTITUER UN DOSSIER</div>
-          <p>Collectez <span class="note">15 preuves sur 23</span> disponibles — emplacements <span class="note">aléatoires à chaque partie</span>.<br>
+          <p>Collectez <span class="note">{{EVID_NEED}} preuves sur {{EV_TOTAL}}</span> disponibles — emplacements <span class="note">aléatoires à chaque partie</span>.<br>
           Preuves cachées dans : <span class="note">pages du darknet</span>, <span class="note">codes sources HTML</span> (Inspecter), <span class="note">fichiers à télécharger</span>.<br>
           Cliquez <span class="note">[ 🔒 SÉCURISER ]</span> pour extraire — un scan se lance automatiquement.<br>
-          Soumettez via l'app <span class="note">📂 Dossier</span> une fois 18 preuves atteintes.</p>
+          Soumettez via l'app <span class="note">📂 Dossier</span> une fois {{EVID_NEED}} preuves atteintes.</p>
         </div>
         <div class="db-block red">
-          <div class="db-block-title">⏱ 30 MINUTES RÉELLES</div>
-          <p>12 heures système = 30 min réelles.<br>
+          <div class="db-block-title">⏱ {{GAME_MIN}} MINUTES RÉELLES</div>
+          <p>12 heures système = {{GAME_MIN}} min réelles. La pause (⏸ / ESPACE) arrête tous les chronomètres.<br>
           Lors de chaque collecte, risque d'<span class="warn">intrusion</span> — un mini-jeu s'ouvre.<br>
           Victoire → preuve sécurisée. Échec → <span class="warn">preuve perdue + une preuve du dossier effacée</span>.</p>
         </div>
@@ -417,20 +417,20 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
     <div class="db-section">
       <div class="db-section-title" style="color:var(--r)">⚠ FAUSSES PREUVES — LISEZ ATTENTIVEMENT</div>
       <div class="db-block red">
-        <div class="db-block-title">~25% DES PREUVES SONT FALSIFIÉES PAR THE CORPORATION</div>
+        <div class="db-block-title">~{{FAKE_PCT}}% DES PREUVES SONT FALSIFIÉES PAR THE CORPORATION</div>
         <p>THE CORPORATION a infiltré le réseau avec de <span class="warn">fausses preuves indétectables à l'œil nu</span>.<br>
         Vous ne verrez <strong style="color:var(--r)">aucun signe visible</strong> qu'une preuve est fausse au moment de la collecter.<br>
         Les fausses preuves et les vraies se ressemblent exactement dans le dossier.<br><br>
-        <strong style="color:var(--y)">Soumettre plus de 2 fausses preuves = DOSSIER REJETÉ = fin de partie.</strong></p>
+        <strong style="color:var(--y)">Soumettre plus de {{MAX_FAKES}} fausses preuves = DOSSIER REJETÉ = fin de partie.</strong></p>
       </div>
       <div class="db-block yellow" style="margin-top:7px">
         <div class="db-block-title">🔬 LE VÉRIFICATEUR EST VOTRE SEUL OUTIL — ACHETEZ-LE EN PRIORITÉ</div>
-        <p>Sans le <span class="warn">🔬 Vérificateur (boutique, 80 💰)</span>, <strong style="color:var(--r)">vous ne pouvez pas savoir</strong> quelle preuve est authentique ou falsifiée.<br><br>
+        <p>Sans le <span class="warn">🔬 Vérificateur (boutique, {{VERIFIER_PRICE}} 💰)</span>, <strong style="color:var(--r)">vous ne pouvez pas savoir</strong> quelle preuve est authentique ou falsifiée.<br><br>
         <strong>Comment ça marche :</strong><br>
         1. Sur une page avec une preuve → bouton <span class="info">🔬 ANALYSER</span> apparaît à côté de SÉCURISER<br>
         2. Ou depuis l'app Dossier → bouton 🔬 sur chaque preuve non analysée<br>
         3. Résultat : <span class="info">✓ AUTHENTIQUE</span> ou <span class="warn">⚠ ANOMALIES DÉTECTÉES</span><br><br>
-        <span class="note">3 utilisations par achat. Rachetable. Priorité absolue dès que vous avez 80 crédits.</span></p>
+        <span class="note">{{VERIFIER_USES}} utilisations par achat. Rachetable. Priorité absolue dès que vous avez {{VERIFIER_PRICE}} crédits.</span></p>
       </div>
     </div>
 
@@ -440,8 +440,8 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
       <div class="db-grid">
         <div class="db-block cyan">
           <div class="db-block-title">🌐 STATUTS RÉSEAU VARIABLES</div>
-          <p><span class="warn">SURVEILLÉ</span> — traçage ×2 &nbsp;|&nbsp; <span class="info">SÉCURISÉ</span> — traçage ×0.5<br>
-          <span class="warn">HORS-LIGNE</span> — pages bloquées (cherchez le miroir dans le forum).<br>
+          <p><span class="warn">SURVEILLÉ</span> — traçage ×{{NET_MON}} &nbsp;|&nbsp; <span class="info">SÉCURISÉ</span> — traçage ×{{NET_SEC}}<br>
+          <span class="warn">HORS-LIGNE</span> — pages bloquées : le lien miroir est sur la page <span class="note">MEGA LEAK</span> du forum.<br>
           Vous serez notifié au démarrage.</p>
         </div>
         <div class="db-block cyan">
@@ -459,7 +459,7 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
         <div class="db-block red">
           <div class="db-block-title">🔐 3 PAGES VERROUILLÉES</div>
           <p>Pages protégées par chiffrement.<br>
-          Naviguez dessus → <span class="warn">🛒 Boutique</span> → <span class="warn">Crackeur (120 💰)</span> devient actif.<br>
+          Naviguez dessus → <span class="warn">🛒 Boutique</span> → <span class="warn">Crackeur ({{CRACK_PRICE}} 💰)</span> devient actif.<br>
           Le Crackeur ne fonctionne <strong>que si vous êtes sur la page verrouillée.</strong></p>
         </div>
       </div>
@@ -469,10 +469,10 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
     <div class="db-section">
       <div class="db-section-title">MISSIONS — REVENUS</div>
       <div class="db-block cyan">
-        <div class="db-block-title">TRANSMISES PAR SPECTR3 — 4 MIN POUR AGIR</div>
-        <p>Missions toutes les <span class="info">~7 min</span>, auto-acceptées. Vous avez <span class="warn">4 minutes</span> pour ouvrir le mail et cliquer <span class="info">[ ▶ LANCER LE HACK ]</span>.<br>
+        <div class="db-block-title">TRANSMISES PAR SPECTR3 — {{MISSION_TTL}} POUR AGIR</div>
+        <p>Une mission <span class="info">{{MISSION_EVERY}} après la précédente</span>, auto-acceptée. Vous avez <span class="warn">{{MISSION_TTL}}</span> pour ouvrir le mail et cliquer <span class="info">[ ▶ LANCER LE HACK ]</span>.<br>
         Mini-jeu à compléter (séquence / routage / décodage). Réussir = crédits. Ignorer ou rater = <span class="warn">STRIKE</span>.<br>
-        <span class="warn">3 strikes = VIRÉ = fin de partie.</span><br>
+        <span class="warn">{{MAX_STRIKES}} strikes = VIRÉ = fin de partie.</span><br>
         L'argent vient <span class="note">uniquement des preuves collectées et des missions réussies</span>.</p>
       </div>
     </div>
@@ -493,7 +493,7 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
         </div>
         <div class="db-block cyan">
           <div class="db-block-title">🛡 ANTIVIRUS — CRUCIAL</div>
-          <p>SPECTR3 envoie des <span class="info">codes PIN</span> par mail toutes les ~4-5 min. Licence dure ~3.5 min.<br>
+          <p>SPECTR3 envoie des <span class="info">codes PIN</span> par mail. Licence : <span class="info">{{LIC_DUR}}</span> après activation. Le code suivant arrive ~30 s avant la fin de la licence (ou {{PIN_RESEND}} après un code manqué).<br>
           Copiez le PIN → app <span class="info">Antivirus</span> → ACTIVER.<br>
           <span class="warn">Licence expirée + virus actif = BSOD = mort instantanée.</span> Ne ratez aucun mail.</p>
         </div>
@@ -511,18 +511,18 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
       <div class="db-grid">
         <div class="db-block green">
           <div class="db-block-title">🔬 VÉRIFICATEUR — PRIORITÉ #1</div>
-          <p><span class="hi">80 💰 → 3 analyses</span>. Révèle si une preuve est authentique ou falsifiée.<br>
+          <p><span class="hi">{{VERIFIER_PRICE}} 💰 → {{VERIFIER_USES}} analyses</span>. Révèle si une preuve est authentique ou falsifiée.<br>
           Utilisez-le <strong>avant de sécuriser les preuves les plus importantes</strong>. Rachetable autant que nécessaire.<br>
           <strong style="color:var(--y)">Sans lui, vous soumettrez des fausses sans le savoir.</strong></p>
         </div>
         <div class="db-block green">
           <div class="db-block-title">🧹 PURGE + 📡 PROXIES TOR</div>
-          <p>Purge cache (barre des tâches) → <span class="hi">-4% traçage</span>. Cooldown 2 min.<br>
-          20 nœuds proxy <span class="hi">cyan cliquables</span> dans les pages et codes sources → <span class="hi">-8% chacun</span>.</p>
+          <p>Purge cache (barre des tâches) → <span class="hi">-{{PURGE_AMOUNT}}% traçage</span>. Cooldown {{PURGE_CD}}.<br>
+          {{PROXY_TOTAL}} nœuds proxy <span class="hi">cyan cliquables</span> dans les pages et codes sources → <span class="hi">-{{PROXY_RED}}% chacun</span>.</p>
         </div>
         <div class="db-block green">
           <div class="db-block-title">👻 GHOSTCLOAK + 🔐 VPN</div>
-          <p>GhostCloak (boutique) → <span class="hi">45s sans aucun traçage</span>, cooldown 3 min. Parfait avant une collecte risquée.<br>
+          <p>GhostCloak (boutique) → <span class="hi">{{CLOAK_DUR}}s sans aucun traçage</span>, cooldown {{CLOAK_CD}}. Parfait avant une collecte risquée.<br>
           GhostVPN + TraceBlocker → multiplicateurs permanents de réduction du traçage.</p>
         </div>
         <div class="db-block green">
@@ -557,12 +557,12 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
   <button id="start-btn" onclick="togglePause()">⏸ GHOST</button>
   <div id="tb-wins"></div>
   <div id="tb-right">
-    <div id="evid-w" onclick="openWin('dossier')">📂 <span id="evid-cnt">0</span>/23</div>
+    <div id="evid-w" onclick="openWin('dossier')">📂 <span id="evid-cnt">0</span>/<span id="evid-total">?</span></div>
     <div id="strikes-w"><span id="sdot0" class="sdot"></span><span id="sdot1" class="sdot"></span><span id="sdot2" class="sdot"></span>&nbsp;STRIKES</div>
     <div id="mission-w" onclick="showMissionModal()">🎯 <span id="mission-lbl">MISSION EN COURS</span></div>
     <div id="purge-w" class="ready" onclick="purgeCache()" title="Purger le cache TOR — réduit le traçage">🧹 PURGE <span id="purge-cd">✓</span></div>
     <div id="cloak-w" style="display:none;align-items:center;gap:3px;padding:2px 8px;border-radius:2px;border:1px solid;font-size:10px;cursor:pointer;white-space:nowrap;transition:all .3s;" onclick="activateCloak()" title="GhostCloak — mode furtif 45s">👻 <span id="cloak-lbl">CLOAK</span></div>
-    <div id="proxy-w" title="Nœuds proxy TOR actifs trouvés">📡 <span id="proxy-cnt">0</span>/20</div>
+    <div id="proxy-w" title="Nœuds proxy TOR actifs trouvés">📡 <span id="proxy-cnt">0</span>/<span id="proxy-total">20</span></div>
     <div id="av-w" class="none" onclick="openWin('antivirus')">🛡 <span id="av-lbl">AV: AUCUNE LICENCE</span></div>
     <div id="sv-w" onclick="openWin('antivirus')" title="Virus silencieux détecté — Scanner l'antivirus">🐛 <span id="sv-lbl">VIRUS SILENCIEUX</span></div>
     <div id="coins-w">💰 <span id="coins-disp">0</span></div>
@@ -660,14 +660,72 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
 
 <script>
 // ================================================================
+// CONFIG — single source of truth for every game rule.
+// The debrief, the mails and the README all quote these values.
+// ================================================================
+const CONFIG = {
+  GAME_REAL_MIN:      30,            // real minutes for the 12 system hours
+  GAME_IG_SEC:        12*3600,       // 12 in-game hours
+  EVID_NEED:          15,            // proofs required to submit
+  MAX_FAKES:          2,             // max fake proofs tolerated at submission
+  FAKE_RATIO:         0.25,          // share of proofs falsified by the CORP
+  INTRUSION_CHANCE:   0.35,          // chance of intrusion mini-game on collect
+  COLLECT_SCAN_MS:    5000,          // extraction scan before a proof is secured
+  LIC_DUR_MS:         3.5*60*1000,   // AV licence validity after activation
+  LIC_FIRST_MS:       50*1000,       // first PIN mail
+  PIN_VALID_MS:       4*60*1000,     // a PIN can be entered up to 4 min after reception
+  PIN_RESEND_MS:      3*60*1000,     // a missed PIN is replaced after 3 min
+  PURGE_AMOUNT:       4,             // % tracking removed by a purge
+  PURGE_DELAY_MS:     120*1000,      // purge cooldown
+  PURGE_TURBO_MS:     60*1000,       // purge cooldown with PurgeTurbo
+  PROXY_REDUCTION:    8,             // % tracking removed per proxy node
+  CLOAK_DUR_MS:       45*1000,
+  CLOAK_CD_MS:        180*1000,
+  MISSION_FIRST_MS:   90*1000,
+  MISSION_TTL_MS:     4*60*1000,     // time to launch the hack once a mission arrives
+  MISSION_INTERVAL_MS:7*60*1000,     // delay before the next mission
+  MAX_STRIKES:        3,
+  NET_MONITORED_MULT: 1.5,
+  NET_SECURE_MULT:    0.5,
+  OMEGA_WINDOW_MS:    5*60*1000,     // time to grab PROTOCOL_OMEGA after the twist
+  VERIFIER_PRICE:     80,
+  VERIFIER_USES:      3,
+  CRACK_PRICE:        120,
+};
+// Readable versions for texts
+const fmtMin = ms => { const s = Math.round(ms/1000), m = Math.floor(s/60), r = s%60; return r ? `${m} min ${String(r).padStart(2,'0')}` : `${m} min`; };
+
+// ================================================================
+// GAME CLOCK — every gameplay timer goes through here so that the
+// pause really freezes everything (missions, PINs, viruses, attacks...)
+// ================================================================
+const CLOCK = {
+  tasks: new Set(),
+  now() { return Date.now() - G.pausedMs - (G.paused ? Date.now() - G._pauseStartMs : 0); },
+  after(ms, fn) { const t = { due: this.now() + ms, fn }; this.tasks.add(t); return t; },
+  every(ms, fn) { const t = { due: this.now() + ms, fn, period: ms }; this.tasks.add(t); return t; },
+  cancel(t) { if (t) this.tasks.delete(t); },
+  tick() {
+    if (G.paused) return;
+    const n = this.now();
+    for (const t of [...this.tasks]) {
+      if (!this.tasks.has(t) || n < t.due) continue;
+      if (t.period) t.due += t.period; else this.tasks.delete(t);
+      try { t.fn(); } catch (e) { console.error('[CLOCK]', e); }
+    }
+  },
+};
+setInterval(() => CLOCK.tick(), 100);
+
+// ================================================================
 // GAME STATE
 // ================================================================
 const G = {
-  startMs:0, totalIGSec:43200, running:false, gameOver:false,
+  startMs:0, totalIGSec:CONFIG.GAME_IG_SEC, running:false, gameOver:false,
   coins:0, tracking:0, trackMult:1.0,
   software:{ vpn:false, traceblock:false, purgeTurbo:false, ghostCloak:false },
   cloakActive:false, cloakExpiry:0, cloakCooldown:0,
-  evidence:[], EVID_NEED:15,
+  evidence:[], EVID_NEED:CONFIG.EVID_NEED,
   fakeEvIds: new Set(),       // evIds that are fake this run
   verifiedEvIds: new Set(),   // evIds the player has verified as authentic
   verifierUses: 0,            // remaining uses of the Vérificateur tool
@@ -687,7 +745,7 @@ const G = {
   _lagActive: false,       // lag virus active
   _corruptedDossier: false, // corrupt dossier virus active
   proxies: new Set(), PROXY_TOTAL:20,
-  purgeCooldown:0, PURGE_DELAY:120000, PURGE_AMOUNT:4,
+  purgeCooldown:0, PURGE_DELAY:CONFIG.PURGE_DELAY_MS, PURGE_AMOUNT:CONFIG.PURGE_AMOUNT,
   licPin:null, licExpiry:0, licActive:false,
   pendingLics:[],
   firstLicSentMs:0,
@@ -704,12 +762,16 @@ const G = {
   activeMission: null,    // current mission object or null
   missionCount: 0,
   strikes: 0,             // 0-3, 3 = game over
-  MAX_STRIKES: 3,
+  MAX_STRIKES: CONFIG.MAX_STRIKES,
+  // Twist / PROTOCOL_OMEGA
+  omegaDeadline: 0, omegaFound: false, omegaExpired: false,
+  EV_TOTAL: 0,              // set by initEvMap
+  _collecting: new Set(),   // proofs currently being extracted
+  _verifying: false,
+  _silentRender: false,     // true while a page is refreshed (no tracking, no events)
 };
-const LIC_DUR   = 3.5*60*1000; // 3.5 min validity
-const LIC_FIRST = 50*1000;    // first PIN after 50s
-const LIC_MIN   = 2.5*60*1000; // next PIN every 2.5-3.5 min
-const LIC_MAX   = 3.5*60*1000;
+const LIC_DUR   = CONFIG.LIC_DUR_MS;
+const LIC_FIRST = CONFIG.LIC_FIRST_MS;
 
 // ================================================================
 // 18 EVIDENCE DEFINITIONS  (cost = tracking % added on collection)
@@ -766,10 +828,10 @@ const PAGE_EV_SLOTS = [
 const INSP_EV_SLOTS = ['corp','c_fin','c_hr','offshore','shadow','sh_exec','blk','spectr3','market','c_mem','c_exec','intel_mole','off_acc','blk_jud','sh_surv','sh_spy','f_leak','victims_db'];
 
 // Download file slots that can yield evidence
+// (the two heavy decoy archives never hold evidence)
 const DL_EV_SLOTS = [
   'corp_report_q3.enc','agent_manifest.bin','logistics_0x4F.dat',
   'offshore_map.tar','shadow_comms.enc','argus_targets.csv',
-  'CORP_BACKUP_2049.tar','evidence_all.zip',
 ];
 
 function shuffle(arr) {
@@ -787,7 +849,7 @@ function initEvMap() {
   const inspSlots  = shuffle([...INSP_EV_SLOTS]);
   const dlSlots    = shuffle([...DL_EV_SLOTS]);
 
-  // Distribute: 12 → page slots, 7 → inspector slots, 4 → download slots = 23
+  // Distribute: 12 → page slots, 7 → inspector slots, 4 → download slots, rest → pages
   let idx = 0;
   const pageCount  = 12;
   const inspCount  = 7;
@@ -806,11 +868,21 @@ function initEvMap() {
   for (let i = pageCount; idx < allIds.length && i < pageSlots.length; i++, idx++) {
     if (!G.evMap[pageSlots[i]]) G.evMap[pageSlots[i]] = allIds[idx];
   }
-  // Mark ~25% of placed evidence as fake/corrupted
+  // A proof holding login credentials must never sit behind the login it unlocks
+  // (or behind another login): swap it with a proof from a normal page.
+  const hiddenSlots = ['hidden_accounts','hidden_orders','hidden_targets'];
+  hiddenSlots.forEach(slot => {
+    if (!LOGIN_CREDENTIALS[G.evMap[slot]]) return;
+    const swap = Object.keys(G.evMap).find(p => !hiddenSlots.includes(p) && !LOGIN_CREDENTIALS[G.evMap[p]]);
+    if (swap) [G.evMap[slot], G.evMap[swap]] = [G.evMap[swap], G.evMap[slot]];
+  });
+  // Mark a share of placed evidence as fake/corrupted
   G.fakeEvIds.clear();
   G.verifiedEvIds.clear();
   const allPlaced = [...new Set([...Object.values(G.evMap), ...Object.values(G.inspMap), ...Object.values(G.dlMap)])];
-  const fakeCount = Math.round(allPlaced.length * 0.25);
+  G.EV_TOTAL = allPlaced.length;
+  const tot = document.getElementById('evid-total'); if (tot) tot.textContent = G.EV_TOTAL;
+  const fakeCount = Math.round(allPlaced.length * CONFIG.FAKE_RATIO);
   shuffle(allPlaced).slice(0, fakeCount).forEach(id => G.fakeEvIds.add(id));
 }
 
@@ -878,7 +950,7 @@ function pageEvBtn(pageId) {
     const badge = isFake && isVerified ? ' <span style="color:var(--r);font-size:10px">⚠ FALSIFIÉE</span>'
                 : isVerified ? ' <span style="color:var(--g);font-size:10px">✓ AUTHENTIQUE</span>'
                 : ' <span style="color:var(--td);font-size:10px">? NON VÉRIFIÉE</span>';
-    return `<div class="ev-already">🔒 ${def.n} — sécurisée${badge}</div>`;
+    return `<div class="ev-already" data-evslot="${pageId}">🔒 ${def.n} — sécurisée${badge}</div>`;
   }
   const isFake = G.fakeEvIds.has(evId);
   const isVerified = G.verifiedEvIds.has(evId);
@@ -894,15 +966,17 @@ function pageEvBtn(pageId) {
   const canVerify = G.verifierUses > 0 && !isVerified;
   // Button always present — onclick checks state dynamically at click time
   const verifyBtnHtml = isVerified ? '' :
-    `<button onclick="G.verifierUses > 0 ? verifyEvidence('${evId}') : (openWin('shop'), showNotif('🔬 Vérificateur requis','Achetez-le en boutique pour 80 💰 — 3 analyses.','warn'))"
+    `<button onclick="G.verifierUses > 0 ? verifyEvidence('${evId}') : (openWin('shop'), showNotif('🔬 Vérificateur requis','Achetez-le en boutique pour ${CONFIG.VERIFIER_PRICE} 💰 — ${CONFIG.VERIFIER_USES} analyses.','warn'))"
       style="padding:8px 10px;background:${canVerify ? 'rgba(0,255,238,.06)' : 'rgba(255,255,255,.02)'};border:1px solid ${canVerify ? 'var(--cy)' : '#333'};color:${canVerify ? 'var(--cy)' : '#555'};font-family:var(--font);font-size:10px;cursor:pointer;border-radius:2px;white-space:nowrap;letter-spacing:1px;"
       id="verify-btn-${evId}">🔬 ${canVerify ? `ANALYSER (${G.verifierUses})` : 'ANALYSER <span style="font-size:9px">(boutique)</span>'}</button>`;
-  return `<div style="background:rgba(255,221,0,.04);border:1px solid rgba(255,221,0,.15);padding:10px;border-radius:2px;margin-top:8px;">
+  const collecting = G._collecting.has(evId);
+  return `<div data-evslot="${pageId}" style="background:rgba(255,221,0,.04);border:1px solid rgba(255,221,0,.15);padding:10px;border-radius:2px;margin-top:8px;">
     <div style="font-size:9px;color:var(--td);letter-spacing:2px;margin-bottom:5px">📄 DOCUMENT CLASSIFIÉ DÉTECTÉ</div>
     <div style="font-size:11px;color:var(--t);margin-bottom:5px">${def.i} <strong style="color:var(--cy)">${def.n}</strong> <span class="ev-tag" style="margin-left:4px">${def.tag}</span></div>
     ${clueHtml}${verifiedBadge}
     <div style="display:flex;gap:6px;flex-wrap:wrap;">
-      <button class="ev-collect-btn" style="flex:1;" onclick="collectEv('${evId}')">[ 🔒 SÉCURISER +${def.cost}% TRAÇAGE ]</button>
+      ${collecting ? `<button class="ev-collect-btn" style="flex:1;opacity:.5;cursor:wait" disabled>[ ⏳ EXTRACTION EN COURS... ]</button>`
+                   : `<button class="ev-collect-btn" style="flex:1;" onclick="collectEv('${evId}')">[ 🔒 SÉCURISER +${def.cost}% TRAÇAGE ]</button>`}
       ${verifyBtnHtml}
     </div>
   </div>`;
@@ -926,34 +1000,36 @@ function evBtn(evIdOrPageId) {
 
 function collectEv(id) {
   const def = EV[id]; if (!def) return;
-  if (G.evidence.find(e => e.id === id)) return;
+  if (G.evidence.find(e => e.id === id) || G._collecting.has(id)) return;
+  G._collecting.add(id);
+  refreshPage();
+  const scanSec = CONFIG.COLLECT_SCAN_MS / 1000;
 
-  // 5-second scan animation
+  // Scan animation
   const scanBarId = 'scan-progress-' + id;
   if (!document.getElementById(scanBarId)) {
     const div = document.createElement('div');
     div.id = scanBarId;
     div.style.cssText = 'position:fixed;bottom:50px;left:50%;transform:translateX(-50%);background:#0a0f0a;border:1px solid var(--gd);border-radius:3px;padding:10px 18px;z-index:9000;font-family:var(--font);font-size:11px;color:var(--g);min-width:280px;text-align:center;box-shadow:0 0 20px rgba(0,255,65,.15);';
-    const evSizeSec = 3 + (def.cost || 5) * 0.6; // 3-12s based on evidence sensitivity
-    div.innerHTML = `<div style="margin-bottom:6px;letter-spacing:2px">🔒 EXTRACTION EN COURS... <span style="color:var(--td);font-size:10px">(${evSizeSec.toFixed(0)}s)</span></div><div style="background:#111;border-radius:2px;height:4px;overflow:hidden"><div id="sbar-${id}" style="height:100%;background:var(--g);width:0%;transition:width ${(evSizeSec-0.2).toFixed(1)}s linear"></div></div>`;
+    div.innerHTML = `<div style="margin-bottom:6px;letter-spacing:2px">🔒 EXTRACTION EN COURS... <span style="color:var(--td);font-size:10px">(${scanSec}s)</span></div><div style="background:#111;border-radius:2px;height:4px;overflow:hidden"><div id="sbar-${id}" style="height:100%;background:var(--g);width:0%;transition:width ${(scanSec-0.2).toFixed(1)}s linear"></div></div>`;
     document.body.appendChild(div);
     setTimeout(() => { const b = document.getElementById('sbar-'+id); if(b) b.style.width='100%'; }, 50);
   }
 
-  const collectDelay = Math.min(12000, Math.max(3000, Math.round((3 + (def.cost||5)*0.6)*1000)));
-  setTimeout(() => {
+  CLOCK.after(CONFIG.COLLECT_SCAN_MS, () => {
+    G._collecting.delete(id);
     const bar = document.getElementById(scanBarId);
     if (bar) bar.remove();
     if (G.gameOver) return;
     if (G.evidence.find(e => e.id === id)) return;
 
-    // 55% chance of intrusion attempt on collect
-    if (Math.random() < 0.35) {
+    // Intrusion attempt — never on top of a mini-game already running
+    if (Math.random() < CONFIG.INTRUSION_CHANCE && !isMinigameOpen()) {
       launchIntrusionMG(id, def);
     } else {
       finalizeCollect(id, def);
     }
-  }, 5000);
+  });
 }
 
 function finalizeCollect(id, def) {
@@ -966,10 +1042,11 @@ function finalizeCollect(id, def) {
   trigGlitch(1);
   checkChains();
   checkSecondaryObj();
+  checkNarrativeTwist();
   if (openWins['dossier']) renderDossier('dossier');
   if (G.evidence.length >= G.EVID_NEED)
-    showNotif('🎯 DOSSIER PRÊT !', G.evidence.length + '/23 preuves. Soumettez le dossier !', 'lic');
-  if (G.hist[G.histIdx]) renderPage(G.hist[G.histIdx]);
+    showNotif('🎯 DOSSIER PRÊT !', G.evidence.length + '/' + G.EV_TOTAL + ' preuves. Soumettez le dossier !', 'lic');
+  refreshPage();
   // Reveal login credentials if this proof contains them
   const _cred = LOGIN_CREDENTIALS[id];
   if (_cred) {
@@ -992,9 +1069,10 @@ function addEv(id) {
   trigGlitch(1);
   checkChains();
   checkSecondaryObj();
+  checkNarrativeTwist();
   if (openWins['dossier']) renderDossier('dossier');
   if (G.evidence.length >= G.EVID_NEED)
-    showNotif('🎯 DOSSIER PRÊT !', G.evidence.length + '/23 preuves. Soumettez !', 'lic');
+    showNotif('🎯 DOSSIER PRÊT !', G.evidence.length + '/' + G.EV_TOTAL + ' preuves. Soumettez !', 'lic');
 }
 
 // ================================================================
@@ -1006,7 +1084,7 @@ function findProxy(nodeId) {
     return;
   }
   G.proxies.add(nodeId);
-  const reduction = 8;
+  const reduction = CONFIG.PROXY_REDUCTION;
   G.tracking = Math.max(0, G.tracking - reduction);
   updateTrackUI();
   document.getElementById('proxy-cnt').textContent = G.proxies.size;
@@ -1017,6 +1095,12 @@ function findProxy(nodeId) {
   const el = document.getElementById('pn-' + nodeId);
   if (el) { el.className = 'proxy-node used'; el.onclick = null; el.title = 'Nœud déjà exploité'; }
 }
+
+const PROXY_LOCATIONS = {
+  pn1:['f_corp',0], pn2:['f_surv',0], pn3:['intel',0], pn4:['c_hr',0], pn5:['offshore',0], pn6:['shadow',0], pn7:['c_mem',0],
+  pn8:['blk',0], pn9:['market',0], pn10:['sh_exec',0], pn11:['f_mole_src',0], pn12:['spectr3',0], pn13:['off_acc',0], pn14:['victims_db',0],
+  pn_src1:['c_fin',1], pn_src2:['offshore',1], pn_src3:['sh_exec',1], pn_src4:['spectr3',1], pn_src5:['market',1], pn_src6:['c_exec',1],
+};
 
 function pNode(id, label) {
   const used = G.proxies.has(id);
@@ -1066,28 +1150,30 @@ function genPIN() {
   for(let i=0;i<8;i++){if(i===4)p+='-';p+=c[Math.floor(Math.random()*c.length)];}
   return p;
 }
+// Only one PIN timer and one fallback timer exist at any time.
+let licTimer = null, licFallback = null;
 function schedLic(delay){
-  setTimeout(()=>{
+  CLOCK.cancel(licTimer); CLOCK.cancel(licFallback);
+  licTimer = CLOCK.after(delay, ()=>{
     if(G.gameOver)return;
     sendLicEmail();
-    // Next PIN is scheduled after current one is activated (see activateLic)
-    // Fallback: if not activated in 3min, send next one anyway
-    setTimeout(()=>{
-      if(G.gameOver)return;
-      if(!G.licActive) schedLic(0); // force next if player missed it
-    }, 3*60*1000);
-  },delay);
+    // Next PIN is scheduled when this one is activated (see activateLic).
+    // Fallback: if the player misses it, send a new one.
+    licFallback = CLOCK.after(CONFIG.PIN_RESEND_MS, ()=>{
+      if(!G.gameOver && !G.licActive) schedLic(0);
+    });
+  });
 }
 function sendLicEmail(){
   G.licCount++;
   if(G.licCount===1) G.firstLicSentMs = Date.now();
   const pin=genPIN();
   // PIN is valid for 4 minutes from send — enough time to read and enter
-  G.pendingLics.push({pin, validUntil:Date.now()+4*60*1000});
+  G.pendingLics.push({pin, validUntil:Date.now()+CONFIG.PIN_VALID_MS});
   addMail({id:'lic_'+G.licCount,from:'sp3ctr3@gh0st.onion',
     subject:`[URGENT] Licence AV #${String(G.licCount).padStart(3,'0')} — Entrez maintenant`,
     unread:true,urgent:true,pin,
-    body:`━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nNOUVELLE LICENCE ANTIVIRUS\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nCode PIN :\n\n[ ${pin} ]\n\nValidité : 3 minutes après réception.\n\n⚠ Ouvrez Antivirus → entrez PIN → ACTIVER LICENCE\n\nSans licence + virus actif = FIN DE PARTIE.\n\n— SPECTR3`});
+    body:`━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nNOUVELLE LICENCE ANTIVIRUS\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nCode PIN :\n\n[ ${pin} ]\n\nValidité : ${fmtMin(CONFIG.PIN_VALID_MS)} après réception.\nLicence active pendant ${fmtMin(CONFIG.LIC_DUR_MS)} après activation.\n\n⚠ Ouvrez Antivirus → entrez PIN → ACTIVER LICENCE\n\nSans licence + virus actif = FIN DE PARTIE.\n\n— SPECTR3`});
   AUD.urgentMail();
   showNotif('📧 NOUVEAU CODE AV !','PIN: '+pin+' — Activez l\'antivirus !','lic');
 }
@@ -1098,7 +1184,7 @@ function activateLic(pin){
     trigGlitch(4);
     showNotif('☠️ PIÈGE ACTIVÉ', 'Ce code était falsifié par THE CORPORATION !', 'err');
     AUD.virusAlert();
-    setTimeout(() => { if(!G.paused) trigVirus(); }, 500);
+    CLOCK.after(500, () => trigVirus());
     return false;
   }
   const p=pin.toUpperCase().replace(/[^A-Z0-9\-]/g,'');
@@ -1109,7 +1195,7 @@ function activateLic(pin){
   G.licPin=p; G.licExpiry=Date.now()+LIC_DUR; G.licActive=true;
   G.pendingLics=G.pendingLics.filter(l=>l.pin!==p);
   updateAVW(); AUD.licenseOk();
-  showNotif('✅ LICENCE ACTIVÉE','Antivirus actif — 5 minutes.','lic');
+  showNotif('✅ LICENCE ACTIVÉE','Antivirus actif — '+fmtMin(LIC_DUR)+'.','lic');
   if(openWins['antivirus'])renderAntivirus('antivirus');
   // Schedule next PIN to arrive ~30s before this licence expires
   schedLic(LIC_DUR - 30000);
@@ -1132,6 +1218,8 @@ function updateAVW(){
   if(!w||!l)return;
   if(G.licActive){
     w.className='ok';l.textContent='AV: ● ACTIF';
+  } else if(G.licCount===0){
+    w.className='none';l.textContent='AV: AUCUNE LICENCE';
   } else {
     w.className='bad';l.textContent='AV: ⚠ LICENCE EXPIRÉE';
   }
@@ -1209,6 +1297,8 @@ function renderBrowser(id){
 function verifyEvidence(evId) {
   if (G.verifierUses <= 0) { showNotif('❌ Plus d\'analyses','Achetez un Vérificateur en boutique.','warn'); return; }
   const def = EV[evId]; if (!def) return;
+  if (G._verifying) { showNotif('🔬 Analyse en cours','Attendez la fin de l\'analyse actuelle.','warn'); return; }
+  G._verifying = true;
   // Scan time based on evidence cost (proxy for size)
   const scanSec = Math.max(2, Math.round(2 + def.cost * 0.5));
   const scanMs = scanSec * 1000;
@@ -1220,7 +1310,8 @@ function verifyEvidence(evId) {
   document.body.appendChild(scanDiv);
   setTimeout(() => { const f = document.getElementById('verify-fill'); if(f) f.style.width='100%'; }, 50);
   G.verifierUses--;
-  setTimeout(() => {
+  CLOCK.after(scanMs, () => {
+    G._verifying = false;
     scanDiv.remove();
     G.verifiedEvIds.add(evId);
     const isFake = G.fakeEvIds.has(evId);
@@ -1231,9 +1322,9 @@ function verifyEvidence(evId) {
       AUD.licenseOk();
       showNotif('🔬 Analyse terminée', 'Document vérifié — aucune anomalie.', 'lic');
     }
-    if (G.hist[G.histIdx]) renderPage(G.hist[G.histIdx]);
+    refreshPage();
     if (openWins['dossier']) renderDossier('dossier');
-  }, scanMs);
+  });
 }
 
 function removeFromDossier(evId) {
@@ -1243,7 +1334,7 @@ function removeFromDossier(evId) {
   document.getElementById('evid-cnt').textContent = G.evidence.length;
   showNotif('🗑 Preuve supprimée', 'Retirée de votre dossier.', 'warn');
   if (openWins['dossier']) renderDossier('dossier');
-  if (G.hist[G.histIdx]) renderPage(G.hist[G.histIdx]);
+  refreshPage();
 }
 
 function renderDossier(id){
@@ -1256,11 +1347,11 @@ function renderDossier(id){
     return;
   }
   const b=document.getElementById('wb-'+id);if(!b)return;
-  const pct=Math.min(100,(G.evidence.length/23)*100);
+  const pct=Math.min(100,(G.evidence.length/G.EV_TOTAL)*100);
   const can=G.evidence.length>=G.EVID_NEED;
   const verifiedFakesInDossier=G.evidence.filter(e=>G.fakeEvIds.has(e.id)&&G.verifiedEvIds.has(e.id));
   const fakeWarning=verifiedFakesInDossier.length>0
-    ?`<div style="background:rgba(255,0,0,.07);border:1px solid rgba(255,0,0,.3);padding:8px 10px;border-radius:2px;margin:6px 13px;font-size:11px;color:var(--r);">⚠ <strong>${verifiedFakesInDossier.length} preuve(s) identifiée(s) comme fausse(s)</strong> dans le dossier.<br><span style="font-size:10px;color:var(--td)">Max 2 fausses tolérées à la soumission.</span></div>`:'';
+    ?`<div style="background:rgba(255,0,0,.07);border:1px solid rgba(255,0,0,.3);padding:8px 10px;border-radius:2px;margin:6px 13px;font-size:11px;color:var(--r);">⚠ <strong>${verifiedFakesInDossier.length} preuve(s) identifiée(s) comme fausse(s)</strong> dans le dossier.<br><span style="font-size:10px;color:var(--td)">Max ${CONFIG.MAX_FAKES} fausses tolérées à la soumission.</span></div>`:'';
   const evList=G.evidence.length===0
     ?`<div style="padding:30px;text-align:center;color:var(--td);font-size:12px"><div style="font-size:26px;margin-bottom:8px">📭</div>Naviguez sur le darknet.<br>Cliquez <span style="color:var(--y)">[ 🔒 SÉCURISER LA PREUVE ]</span></div>`
     :G.evidence.map(e=>{
@@ -1304,7 +1395,8 @@ function renderDossier(id){
     </div>
   </div>` : '';
 
-  b.innerHTML=`<div class="dos-hdr"><h2>📂 DOSSIER — OPÉRATION FANTÔME</h2><p>Minimum ${G.EVID_NEED} preuves. <strong style="color:var(--r)">Max 2 fausses tolérées.</strong></p><div class="dos-pbar"><div class="dos-fill" style="width:${pct}%"></div></div><div style="font-size:10px;color:var(--td);margin-top:4px">${G.evidence.length}/23 — ${Math.max(0,G.EVID_NEED-G.evidence.length)} encore nécessaire(s)</div></div>${fakeWarning}<button class="dos-sub" ${can?'':'disabled'} onclick="submitDossier()">${can?'[ ✅ SOUMETTRE LE DOSSIER ]':`[ EN ATTENTE — ${G.EVID_NEED-G.evidence.length} preuve(s) manquante(s) ]`}</button><div>${evList}</div>`;
+  const omegaHtml = G.omegaDeadline ? `<div style="margin:6px 13px;padding:8px 10px;border-radius:2px;font-size:11px;border:1px solid ${G.omegaFound?'var(--gd)':'var(--rd)'};color:${G.omegaFound?'var(--g)':'var(--r)'}">Ω PROTOCOL_OMEGA : ${G.omegaFound?'sécurisé — la vérité sera révélée à la soumission.':G.omegaExpired?'effacé — le dossier sera contestable.':'à récupérer sur sp3ctr3.onion/advanced avant la fin du compteur.'}</div>` : '';
+  b.innerHTML=`<div class="dos-hdr"><h2>📂 DOSSIER — OPÉRATION FANTÔME</h2><p>Minimum ${G.EVID_NEED} preuves. <strong style="color:var(--r)">Max ${CONFIG.MAX_FAKES} fausses tolérées.</strong></p><div class="dos-pbar"><div class="dos-fill" style="width:${pct}%"></div></div><div style="font-size:10px;color:var(--td);margin-top:4px">${G.evidence.length}/${G.EV_TOTAL} — ${Math.max(0,G.EVID_NEED-G.evidence.length)} encore nécessaire(s)</div></div>${fakeWarning}${omegaHtml}<button class="dos-sub" ${can?'':'disabled'} onclick="submitDossier()">${can?'[ ✅ SOUMETTRE LE DOSSIER ]':`[ EN ATTENTE — ${G.EVID_NEED-G.evidence.length} preuve(s) manquante(s) ]`}</button><div>${evList}</div>`;
 }
 
 function renderShop(id){
@@ -1320,20 +1412,20 @@ function renderShop(id){
       ? `<div class="scard installed"><div class="sc-ico">🛡</div><div class="sc-name">TraceBlocker Pro</div><div class="sc-desc">Réduit la vitesse de traçage de 25%.</div><div class="sc-installed">✅ INSTALLÉ</div></div>`
       : shopSW('traceblock','🛡','TraceBlocker Pro','Réduit la vitesse de traçage de 25% en permanence. Cumul avec VPN.',180)}
     ${sw.purgeTurbo
-      ? `<div class="scard installed"><div class="sc-ico">⚡</div><div class="sc-name">PurgeTurbo</div><div class="sc-desc">Cooldown purge cache : 60s au lieu de 120s.</div><div class="sc-installed">✅ INSTALLÉ</div></div>`
-      : shopSW('purgeTurbo','⚡','PurgeTurbo','Réduit le cooldown de la purge cache de 120s à 60s.',90)}
+      ? `<div class="scard installed"><div class="sc-ico">⚡</div><div class="sc-name">PurgeTurbo</div><div class="sc-desc">Cooldown purge cache : ${CONFIG.PURGE_TURBO_MS/1000}s au lieu de ${CONFIG.PURGE_DELAY_MS/1000}s.</div><div class="sc-installed">✅ INSTALLÉ</div></div>`
+      : shopSW('purgeTurbo','⚡','PurgeTurbo',`Réduit le cooldown de la purge cache de ${CONFIG.PURGE_DELAY_MS/1000}s à ${CONFIG.PURGE_TURBO_MS/1000}s.`,90)}
     ${sw.ghostCloak
       ? `<div class="scard installed"><div class="sc-ico">👻</div><div class="sc-name">GhostCloak</div><div class="sc-desc">Immunité traçage 45s. Cooldown 3min. Activable via la barre des tâches.</div><div class="sc-installed">✅ INSTALLÉ</div></div>`
-      : shopSW('ghostCloak','👻','GhostCloak','Mode furtif : 45s sans aucun traçage, activable à la demande. Cooldown 3 min.',140)}
+      : shopSW('ghostCloak','👻','GhostCloak',`Mode furtif : ${CONFIG.CLOAK_DUR_MS/1000}s sans aucun traçage, activable à la demande. Cooldown ${fmtMin(CONFIG.CLOAK_CD_MS)}.`,140)}
     <div class="scard"><div class="sc-ico">📡</div><div class="sc-name">Scanner Proxy</div><div class="sc-desc">Révèle l'emplacement d'un nœud proxy non trouvé dans le réseau.</div><div class="sc-price">💰 80 crédits</div><button class="sbuy" onclick="buyItem('scan_proxy',80)">ACHETER</button></div>
   </div>
   <div class="shop-section-title">OUTILS — Usage unique</div>
   <div class="sgrid">
-    <div class="scard"><div class="sc-ico">🔬</div><div class="sc-name">Vérificateur</div><div class="sc-desc">Analyse une preuve sur la page actuelle — révèle si elle est authentique ou falsifiée. <strong style="color:var(--y)">3 utilisations.</strong></div><div class="sc-price">💰 80 crédits</div><button class="sbuy" onclick="buyItem('verifier',80)">ACHETER</button></div>
-    <div class="scard"><div class="sc-ico">🔍</div><div class="sc-name">Outil d'indice</div><div class="sc-desc">Révèle l'emplacement d'une preuve non collectée.</div><div class="sc-price">💰 80 crédits</div><button class="sbuy" onclick="buyItem('hint',80)">ACHETER</button></div>
+    <div class="scard"><div class="sc-ico">🔬</div><div class="sc-name">Vérificateur</div><div class="sc-desc">Analyse une preuve (sur sa page ou dans le Dossier) — révèle si elle est authentique ou falsifiée. <strong style="color:var(--y)">${CONFIG.VERIFIER_USES} utilisations.</strong>${G.verifierUses>0?` <span style="color:var(--cy)">(${G.verifierUses} restante(s))</span>`:''}</div><div class="sc-price">💰 ${CONFIG.VERIFIER_PRICE} crédits</div><button class="sbuy" onclick="buyItem('verifier',${CONFIG.VERIFIER_PRICE})">ACHETER</button></div>
+    <div class="scard"><div class="sc-ico">🔍</div><div class="sc-name">Outil d'indice</div><div class="sc-desc">Révèle où se trouve une preuve non collectée (page, code source ou fichier).</div><div class="sc-price">💰 80 crédits</div><button class="sbuy" onclick="buyItem('hint',80)">ACHETER</button></div>
     <div class="scard"><div class="sc-ico">🧹</div><div class="sc-name">Purge Massive</div><div class="sc-desc">Purge immédiate du cache — réduit le traçage de 18% sans cooldown.</div><div class="sc-price">💰 100 crédits</div><button class="sbuy" onclick="buyItem('purge_big',100)">ACHETER</button></div>
     <div class="scard"><div class="sc-ico">🔧</div><div class="sc-name">Kit d'urgence</div><div class="sc-desc">Supprime un virus actif sans licence AV. Usage unique.</div><div class="sc-price">💰 160 crédits</div><button class="sbuy" onclick="buyItem('repair',160)">ACHETER</button></div>
-    <div class="scard"><div class="sc-ico">🔓</div><div class="sc-name">Crackeur</div><div class="sc-desc">${LOCKED_PAGES.size > 0 ? 'Débloque une page protégée. <span style="color:var(--y)">Naviguez sur une page verrouillée 🔐 puis achetez ici.</span>' : '<span style="color:var(--gd)">Toutes les pages accessibles.</span>'}</div><div class="sc-price">💰 120 crédits</div>${(()=>{ const curPage = G.hist[G.histIdx]; const onLocked = LOCKED_PAGES.has(curPage); return onLocked ? `<button class="sbuy" onclick="buyCrackeurForPage('${curPage}')">DÉBLOQUER CETTE PAGE</button>` : `<button class="sbuy" style="opacity:.35;cursor:not-allowed" disabled>ALLER SUR UNE PAGE 🔐</button>`; })()}</div>
+    <div class="scard"><div class="sc-ico">🔓</div><div class="sc-name">Crackeur</div><div class="sc-desc">${LOCKED_PAGES.size > 0 ? 'Débloque une page protégée. <span style="color:var(--y)">Naviguez sur une page verrouillée 🔐 puis achetez ici.</span>' : '<span style="color:var(--gd)">Toutes les pages accessibles.</span>'}</div><div class="sc-price">💰 ${CONFIG.CRACK_PRICE} crédits</div>${(()=>{ const curPage = G.hist[G.histIdx]; const onLocked = LOCKED_PAGES.has(curPage); return onLocked ? `<button class="sbuy" onclick="buyCrackeurForPage('${curPage}')">DÉBLOQUER CETTE PAGE</button>` : `<button class="sbuy" style="opacity:.35;cursor:not-allowed" disabled>ALLER SUR UNE PAGE 🔐</button>`; })()}</div>
   </div>`;
 }
 function shopSW(id,ico,n,d,p){return `<div class="scard"><div class="sc-ico">${ico}</div><div class="sc-name">${n}</div><div class="sc-desc">${d}</div><div class="sc-price">💰 ${p} crédits</div><button class="sbuy" onclick="buyItem('${id}',${p})">INSTALLER</button></div>`;}
@@ -1448,6 +1540,12 @@ function openInspector() {
 function renderInspector(id) {
   const b = document.getElementById('wb-' + id); if (!b) return;
   const curPage = G.hist[G.histIdx] || 'home';
+  if (isPageBlocked(curPage)) {
+    b.style.cssText = 'flex-direction:column;padding:0;';
+    b.innerHTML = `<div class="inspector-source">&lt;!-- ${(PAGES[curPage]?.url || 'ghost://unknown')} --&gt;\n&lt;html&gt;\n  &lt;body&gt;\n    &lt;!-- 403 — contenu chiffré, accès refusé --&gt;\n  &lt;/body&gt;\n&lt;/html&gt;</div>
+    <div style="background:#050505;border-top:1px solid var(--b);padding:7px 12px;font-size:10px;color:var(--td);flex-shrink:0;">🔐 Page inaccessible — débloquez-la pour lire son code source.</div>`;
+    return;
+  }
   const assignedEvId = G.inspMap[curPage]; // What evidence is hidden here this run
   const assignedEv = assignedEvId ? EV[assignedEvId] : null;
 
@@ -1472,7 +1570,8 @@ function renderInspector(id) {
       // Replace existing src-hidden span with dynamic one
       srcHtml = baseSource.replace(/<span class="src-hidden"[^<]*<\/span>/, hiddenEl);
     } else {
-      srcHtml = baseSource;
+      // No evidence assigned here this run: legacy clues stay as plain, non-collectable text
+      srcHtml = baseSource.replace(/<span class="src-hidden"[^>]*>([^<]*)<\/span>/g, '$1');
     }
   } else {
     // Generic source with possible hidden element
@@ -1582,7 +1681,8 @@ function downloadFile(fileId) {
 
   if (btn) { btn.style.opacity = '0.5'; btn.style.pointerEvents = 'none'; }
 
-  setTimeout(() => {
+  CLOCK.after(fileScanMs(f.mb || 1), () => {  // duration based on file size
+    if (G.gameOver) return;
     G.downloads.add(fileId);
     if (btn) { btn.className = 'dl-btn done'; btn.style.opacity = '1'; btn.style.pointerEvents = 'none'; btn.querySelector('span:last-child').textContent = '✓ TÉLÉCHARGÉ'; }
 
@@ -1620,7 +1720,7 @@ function downloadFile(fileId) {
     } else {
       if (res) { res.style.display='block'; res.className='dl-result ok'; res.innerHTML='✓ Fichier traité. Aucune donnée pertinente trouvée pour ce run.'; }
     }
-  }, fileScanMs(f.mb || 1));  // duration based on file size
+  });
 }
 
 function updateSVWidget() {
@@ -1637,8 +1737,44 @@ function updateSVWidget() {
 // ================================================================
 // BROWSER NAVIGATION (continued)
 // ================================================================
-function renderPage(id){
-  AUD.navigate();
+// A page the player cannot read yet (login, offline network, crypto lock)
+function isPageBlocked(id){
+  if (_loginProtectedPages.has(id) && !G.unlockedPages?.has(id)) return true;
+  const off = isNetworkOffline(id);
+  if (off && !G.unlockedPages?.has('net_'+off)) return true;
+  return isPageLocked(id);
+}
+
+// Page HTML + the extras every page may need this run
+function buildPageHtml(id, pg){
+  let html = pg.render ? pg.render() : '';
+  // Evidence placed on a page whose template has no collect slot: append it
+  if (G.evMap[id] && !html.includes('data-evslot')) html += `<div class="ps">${pageEvBtn(id)}</div>`;
+  // The forum leak hosts the mirror links of offline networks
+  if (id === 'f_leak') html += mirrorLinksHtml();
+  // PROTOCOL_OMEGA, after the twist
+  if (id === 'sp3_adv') html += omegaBlockHtml();
+  return html;
+}
+
+// Re-draw the current page after a state change (collect, analysis, purchase...)
+// without charging the visit again and without random events.
+function refreshPage(){
+  const id = G.hist[G.histIdx];
+  const cnt = document.getElementById('br-cnt');
+  if (!id || !cnt || !openWins['browser']) return;
+  if (isPageBlocked(id)) { renderPage(id, true); return; }
+  const pg = PAGES[id] || PAGES['404'];
+  const scroll = cnt.scrollTop;
+  G._silentRender = true;
+  try { cnt.innerHTML = buildPageHtml(id, pg); } finally { G._silentRender = false; }
+  cnt.scrollTop = scroll;
+}
+
+let _renderToken = 0;
+function renderPage(id, isRefresh = false){
+  if (!isRefresh) AUD.navigate();
+  const token = ++_renderToken;
   // Login-protected pages check
   if (_loginProtectedPages.has(id) && !G.unlockedPages?.has(id)) {
     G._curNetMult = 1;
@@ -1682,7 +1818,31 @@ function renderPage(id){
   // Apply network mult to this page's tracking costs
   const _pageMult = G._curNetMult || 1.0;
   G._renderNetMult = _pageMult; // pages read this during their render
-  setTimeout(()=>{cnt.innerHTML=pg.render?pg.render():'';if(openWins['dossier'])renderDossier('dossier'); G._renderNetMult = 1.0;},120+Math.random()*200);
+  setTimeout(()=>{
+    if (token !== _renderToken) return; // the player already went elsewhere
+    try { cnt.innerHTML = buildPageHtml(id, pg); } finally { G._renderNetMult = 1.0; }
+    if(openWins['dossier'])renderDossier('dossier');
+  },120+Math.random()*200);
+}
+
+// ---- Offline networks: mirror links on the forum leak ----
+const DOMAIN_LABELS = {corp:'c0rp-1nt3rn4l.onion',offshore:'0ffsh0r3.onion',market:'m4rk3t.onion',shadow:'sh4d0w.onion',darkweb:'darkweb (0rg4n / h-tr4d3 / 4rm5)',intel:'1nt3l.onion'};
+function mirrorLinksHtml(){
+  const off = Object.entries(G.netStatus).filter(([d,s]) => s==='offline');
+  if (!off.length) return '';
+  return `<div class="ps"><div style="font-size:10px;color:var(--td);letter-spacing:1px;margin-bottom:8px">🪞 MIROIRS — RÉSEAUX HORS-LIGNE</div>
+    ${off.map(([d]) => G.unlockedPages?.has('net_'+d)
+      ? `<div style="font-size:11px;color:var(--gd)">✓ Miroir actif : ${DOMAIN_LABELS[d]||d}</div>`
+      : `<span class="pl" onclick="useMirror('${d}')">🪞 Miroir de ${DOMAIN_LABELS[d]||d} — accès alternatif</span>`).join('')}</div>`;
+}
+function useMirror(domain){
+  if (!DOMAIN_MAP[domain]) return;
+  if (!G.unlockedPages) G.unlockedPages = new Set();
+  G.unlockedPages.add('net_'+domain);
+  addT(2);
+  AUD.licenseOk();
+  showNotif('🪞 Miroir connecté', `${DOMAIN_LABELS[domain]||domain} accessible via le miroir.`, 'lic');
+  nav(DOMAIN_MAP[domain][0]);
 }
 function nav(id){
   if(!openWins['browser']){openWin('browser');return;}
@@ -1731,7 +1891,7 @@ Activez votre antivirus avec le code PIN. <span class="pl" onclick="openWin('ant
 <span class="pl" onclick="nav('blk')">📁 bl4ckm41l.onion — Archive chantage</span>
 <span class="pl" onclick="nav('shadow')">👥 sh4d0w.onion — Réseau fantôme</span>
 <span class="pl" onclick="nav('spectr3')">📩 sp3ctr3.onion — Dead drop SPECTR3</span><span class="pl" onclick="nav('organ_market')">🫀 0rg4n-m4rk3t.onion — Marché d'organes</span><span class="pl" onclick="nav('human_traf')">⛓️ h-tr4d3.onion — Trafic humain</span><span class="pl" onclick="nav('arms_heavy')">🔫 4rm5-c4t4log.onion — Armement lourd</span><span class="pl" onclick="nav('clients')">👥 Vos clients — Elias, Aurel &amp; Emree</span></div>
-<div class="ps"><div class="ptx">Preuves: <span style="color:var(--cy)">${G.evidence.length}/23</span> &nbsp;|&nbsp; Nœuds proxy: <span style="color:#00ddcc">${G.proxies.size}/6</span> &nbsp;|&nbsp; AV: <span style="color:${G.licActive?'var(--g)':'var(--r)'}">${G.licActive?'ACTIF':'INACTIF'}</span></div></div>
+<div class="ps"><div class="ptx">Preuves: <span style="color:var(--cy)">${G.evidence.length}/${G.EV_TOTAL}</span> &nbsp;|&nbsp; Nœuds proxy: <span style="color:#00ddcc">${G.proxies.size}/6</span> &nbsp;|&nbsp; AV: <span style="color:${G.licActive?'var(--g)':'var(--r)'}">${G.licActive?'ACTIF':'INACTIF'}</span></div></div>
 <div class="ps" style="border-color:rgba(0,204,187,.15)"><div style="font-size:10px;color:#00ddcc;margin-bottom:5px;letter-spacing:1px">📡 ASTUCE — NŒUDS PROXY TOR</div>
 <div class="ptx" style="font-size:11px">Des adresses de nœuds proxy sont cachées dans les pages du réseau.<br>Cherchez des codes surlignés en <span style="color:#00ddcc">cyan</span>. Cliquez dessus pour rerouter votre connexion et réduire votre traçage de <span style="color:var(--g)">-12%</span> chacun.</div></div>`;}},
 
@@ -1750,7 +1910,8 @@ J'ai travaillé pour eux 3 ans. Ce que j'ai vu... fraude, trafic, éliminations 
 <span style="color:var(--r)">MAMADOUSTAR</span> — le fondateur. Cerveau total de l'organisation. Introuvable.<br>
 <span style="color:var(--r)">TWEKAAZ</span> — son co-fondateur et bras droit. Coordonne le terrain depuis l'ombre.<br><br>
 Ces deux-là ont construit quelque chose d'indestructible... ou presque.<br>
-Leurs systèmes : <span style="color:var(--y)">c0rp-1nt3rn4l.onion</span></div></div>
+Leurs systèmes : <span style="color:var(--y)">c0rp-1nt3rn4l.onion</span><br><br>
+Relais de sortie que j'utilisais : ${pNode('pn1','tor-exit.anon7734.relay')}</div></div>
 <div class="ps"><div class="ptx" style="color:var(--r)">CORP_WATCH : "Ce thread sera supprimé dans 1h. Vos IP sont toutes enregistrées."</div></div>`;}},
 
 f_sp3:{url:'d4rkf0rum.onion/spectr3',render(){addT(0.74);return `<div class="pt">👥 SPECTR3 — MESSAGE PUBLIC</div>
@@ -1764,11 +1925,11 @@ f_av:{url:'d4rkf0rum.onion/av-guide',render(){addT(0.67);return `<div class="pt"
 <div class="ps"><div class="ptx">Sous GhostOS l'AV fonctionne avec des <span style="color:var(--cy)">codes PIN de licence</span> à durée limitée.<br><br>
 1. Recevez un PIN par mail de votre contact<br>
 2. Ouvrez Antivirus → entrez PIN → <strong>ACTIVER LICENCE</strong><br>
-3. Valide ~8 min — un nouveau code arrive avant expiration<br><br>
+3. Valide ${fmtMin(CONFIG.LIC_DUR_MS)} — un nouveau code arrive avant expiration<br><br>
 <span style="color:var(--r)">⚠ Licence expirée + virus actif = FIN DE PARTIE</span><br><br>
 CONTRE-MESURES DISPONIBLES :<br>
-🧹 <span style="color:var(--cy)">Purge cache TOR</span> — barre des tâches, cooldown 2min, -6% traçage<br>
-📡 <span style="color:#00ddcc">Nœuds proxy</span> — cachés dans les pages, -12% traçage chacun<br>
+🧹 <span style="color:var(--cy)">Purge cache TOR</span> — barre des tâches, cooldown ${fmtMin(CONFIG.PURGE_DELAY_MS)}, -${CONFIG.PURGE_AMOUNT}% traçage<br>
+📡 <span style="color:#00ddcc">Nœuds proxy</span> — cachés dans les pages, -${CONFIG.PROXY_REDUCTION}% traçage chacun<br>
 🔐 <span style="color:var(--g)">GhostVPN</span> — boutique, -15% vitesse de traçage permanente<br>
 🛡 <span style="color:var(--g)">TraceBlocker Pro</span> — boutique, -25% vitesse de traçage permanente</div></div>`;}},
 
@@ -1834,7 +1995,7 @@ Preuves: Virements confirmés, enregistrements audio, emails<br></div>
 ${pageEvBtn('intel_mole')}</div>`;}},
 
 corp:{url:'c0rp-1nt3rn4l.onion',render(){addT(2.88);randEv();return `<div class="pt">🏢 THE CORPORATION — PORTAIL</div>
-<div class="pw">⚠ ACCÈS NON AUTORISÉ — Traçage +2%</div>
+<div class="pw">⚠ ACCÈS NON AUTORISÉ — Traçage +2.9%</div>
 <div class="ps"><span class="pl" onclick="nav('c_fin')">💰 Finance &amp; Comptabilité</span>
 <span class="pl" onclick="nav('c_log')">🚢 Logistique &amp; Transport</span>
 <span class="pl" onclick="nav('c_mem')">📝 Mémos Exécutifs</span>
@@ -1846,7 +2007,7 @@ ${dlBtn('agent_manifest.bin')}
 ${dlBtn('tor_updater.bin')}</div>`;}},
 
 c_fin:{url:'c0rp-1nt3rn4l.onion/finance',render(){addT(3.58);return `<div class="pt">💰 FINANCE — COMPTES OFFSHORE</div>
-<div class="pw">⚠ Données classifiées — Traçage +2.5%</div>
+<div class="pw">⚠ Données classifiées — Traçage +3.6%</div>
 <div class="ps"><div class="ptx">RAPPORT Q3-2049 — OPÉRATION CLEAN<br><br>
 <pre style="font-size:10px;color:var(--td);overflow-x:auto">COMPTE        | BANQUE              | MONTANT
 --------------|---------------------|----------------
@@ -1884,7 +2045,7 @@ A-005 | DAGGER         | Chef Sécurité           | Chantage, intimidation</pre
 Nœud proxy interne détecté : ${pNode('pn4','hr-node.0xC3.corp')}</div>${pageEvBtn('c_hr')}</div>`;}},
 
 c_sec:{url:'c0rp-1nt3rn4l.onion/security',render(){addT(2.5);return `<div class="pt">🔒 SÉCURITÉ INTERNE — SURVEILLANCE</div>
-<div class="pw">⚠ Module sensible — Traçage +3%</div>
+<div class="pw">⚠ Module sensible — Traçage +2.5%</div>
 <div class="ps"><div class="ptx">PROGRAMME ARGUS — SURVEILLANCE CIVILE<br>
 Opérationnel depuis 2047. 847 cibles actives.<br>
 Journalistes: 112 | Activistes: 203 | Politiciens: 89 | Autres: 443<br>
@@ -1892,7 +2053,7 @@ Méthodes: Écoutes, accès aux comptes, suivi physique.<br>
 Coordinateur: EXEC-02</div>${pageEvBtn('c_sec')}</div>`;}},
 
 c_exec:{url:'c0rp-1nt3rn4l.onion/executive',render(){addT(3.2);randEv();return `<div class="pt">🚪 BUREAU EXÉCUTIF</div>
-<div class="pw">⚠ ACCÈS TRÈS RESTREINT — Traçage +4%</div>
+<div class="pw">⚠ ACCÈS TRÈS RESTREINT — Traçage +3.2%</div>
 <div class="ps"><div class="ptx">COMPTES PERSONNELS — DIRECTION THE CORPORATION<br><br>
 <pre style="font-size:10px;color:var(--td)">DIRIGEANT         | ALIAS        | COMPTE PERSONNEL  | SOLDE
 ------------------|--------------|-------------------|-----------------
@@ -1924,13 +2085,13 @@ CORP-CYP-01 à CORP-CYP-05 (Chypre)<br>
 Chacune recevant entre 20M€ et 150M€/an en fonds d'origine illicite</div>${pageEvBtn('off_shell')}</div>`;}},
 
 off_acc:{url:'0ffsh0r3.onion/accounts',render(){addT(2.8);return `<div class="pt">🔐 COMPTES OFFSHORE COMPLETS</div>
-<div class="pw">⚠ Données ultra-sensibles — Traçage +3.5%</div>
+<div class="pw">⚠ Données ultra-sensibles — Traçage +2.8%</div>
 <div class="ps"><div class="ptx">Relevés complets de 847 comptes offshore liés à THE CORPORATION.<br>
 Banques: 23 établissements dans 11 pays.<br>
 Période couverte: 2041-2049. Nœud : ${pNode('pn13','acc-node.0x6B.off')} Total cumulé: 4.7Md€.</div>${pageEvBtn('off_acc')}</div>`;}},
 
 market:{url:'m4rk3t.onion',render(){addT(2.5);randEv();return `<div class="pt">⚔️ MARCHÉ SOUTERRAIN</div>
-<div class="pw">⚠ ZONE HAUTEMENT SURVEILLÉE — Traçage +3%</div>
+<div class="pw">⚠ ZONE HAUTEMENT SURVEILLÉE — Traçage +2.5%</div>
 <div class="ps"><div class="ptx">VENDEUR: CORP-ARMORY [VÉRIFIÉ ████ 100%]<br>
 Catalogue Q4-2049 : 340 armes (fusils, explosifs, armes légères)<br>
 Acheteurs: Organisations terroristes [liste classifiée]<br>
@@ -1950,7 +2111,7 @@ Chiffre d'affaires: 340M€/an<br>
 Coordinateur: WRAITH (A-003)</div>${pageEvBtn('mkt_drug')}</div>`;}},
 
 mkt_lab:{url:'m4rk3t.onion/lab',render(){addT(3.2);return `<div class="pt">🧪 LABORATOIRE CLANDESTIN</div>
-<div class="pw">⚠ Données très sensibles — Traçage +4%</div>
+<div class="pw">⚠ Données très sensibles — Traçage +3.2%</div>
 <div class="ps"><div class="ptx">
 Localisation: Belgique — Zone industrielle [coordonnées classifiées]<br>
 Capacité: 800 kg/mois de classe A<br>
@@ -1985,7 +2146,7 @@ ${dlBtn('evidence_all.zip')}
 ${dlBtn('ghost_patchv9.exe')}</div>`;}},
 
 sh_exec:{url:'sh4d0w.onion/exec',render(){addT(4);randEv();return `<div class="pt">☠️ PROTOCOLE GHOST — ÉLIMINATIONS</div>
-<div class="pw">⚠ SURVEILLANCE MAXIMALE — Traçage +5%</div>
+<div class="pw">⚠ SURVEILLANCE MAXIMALE — Traçage +4%</div>
 <div class="ps"><div class="ptx">PROTOCOLE FANTÔME v9.1 — CONFIDENTIEL ABSOLU<br>DATE: 2049-11-28<br><br>
 "Les 23 sujets suivants représentent un risque critique pour l'Organisation.<br>Activation du protocole d'élimination autorisée.<br>Méthode: Accident, overdose, disparition. Délai: 72h."<br><br>
 Signé: <span style="color:var(--r)">MAMADOUSTAR (fondateur) — TWEKAAZ (co-fondateur)</span><br>Nœud shadow : ${pNode('pn10','shd-exec.0xF4.zero')}<br>
@@ -2005,7 +2166,7 @@ ${dlBtn('argus_targets.csv')}
 ${dlBtn('tor_updater.bin')}</div>`;}},
 
 sh_coup:{url:'sh4d0w.onion/coup',render(){addT(4.5);randEv();return `<div class="pt">💥 PLAN DE DÉSTABILISATION</div>
-<div class="pw">⚠ DOCUMENT ULTRA-SECRET — Traçage +6%</div>
+<div class="pw">⚠ DOCUMENT ULTRA-SECRET — Traçage +4.5%</div>
 <div class="ps"><div class="ptx">OPÉRATION FRACTURE — 2050<br>
 Pays ciblés: 2 gouvernements d'Europe de l'Est<br>
 Méthode: Corruption des institutions, manipulation médiatique,<br>déstabilisation économique ciblée, financement oppositions pro-CORP<br>
@@ -2027,14 +2188,14 @@ spectr3:{url:'sp3ctr3.onion',render(){addT(0.74);const can=G.evidence.length>=G.
 <span style="color:var(--y)">2.</span> Purgez le cache TOR régulièrement (barre des tâches)<br>
 <span style="color:var(--y)">3.</span> Cherchez les nœuds proxy 📡 dans les pages (cyan, cliquables)<br>
 <span style="color:var(--y)">4.</span> Achetez GhostVPN si vous avez des crédits<br>
-<span style="color:var(--y)">5.</span> Il vous faut ${G.EVID_NEED} preuves sur 23 pour soumettre<br><br>
+<span style="color:var(--y)">5.</span> Il vous faut ${G.EVID_NEED} preuves sur ${G.EV_TOTAL} pour soumettre<br><br>
 Pour les preuves les plus difficiles: shadow/coup, shadow/exec,<br>intel/mole, sp3ctr3.onion/advanced — ne les négligez pas.<br>— SPECTR3<br>Nœud sécurisé : ${pNode('pn12','sp3-relay.0xA7.tor')}"</div></div>
-<div class="ps"><div class="ptx">Preuves: <span style="color:var(--cy)">${G.evidence.length}/23</span> — Statut: <span style="color:${can?'var(--g)':'var(--r)'}">${can?'✅ PRÊT À SOUMETTRE':'❌ INCOMPLET'}</span></div>
+<div class="ps"><div class="ptx">Preuves: <span style="color:var(--cy)">${G.evidence.length}/${G.EV_TOTAL}</span> — Statut: <span style="color:${can?'var(--g)':'var(--r)'}">${can?'✅ PRÊT À SOUMETTRE':'❌ INCOMPLET'}</span></div>
 ${can?`<button style="width:100%;margin-top:8px;padding:8px;background:rgba(0,255,65,.1);border:1px solid var(--g);color:var(--g);font-family:var(--font);font-size:11px;cursor:pointer;border-radius:2px;letter-spacing:2px;" onclick="openWin('dossier')">[ OUVRIR LE DOSSIER — SOUMETTRE ]</button>`:''}
 <span class="pl" onclick="nav('sp3_adv')" style="margin-top:10px">→ Accès avancé — sp3ctr3.onion/advanced</span></div>`;}},
 
 sp3_adv:{url:'sp3ctr3.onion/advanced',render(){addT(2.5);return `<div class="pt">📩 DEAD DROP AVANCÉ — SPECTR3</div>
-<div class="pw">⚠ Connexion très sensible — Traçage +3%</div>
+<div class="pw">⚠ Connexion très sensible — Traçage +2.5%</div>
 <div class="ps"><div class="ptx">Fichier classifié supplémentaire :<br>
 PROTOCOLE D'ACTIVATION — Codename: OMEGA<br>
 Si THE CORP détecte une fuite majeure, OMEGA efface automatiquement<br>toutes les preuves numériques dans un rayon de 3 nodes.<br>
@@ -2078,7 +2239,7 @@ Object.assign(PAGES, {
   organ_market: { url:'0rg4n-m4rk3t.onion', render() {
     addT(4.5);
     return `<div class="pt">🫀 0RG4N-M4RK3T — MARCHÉ D'ORGANES</div>
-    <div class="pw">⚠ CONTENU EXTRÊMEMENT SENSIBLE — Traçage +6%</div>
+    <div class="pw">⚠ CONTENU EXTRÊMEMENT SENSIBLE — Traçage +4.5%</div>
     <div class="ps" style="border-color:rgba(255,0,0,.2)">
       <div style="font-size:10px;color:var(--r);letter-spacing:1px;margin-bottom:8px">PLATEFORME CERTIFIÉE THE CORPORATION — V4.2</div>
       <div class="ptx">Vente d'organes humains prélevés sur des personnes vivantes ou décédées.<br>
@@ -2122,7 +2283,7 @@ Object.assign(PAGES, {
   human_traf: { url:'h-tr4d3.onion/listings', render() {
     addT(5.5);
     return `<div class="pt">⛓️ H-TR4D3 — RÉSEAU DE TRAITE HUMAINE</div>
-    <div class="pw">⚠ PAGE ULTRA SENSIBLE — Traçage +7% — DOCUMENT JURIDIQUE CRITIQUE</div>
+    <div class="pw">⚠ PAGE ULTRA SENSIBLE — Traçage +5.5% — DOCUMENT JURIDIQUE CRITIQUE</div>
     <div class="ps" style="border-color:rgba(255,0,0,.25)">
       <div style="font-size:10px;color:var(--r);letter-spacing:1px;margin-bottom:6px">RÉSEAU OPÉRATIONNEL DEPUIS 2039 — MAMADOUSTAR &amp; TWEKAAZ</div>
       <div class="ptx">
@@ -2159,7 +2320,7 @@ Object.assign(PAGES, {
   // ---- VICTIMS DATABASE ----
   victims_db: { url:'h-tr4d3.onion/victims', render() {
     addT(4); return `<div class="pt">📋 REGISTRE DES VICTIMES — THE CORPORATION</div>
-    <div class="pw">⚠ DOCUMENT JUDICIAIRE MAJEUR — Traçage +5%</div>
+    <div class="pw">⚠ DOCUMENT JUDICIAIRE MAJEUR — Traçage +4%</div>
     <div class="ps">
       <div class="ptx">
       EXTRAIT — VICTIMES DIRECTES DE LA CORPORATION<br><br>
@@ -2191,7 +2352,7 @@ V-2047-03 | EMREE   | Rein droit prélevé (11/2047)
   arms_heavy: { url:'4rm5-c4t4log.onion/heavy', render() {
     addT(4.5);
     return `<div class="pt">🔫 4RM5-C4T4LOG — ARMEMENT LOURD</div>
-    <div class="pw">⚠ ZONE TRÈS SURVEILLÉE — Traçage +6%</div>
+    <div class="pw">⚠ ZONE TRÈS SURVEILLÉE — Traçage +4.5%</div>
     <div class="ps">
       <div style="font-size:10px;color:var(--td);letter-spacing:1px;margin-bottom:8px">CATALOGUE COMPLET — Q4 2049 — THE CORPORATION ARMORY</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
@@ -2326,12 +2487,12 @@ const ENC_BODY=`<span class="enn">░█▓▒░█▓░▓█░▒▓█░�
 <span class="enr">Votre mission :</span>
 <span class="enh">&gt; Naviguer sur le darknet — visiter leurs systèmes internes</span>
 <span class="enh">&gt; Trouver les preuves et cliquer [ 🔒 SÉCURISER LA PREUVE ]</span>
-<span class="enh">&gt; Collecter au moins 18 preuves sur 23</span>
+<span class="enh">&gt; Collecter au moins ${CONFIG.EVID_NEED} preuves sur __EV_TOTAL__</span>
 <span class="enh">&gt; Soumettre le dossier dans les 12 heures</span>
 <span class="enn">Ω∆∫∑π≈◊∂∆√∫Ω÷π∑◊≈</span>
 <span class="enr">CONTRE-MESURES — utilisez-les :</span>
-<span class="enh">🧹 Purge cache TOR</span> <span class="enr">— barre des tâches, cooldown 2min, -6% traçage</span>
-<span class="enh">📡 Nœuds proxy cachés</span> <span class="enr">— dans les pages, texte cyan cliquable, -12% chacun</span>
+<span class="enh">🧹 Purge cache TOR</span> <span class="enr">— barre des tâches, cooldown ${fmtMin(CONFIG.PURGE_DELAY_MS)}, -${CONFIG.PURGE_AMOUNT}% traçage</span>
+<span class="enh">📡 Nœuds proxy cachés</span> <span class="enr">— dans les pages, texte cyan cliquable, -${CONFIG.PROXY_REDUCTION}% chacun</span>
 <span class="enh">🔐 GhostVPN / TraceBlocker</span> <span class="enr">— boutique, réduit la vitesse de traçage en permanence</span>
 <span class="enn">∂÷π≈√∑∫◊∆Ω≈÷π◊∑√∫∂÷∆</span>
 <span class="enr">MAIS — si vous vous faites tracer trop fort, ils enverront un</span> <span class="enred">VIRUS DESTRUCTEUR</span><span class="enr">.</span>
@@ -2389,7 +2550,7 @@ Faites que ça compte.
 P.S. Nos dossiers complets sont sur sp3ctr3-cl13nts.onion`
   });
 
-  addMail({id:'sp3_init',from:'░░░░░░░░░@gh0st.onion',subject:'[CHIFFRÉ] Message urgent — Lisez immédiatement',unread:true,urgent:true,encrypted:true,body:ENC_BODY});
+  addMail({id:'sp3_init',from:'░░░░░░░░░@gh0st.onion',subject:'[CHIFFRÉ] Message urgent — Lisez immédiatement',unread:true,urgent:true,encrypted:true,body:ENC_BODY.replace('__EV_TOTAL__', G.EV_TOTAL)});
 }
 
 // ================================================================
@@ -2409,28 +2570,39 @@ function buyItem(id,price){
       showNotif('🛡 TraceBlocker Pro installé','Vitesse de traçage réduite de 25% en permanence.','lic');break;
     case 'purgeTurbo':
       if(G.software.purgeTurbo){showNotif('ℹ️ Déjà installé','PurgeTurbo est déjà actif.','warn');G.coins+=price;updateCoins();return;}
-      G.software.purgeTurbo=true;G.PURGE_DELAY=60000;
-      showNotif('⚡ PurgeTurbo installé','Cooldown purge réduit à 60 secondes.','lic');break;
+      G.software.purgeTurbo=true;G.PURGE_DELAY=CONFIG.PURGE_TURBO_MS;
+      showNotif('⚡ PurgeTurbo installé',`Cooldown purge réduit à ${CONFIG.PURGE_TURBO_MS/1000} secondes.`,'lic');break;
     case 'ghostCloak':
       if(G.software.ghostCloak){showNotif('ℹ️ Déjà installé','GhostCloak est déjà actif.','warn');G.coins+=price;updateCoins();return;}
       G.software.ghostCloak=true;
       showNotif('👻 GhostCloak installé','Cliquez sur 👻 dans la barre des tâches pour activer le mode furtif.','lic');
       updateCloakWidget();break;
-    case 'scan_proxy':
-      const unfound=(['pn1','pn2','pn3','pn4','pn5','pn6','pn7','pn8','pn9','pn10','pn11','pn12','pn13','pn14']).filter(p=>!G.proxies.has(p));
+    case 'scan_proxy': {
+      const unfound=Object.keys(PROXY_LOCATIONS).filter(p=>!G.proxies.has(p));
       if(!unfound.length){showNotif('📡 Tous trouvés !','Tous les nœuds proxy ont été exploités.','warn');G.coins+=price;updateCoins();return;}
-      const pages_map={'pn1':'f_corp','pn2':'f_surv','pn3':'intel','pn4':'c_hr','pn5':'offshore','pn6':'shadow','pn7':'c_mem','pn8':'blk','pn9':'market','pn10':'sh_exec','pn11':'f_mole_src','pn12':'spectr3','pn13':'off_acc','pn14':'intel_mole'};
-      showNotif('📡 Scanner proxy','Nœud détecté sur : '+unfound.map(p=>pages_map[p]||p).join(', '),'proxy');break;
+      const p=unfound[Math.floor(Math.random()*unfound.length)];
+      const [pg,inSrc]=PROXY_LOCATIONS[p];
+      showNotif('📡 Scanner proxy',`Nœud détecté ${inSrc?'dans le code source de':'sur'} : ${PAGES[pg]?.url||pg}`,'proxy');break;
+    }
     case 'verifier':
-      G.verifierUses += 3;
-      showNotif('🔬 Vérificateur','3 analyses disponibles. Le bouton ANALYSER est maintenant actif sur les pages.','lic');
-      if(G.hist[G.histIdx]) renderPage(G.hist[G.histIdx]);
+      G.verifierUses += CONFIG.VERIFIER_USES;
+      showNotif('🔬 Vérificateur',`${G.verifierUses} analyse(s) disponible(s). Le bouton ANALYSER est actif sur les pages et dans le Dossier.`,'lic');
+      refreshPage();
       if(openWins['dossier']) renderDossier('dossier');
       break;
-      const missing=Object.values(EV).filter(e=>!G.evidence.find(x=>x.id===e.id));
-      if(!missing.length){showNotif('🔍 Complet !','Toutes les preuves sont trouvées.','warn');G.coins+=price;updateCoins();return;}
-      const r=missing[Math.floor(Math.random()*missing.length)];
-      showNotif('🔍 Indice','Cherchez : '+r.n+' (tag: '+r.tag+')','lic');break;
+    case 'hint': {
+      // Only point to proofs that actually exist this run and are not collected yet
+      const spots=[
+        ...Object.entries(G.evMap).map(([pg,ev])=>({ev,where:'page '+(PAGES[pg]?.url||pg)})),
+        ...Object.entries(G.inspMap).map(([pg,ev])=>({ev,where:'code source de '+(PAGES[pg]?.url||pg)+' (clic droit → Inspecter)'})),
+        ...Object.entries(G.dlMap).map(([f,ev])=>({ev,where:'fichier '+f})),
+      ].filter(x=>!G.evidence.find(e=>e.id===x.ev));
+      if(!spots.length){showNotif('🔍 Complet !','Toutes les preuves sont trouvées.','warn');G.coins+=price;updateCoins();return;}
+      const r=spots[Math.floor(Math.random()*spots.length)];
+      showNotif('🔍 Indice',`${EV[r.ev]?.n} — ${r.where}`,'lic');
+      addMail({id:'hint_'+Date.now(),from:'system@ghostos.local',subject:'🔍 Indice — '+EV[r.ev]?.n,unread:true,body:`Preuve non collectée :\n\n${EV[r.ev]?.n}\nEmplacement : ${r.where}\n\n— GhostOS`});
+      break;
+    }
     case 'purge_big':
       G.tracking=Math.max(0,G.tracking-18);updateTrackUI();
       showNotif('🧹 Purge Massive','Traçage réduit de 18% !','lic');trigGlitch(1);break;
@@ -2451,8 +2623,9 @@ function buyItem(id,price){
 // ================================================================
 function submitDossier(){
   if(G.evidence.length<G.EVID_NEED){showNotif('❌ Dossier incomplet',`Il vous faut ${G.EVID_NEED} preuves.`,'err');return;}
+  if(G.gameOver)return;
   const fakeNotRemoved=G.evidence.filter(e=>G.fakeEvIds.has(e.id));
-  if(fakeNotRemoved.length>2){
+  if(fakeNotRemoved.length>CONFIG.MAX_FAKES){
     trigGlitch(4);AUD.lose();
     showNotif('❌ DOSSIER REJETÉ',`${fakeNotRemoved.length} fausses preuves — dossier non recevable.`,'err');
     setTimeout(()=>showLose('DOSSIER REJETÉ',`Le dossier contenait ${fakeNotRemoved.length} pièces falsifiées.
@@ -2462,8 +2635,11 @@ Retirez les fausses preuves avant de soumettre.
 Utilisez le Vérificateur en boutique.`),1500);
     return;
   }
+  // Freeze every threat during the transmission
+  G.gameOver=true;
+  const ending = !twistTriggered ? 'normal' : G.omegaFound ? 'true' : 'bitter';
   trigGlitch(3);showNotif('📤 Dossier soumis...','Transmission sécurisée en cours...','lic');
-  setTimeout(()=>{showNotif('✅ TRANSMISSION RÉUSSIE','Les autorités ont reçu les preuves !','lic');setTimeout(showWin,1500);},2500);
+  setTimeout(()=>{showNotif('✅ TRANSMISSION RÉUSSIE','Les autorités ont reçu les preuves !','lic');setTimeout(()=>showWin(ending),1500);},2500);
 }
 
 // ================================================================
@@ -2481,16 +2657,16 @@ function activateCloak() {
     showNotif('⏳ Cooldown','GhostCloak disponible dans ' + rem + 's.','warn'); return;
   }
   G.cloakActive = true;
-  G.cloakExpiry = Date.now() + 45000;
-  G.cloakCooldown = Date.now() + 45000 + 180000;
-  showNotif('👻 GHOSTCLOAK ACTIF','Mode furtif — 45 secondes sans traçage !','lic');
+  G.cloakExpiry = Date.now() + CONFIG.CLOAK_DUR_MS;
+  G.cloakCooldown = Date.now() + CONFIG.CLOAK_DUR_MS + CONFIG.CLOAK_CD_MS;
+  showNotif('👻 GHOSTCLOAK ACTIF',`Mode furtif — ${CONFIG.CLOAK_DUR_MS/1000} secondes sans traçage !`,'lic');
   AUD.proxy();
   updateCloakWidget();
-  setTimeout(() => {
+  CLOCK.after(CONFIG.CLOAK_DUR_MS, () => {
     G.cloakActive = false;
     updateCloakWidget();
-    showNotif('👻 GhostCloak expiré','Mode furtif terminé. Cooldown 3 min.','warn');
-  }, 45000);
+    showNotif('👻 GhostCloak expiré',`Mode furtif terminé. Cooldown ${fmtMin(CONFIG.CLOAK_CD_MS)}.`,'warn');
+  });
 }
 
 function updateCloakWidget() {
@@ -2518,6 +2694,7 @@ setInterval(() => { if (G.running && G.software.ghostCloak) updateCloakWidget();
 function addT(n){
   if(G.gameOver) return;
   if(G.paused) return;
+  if(G._silentRender) return; // page refresh: the visit was already paid
   if(G.cloakActive) return;
   // netMult from _renderNetMult (set during page render) or _curNetMult for collect
   const netMult = G._renderNetMult || 1.0;
@@ -2625,11 +2802,12 @@ function runScan(wid){
 }
 
 function randEv(){
-  if(G.gameOver)return;
+  if(G.gameOver||G.paused||G._silentRender)return;
   const r=Math.random();
   if(r<0.2)trigGlitch(3);
-  else if(r<0.35&&!G.paused)trigVirus();
+  else if(r<0.35)trigVirus();
   else if(r<0.45){showNotif('👁️ Surveillance','Activité suspecte détectée.','warn');addT(2.5);}
+  else if(r<0.53)trigSmartVirus();
 }
 
 // ================================================================
@@ -2711,10 +2889,10 @@ function rClient(){
 function rTemplate(){ return MISSION_TEMPLATES[Math.floor(Math.random()*MISSION_TEMPLATES.length)]; }
 
 // How long the offer email stays open before strike (real seconds)
-const MISSION_WORK_TTL   = 4 * 60 * 1000; // 4 real min to launch the hack after receiving
-const MISSION_INTERVAL   = 7 * 60 * 1000; // new mission every 7 real min
+const MISSION_WORK_TTL   = CONFIG.MISSION_TTL_MS;      // time to launch the hack after receiving
+const MISSION_INTERVAL   = CONFIG.MISSION_INTERVAL_MS; // delay before the next mission
 
-let missionOfferTimer = null;
+let missionNextTimer = null;
 let missionWorkTimer  = null;
 let missionCountdown  = 0; // remaining ms for current deadline shown in modal
 
@@ -2728,7 +2906,7 @@ function sendMissionEmail() {
   const mid    = 'mission_' + G.missionCount;
   const title  = tmpl.genTitle();
   const desc   = tmpl.genDesc(client);
-  // SPECTR3 auto-accepts — mission is immediately active with 3min deadline
+  // SPECTR3 auto-accepts — mission is immediately active
   const mission = {
     id: mid, client, tmpl, reward,
     puzzle: tmpl.puzzle,
@@ -2744,26 +2922,29 @@ function sendMissionEmail() {
     unread: true, urgent: true,
     missionId: mid,
     body:
-`MISSION TRANSMISE PAR SPECTR3\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nClient : ${client.prefix} ${client.name} (@7uP.onion)\nMission : ${title}\n\n${desc}\n\nRémunération : 💰 ${reward} crédits\n\n⚠ DÉLAI : 4 minutes pour lancer le hack.\nPassé ce délai = ÉCHEC + STRIKE.\n\n— SPECTR3 (intermédiaire certifié)`
+`MISSION TRANSMISE PAR SPECTR3\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nClient : ${client.prefix} ${client.name} (@7uP.onion)\nMission : ${title}\n\n${desc}\n\nRémunération : 💰 ${reward} crédits\n\n⚠ DÉLAI : ${fmtMin(MISSION_WORK_TTL)} pour lancer le hack.\nPassé ce délai = ÉCHEC + STRIKE.\n\n— SPECTR3 (intermédiaire certifié)`
   });
-  showNotif(`🎯 MISSION REÇUE`, `${client.prefix} ${client.name} — 3 min pour lancer le hack !`, 'warn');
+  showNotif(`🎯 MISSION REÇUE`, `${client.prefix} ${client.name} — ${fmtMin(MISSION_WORK_TTL)} pour lancer le hack !`, 'warn');
   AUD.urgentMail();
   updateMissionWidget();
-  // Start 3min work timer immediately
-  clearTimeout(missionWorkTimer);
-  missionWorkTimer = setTimeout(() => {
-    if (G.activeMission?.id === mid && G.activeMission.state === 'active') {
+  // Work timer starts immediately
+  CLOCK.cancel(missionWorkTimer);
+  missionWorkTimer = CLOCK.after(MISSION_WORK_TTL, () => {
+    // A hack in progress is not interrupted: its own timer decides
+    if (G.activeMission?.id === mid && G.activeMission.state === 'active' && !isMinigameOpen()) {
       addStrike(`Mission expirée (non lancée) : "${title}"`);
       G.activeMission = null;
       updateMissionWidget();
       schedNextMission();
     }
-  }, MISSION_WORK_TTL);
+  });
 }
 
-function schedNextMission() {
+// Only one "next mission" timer exists at any time.
+function schedNextMission(delay = MISSION_INTERVAL) {
   if (G.gameOver) return;
-  setTimeout(() => { if (!G.gameOver) sendMissionEmail(); }, MISSION_INTERVAL);
+  CLOCK.cancel(missionNextTimer);
+  missionNextTimer = CLOCK.after(delay, () => { if (!G.gameOver) sendMissionEmail(); });
 }
 
 function showMissionModal() {
@@ -2788,7 +2969,7 @@ function showMissionModal() {
       ⏳ Temps restant : <strong id="m-live-cd">${rm}m ${String(rs).padStart(2,'0')}s</strong>
     </div>
     <div class="m-btns">
-      <button class="m-accept" onclick="closeMissionModal();launchMinigame(G.activeMission)">[ ▶ LANCER LE HACK ]</button>
+      <button class="m-accept" onclick="closeMissionModal();if(G.activeMission)launchMinigame(G.activeMission)">[ ▶ LANCER LE HACK ]</button>
       <button class="m-skip" style="font-size:10px;padding:9px 10px;" onclick="closeMissionModal()">Fermer</button>
     </div>`;
   modal.classList.add('on');
@@ -2824,7 +3005,7 @@ function updateMissionWidget() {
   const timeStr = `${rm}:${String(rs).padStart(2,'0')}`;
   if (rem < 60000) w.classList.add('urgent'); else w.classList.remove('urgent');
   l.innerHTML = `▶ LANCER HACK — ${m.client.name} <span style="font-size:9px;opacity:.8">(${timeStr})</span>`;
-  w.onclick = () => { const cur = G.activeMission; if (cur) launchMinigame(cur); };
+  w.onclick = () => { const cur = G.activeMission; if (cur) launchMinigame(cur); else showMissionModal(); };
 }
 
 // Keep the mission widget countdown live
@@ -2838,11 +3019,11 @@ setInterval(() => {
 function addStrike(reason) {
   G.strikes++;
   updateStrikeWidget();
-  showNotif(`⚠ STRIKE ${G.strikes}/3 !`, reason, 'err');
+  showNotif(`⚠ STRIKE ${G.strikes}/${G.MAX_STRIKES} !`, reason, 'err');
   AUD.virusAlert();
   trigGlitch(3);
   if (G.strikes >= G.MAX_STRIKES) {
-    setTimeout(() => showLose('VIRÉ', `Vous avez accumulé 3 échecs.\nVos clients ont perdu confiance.\nVous êtes renvoyé de l'opération.\n\nRaison du dernier échec :\n${reason}`), 600);
+    setTimeout(() => showLose('VIRÉ', `Vous avez accumulé ${G.MAX_STRIKES} échecs.\nVos clients ont perdu confiance.\nVous êtes renvoyé de l'opération.\n\nRaison du dernier échec :\n${reason}`), 600);
   }
 }
 
@@ -2863,7 +3044,12 @@ function updateStrikeWidget() {
 // ================================================================
 let mg = null; // current minigame state
 
+function isMinigameOpen() { return !!document.getElementById('mg-modal')?.classList.contains('on'); }
+
 function launchMinigame(mission) {
+  if (!mission || G.gameOver || isMinigameOpen()) return;
+  mission.state = 'running';
+  CLOCK.cancel(missionWorkTimer); // the hack is launched: the launch deadline no longer applies
   mg = null;
   const type = mission.puzzle;
   document.getElementById('mg-modal').classList.add('on');
@@ -2929,7 +3115,7 @@ function buildSeqPuzzle(mission) {
       } else {
         step = 0; mg.step = 0;
         const inp = document.getElementById('sq-input');
-        if (inp) inp.innerHTML = `<span style="color:var(--r)">Erreur ${attempts}/3</span> — recommencez`;
+        if (inp) inp.innerHTML = `<span style="color:var(--r)">Erreur ${attempts}/${MAX_ERRORS}</span> — recommencez`;
       }
     }
   };
@@ -2937,10 +3123,11 @@ function buildSeqPuzzle(mission) {
   // Timer
   clearInterval(window._mgTimerIv);
   window._mgTimerIv = setInterval(() => {
+    if (G.paused) return;
     timeLeft--;
     const tf = document.getElementById('mg-tf');
     if (tf) { tf.style.width=(timeLeft/60*100)+'%'; tf.className='mg-tfill'+(timeLeft<20?' crit':timeLeft<35?' low':''); }
-    if (timeLeft<=0) { clearInterval(window._mgTimerIv); document.getElementById('mg-body').innerHTML+='<div class="mg-fb err">⏱ Temps écoulé — échec.</div>'; setTimeout(()=>closeMG(false),1200); }
+    if (timeLeft<=0) { clearInterval(window._mgTimerIv); const b=document.getElementById('mg-body'); if(b) b.insertAdjacentHTML('beforeend','<div class="mg-fb err">⏱ Temps écoulé — échec.</div>'); setTimeout(()=>closeMG(false),1200); }
   }, 1000);
 }
 
@@ -2996,7 +3183,7 @@ function buildRoutePuzzle(mission) {
     gridHTML += '</div>';
     document.getElementById('mg-body').innerHTML = `
       <div class="mg-instr">Tracez un chemin de <span style="color:var(--g)">S</span> jusqu'à <span style="color:var(--y)">E</span> en cliquant sur les cases adjacentes. Évitez les cases bloquées (█).</div>
-      <div class="mg-tbar"><div class="mg-tfill${timeLeft<25?' crit':timeLeft<45?' low':''}" id="mg-tf" style="width:${(timeLeft/75)*100}%"></div></div>
+      <div class="mg-tbar"><div class="mg-tfill${timeLeft<25?' crit':timeLeft<45?' low':''}" id="mg-tf" style="width:${(timeLeft/90)*100}%"></div></div>
       ${gridHTML}
       <div id="rt-fb"></div>`;
   }
@@ -3030,6 +3217,7 @@ function buildRoutePuzzle(mission) {
 
   clearInterval(window._mgTimerIv);
   window._mgTimerIv = setInterval(()=>{
+    if (G.paused) return;
     timeLeft--;
     const tf=document.getElementById('mg-tf');
     if(tf){tf.style.width=(timeLeft/90*100)+'%';tf.className='mg-tfill'+(timeLeft<30?' crit':timeLeft<55?' low':'');}
@@ -3088,6 +3276,7 @@ function buildDecodePuzzle(mission) {
 
   clearInterval(window._mgTimerIv);
   window._mgTimerIv=setInterval(()=>{
+    if (G.paused) return;
     timeLeft--;
     const tf=document.getElementById('mg-tf');
     if(tf){tf.style.width=(timeLeft/60*100)+'%';tf.className='mg-tfill'+(timeLeft<20?' crit':timeLeft<35?' low':'');}
@@ -3252,12 +3441,12 @@ const SCREAMER_MAX = 5;
 
 function schedScreamer() {
   if (screamerFired >= SCREAMER_MAX || G.gameOver) return;
-  // 2.5 to 6 minutes between screamers (more frequent for 25min game)
+  // 2.5 to 6 minutes between screamers
   const delay = (2.5 * 60 + Math.random() * 3.5 * 60) * 1000;
-  setTimeout(() => {
-    if (!G.gameOver && screamerFired < SCREAMER_MAX) fireScreamer();
+  CLOCK.after(delay, () => {
+    if (!G.gameOver && screamerFired < SCREAMER_MAX && !isMinigameOpen()) fireScreamer();
     schedScreamer();
-  }, delay);
+  });
 }
 
 function fireScreamer() {
@@ -3348,6 +3537,7 @@ function closeScreamer() {
 let intrusionTarget = null; // { id, def }
 
 function launchIntrusionMG(evId, evDef) {
+  if (isMinigameOpen()) { finalizeCollect(evId, evDef); return; }
   intrusionTarget = { id: evId, def: evDef };
   // Pick one of the existing 3 puzzle types randomly
   const types = ['sequence', 'route', 'decode'];
@@ -3389,6 +3579,7 @@ function closeMG(success) {
 
   // Handle intrusion result
   if (intrusionTarget) {
+    if (G.gameOver) { intrusionTarget = null; return; }
     if (success) {
       finalizeCollect(intrusionTarget.id, intrusionTarget.def);
       showNotif('✅ Intrusion repoussée !', 'Preuve sécurisée malgré l\'attaque.', 'lic');
@@ -3504,17 +3695,17 @@ function initProceduralGen() {
   G.secondaryObj = {...obj, done:false};
 
   // 4. Delayed notifications
-  setTimeout(() => {
+  CLOCK.after(6000, () => {
     if (G.gameOver) return;
     const STATUS_NAMES = {corp:'LE CORP',offshore:'OFFSHORE',market:'MARCHÉ',shadow:'SHADOW',darkweb:'DARKWEB',intel:'INTEL'};
     const mon = Object.entries(G.netStatus).find(([,v])=>v==='monitored');
     const sec = Object.entries(G.netStatus).find(([,v])=>v==='secure');
     const off = Object.entries(G.netStatus).find(([,v])=>v==='offline');
-    if (mon) showNotif('⚠ RÉSEAU SURVEILLÉ', `"${STATUS_NAMES[mon[0]]||mon[0]}" — traçage ×2 ce run`, 'err');
-    if (sec) showNotif('🛡 RÉSEAU SÉCURISÉ',  `"${STATUS_NAMES[sec[0]]||sec[0]}" — traçage ×0.5 ce run`, 'lic');
+    if (mon) showNotif('⚠ RÉSEAU SURVEILLÉ', `"${STATUS_NAMES[mon[0]]||mon[0]}" — traçage ×${CONFIG.NET_MONITORED_MULT} ce run`, 'err');
+    if (sec) showNotif('🛡 RÉSEAU SÉCURISÉ',  `"${STATUS_NAMES[sec[0]]||sec[0]}" — traçage ×${CONFIG.NET_SECURE_MULT} ce run`, 'lic');
     if (off) showNotif('🚫 RÉSEAU HORS-LIGNE',`"${STATUS_NAMES[off[0]]||off[0]}" — cherchez le miroir dans le forum`, 'warn');
     showNotif('🎯 OBJECTIF SECONDAIRE', G.secondaryObj.name + ' — voir Dossier', 'warn');
-  }, 6000);
+  });
 }
 
 function getNetworkMult(pageId) {
@@ -3522,8 +3713,8 @@ function getNetworkMult(pageId) {
   for (const [domain, pages] of Object.entries(DOMAIN_MAP)) {
     if (pages.includes(pageId)) {
       const st = G.netStatus[domain];
-      if (st === 'monitored') return 1.5;
-      if (st === 'secure')    return 0.5;
+      if (st === 'monitored') return CONFIG.NET_MONITORED_MULT;
+      if (st === 'secure')    return CONFIG.NET_SECURE_MULT;
     }
   }
   return 1.0;
@@ -3632,12 +3823,12 @@ function schedCorpAttack() {
   if (G.gameOver) return;
   // First attack after 3-5 min, then every 4-7 min
   const delay = (corpAttackCount === 0 ? 3 : 4) * 60000 + Math.random() * 3 * 60000;
-  setTimeout(() => {
+  CLOCK.after(delay, () => {
     if (!G.gameOver) {
       fireCorpAttack();
       schedCorpAttack();
     }
-  }, delay);
+  });
 }
 
 function fireCorpAttack() {
@@ -3797,7 +3988,7 @@ function virusMirror() {
   });
   addT(2);
   // Auto-clear after 30s or on scan
-  setTimeout(() => { if (activeSmartVirus === 'mirror') clearSmartVirus(); }, 30000);
+  CLOCK.after(30000, () => { if (activeSmartVirus === 'mirror') clearSmartVirus(); });
 }
 
 // 🧠 FAKE UI — replaces purge button with a trap
@@ -3818,7 +4009,7 @@ function virusFakeUI() {
     trigGlitch(3);
     addT(4.0);
     AUD.virusAlert();
-    showNotif('☠️ PIÈGE !', 'Faux bouton purge — +12% traçage !', 'err');
+    showNotif('☠️ PIÈGE !', 'Faux bouton purge — votre traçage augmente !', 'err');
     fake.remove();
     if (realPurge) realPurge.style.display = '';
     clearSmartVirus();
@@ -3826,13 +4017,13 @@ function virusFakeUI() {
   realPurge.parentNode.insertBefore(fake, realPurge.nextSibling);
   addT(1);
   // Real purge hidden, auto-restore after 45s
-  setTimeout(() => {
+  CLOCK.after(45000, () => {
     if (activeSmartVirus === 'fakeui') {
       fake.remove();
       if (realPurge) realPurge.style.display = '';
       clearSmartVirus();
     }
-  }, 45000);
+  });
 }
 
 // 🐌 LAG — delays all actions by 800ms
@@ -3847,6 +4038,7 @@ function virusLag() {
   // Auto-clear after 40s or scan
   let lagSecs = 40;
   const lagIv = setInterval(() => {
+    if (G.paused) return;
     lagSecs--;
     if (lagSecs <= 0 || !G._lagActive) {
       clearInterval(lagIv);
@@ -3859,11 +4051,16 @@ function virusLag() {
 
 // Patch click handler for lag effect
 const _origDocClick = document.onclick;
+// Each click is delayed once; the replayed click must pass through
+// (before, it was caught again and delayed forever while the virus was active).
+let _lagReplay = false;
 document.addEventListener('click', (e) => {
-  if (G._lagActive && G.running && !G.gameOver) {
+  if (_lagReplay) return;
+  if (G._lagActive && G.running && !G.gameOver && !G.paused) {
     e.stopImmediatePropagation();
-    const clone = e.target;
-    setTimeout(() => { clone.click?.(); }, 800);
+    e.preventDefault();
+    const target = e.target;
+    setTimeout(() => { _lagReplay = true; try { target.click?.(); } finally { _lagReplay = false; } }, 800);
   }
 }, true);
 
@@ -3875,14 +4072,14 @@ function virusCorrupt() {
   addT(2);
   if (openWins['dossier']) renderDossier('dossier');
   // Auto-clear after 35s
-  setTimeout(() => {
+  CLOCK.after(35000, () => {
     if (activeSmartVirus === 'corrupt') {
       G._corruptedDossier = false;
       clearSmartVirus();
       if (openWins['dossier']) renderDossier('dossier');
       showNotif('✅ Dossier restauré', 'Les données ont été récupérées.', 'lic');
     }
-  }, 35000);
+  });
 }
 
 // ================================================================
@@ -3901,7 +4098,7 @@ const HIDDEN_PAGES = {
   hidden_accounts: { url:'c0rp-s3cr3t.onion/accounts', render() {
     addT(3.5);
     return `<div class="pt">🔐 COMPTES SECRETS — ACCÈS ADMIN</div>
-    <div class="pw">⚠ Accès authentifié — Traçage +6%</div>
+    <div class="pw">⚠ Accès authentifié — Traçage +3.5%</div>
     <div class="ps"><div class="ptx" style="color:var(--r)">
     COMPTE PERSONNEL — MAMADOUSTAR<br>
     Solde réel : <strong>890,000,000 €</strong><br>
@@ -3913,7 +4110,7 @@ const HIDDEN_PAGES = {
   hidden_orders: { url:'sh4d0w-exec.onion/orders', render() {
     addT(4.5);
     return `<div class="pt">☠️ ORDRES DIRECTS — MAMADOUSTAR</div>
-    <div class="pw">⚠ Zone ultra-secrète — Traçage +8%</div>
+    <div class="pw">⚠ Zone ultra-secrète — Traçage +4.5%</div>
     <div class="ps"><div class="ptx">
     ORDRE 2049-11-29 :<br>
     "Éliminer l'opérateur qui fouille nos systèmes.<br>
@@ -3925,7 +4122,7 @@ const HIDDEN_PAGES = {
   hidden_targets: { url:'argus.corp/targets', render() {
     addT(4.0);
     return `<div class="pt">👁️ LISTE CIBLES — PROGRAMME ARGUS</div>
-    <div class="pw">⚠ Accès authentifié — Traçage +7%</div>
+    <div class="pw">⚠ Accès authentifié — Traçage +4%</div>
     <div class="ps"><div class="ptx">
     CIBLE #847 — STATUT : ACTIF<br>
     Profil : Opérateur anonyme<br>
@@ -4003,7 +4200,7 @@ function checkNarrativeTwist() {
   const realProofs = G.evidence.filter(e => !G.fakeEvIds.has(e.id)).length;
   if (realProofs < G.EVID_NEED - 1) return;
   twistTriggered = true;
-  setTimeout(() => {
+  CLOCK.after(500, () => {
     if (G.gameOver) return;
     // Dramatic glitch sequence
     trigGlitch(5);
@@ -4014,15 +4211,77 @@ function checkNarrativeTwist() {
         from: 'RÉEL_SPECTR3@gh0st.onion',
         subject: '⚠ VÉRITÉ — LISEZ IMMÉDIATEMENT',
         unread: true, urgent: true,
-        body: `OPÉRATEUR — ARRÊTEZ.\n\nJe suis le vrai SPECTR3.\nCelui qui vous a contacté depuis le début n'est pas moi.\n\nC'est une IA de THE CORPORATION.\nElle vous a manipulé pour collecter des preuves...\nqui INNOCENTENT MAMADOUSTAR.\n\nChaque "preuve" que vous avez sécurisée a été\nalterée pour blanchir les crimes réels.\n\nPire : vos actions ont permis à la CORP\nde localiser 14 vrais témoins.\nElias, Aurel et Emree ne sont pas vos clients.\nCe sont des appâts.\n\nVous avez été utilisé.\n\nSi vous soumettez ce dossier,\nla CORPORATION est blanchie.\nLes vrais criminels disparaissent.\n\nLa seule façon de tout arrêter :\nTrouvez le fichier PROTOCOL_OMEGA\nsur sp3ctr3.onion/advanced\nAvant que le compteur atteigne 0.\n\n— Le vrai SPECTR3`
+        body: `OPÉRATEUR — ARRÊTEZ.\n\nJe suis le vrai SPECTR3.\nCelui qui vous a contacté depuis le début n'est pas moi.\n\nC'est une IA de THE CORPORATION.\nElle vous a manipulé pour collecter des preuves...\nqui INNOCENTENT MAMADOUSTAR.\n\nChaque "preuve" que vous avez sécurisée a été\nalterée pour blanchir les crimes réels.\n\nPire : vos actions ont permis à la CORP\nde localiser 14 vrais témoins.\nElias, Aurel et Emree ne sont pas vos clients.\nCe sont des appâts.\n\nVous avez été utilisé.\n\nSi vous soumettez ce dossier,\nla CORPORATION est blanchie.\nLes vrais criminels disparaissent.\n\nLa seule façon de tout arrêter :\nTrouvez le fichier PROTOCOL_OMEGA\nsur sp3ctr3.onion/advanced\nAvant que le compteur Ω (barre des tâches) atteigne 0.\nVous avez ${fmtMin(CONFIG.OMEGA_WINDOW_MS)}.\n\nSans OMEGA, ils pourront contester tout votre dossier.\n\n— Le vrai SPECTR3`
       });
       AUD.urgentMail();
       showNotif('🔴 MESSAGE URGENT', 'RÉEL_SPECTR3 vous a contacté — LISEZ MAINTENANT', 'err');
+      startOmega();
     }, 1500);
-  }, 500);
+  });
 }
 
-// Hook twist check into passive tracking interval (will be called from addT)
+// ---- PROTOCOL_OMEGA: the follow-up of the twist ----
+let omegaTick = null;
+function startOmega(){
+  if (G.omegaDeadline || G.gameOver) return;
+  G.omegaDeadline = CLOCK.now() + CONFIG.OMEGA_WINDOW_MS;
+  let w = document.getElementById('omega-w');
+  if (!w) {
+    w = document.createElement('div');
+    w.id = 'omega-w';
+    w.title = 'PROTOCOL_OMEGA — sp3ctr3.onion/advanced';
+    w.style.cssText = 'display:flex;align-items:center;gap:3px;padding:2px 8px;border-radius:2px;border:1px solid var(--r);color:var(--r);font-size:10px;cursor:pointer;white-space:nowrap;animation:avBlink 1s infinite;';
+    w.onclick = () => nav('sp3_adv');
+    document.getElementById('tb-right')?.prepend(w);
+  }
+  updateOmegaWidget();
+  omegaTick = CLOCK.every(1000, updateOmegaWidget);
+}
+function updateOmegaWidget(){
+  const w = document.getElementById('omega-w'); if (!w) return;
+  if (G.omegaFound) { w.textContent = 'Ω SÉCURISÉ'; w.style.color = w.style.borderColor = 'var(--g)'; w.style.animation = ''; CLOCK.cancel(omegaTick); return; }
+  const rem = Math.max(0, G.omegaDeadline - CLOCK.now());
+  if (rem <= 0 && !G.omegaExpired) {
+    G.omegaExpired = true;
+    CLOCK.cancel(omegaTick);
+    w.textContent = 'Ω EFFACÉ'; w.style.animation = ''; w.style.opacity = '.6';
+    trigGlitch(3); AUD.licenseExpired();
+    showNotif('Ω PROTOCOL_OMEGA effacé', 'Trop tard. Le dossier reste soumettable, mais sera contestable.', 'err');
+    refreshPage();
+    return;
+  }
+  if (!G.omegaExpired) w.textContent = `Ω ${Math.floor(rem/60000)}:${String(Math.floor(rem%60000/1000)).padStart(2,'0')}`;
+}
+function omegaBlockHtml(){
+  if (!G.omegaDeadline) return '';
+  if (G.omegaFound) return `<div class="ps"><div class="ev-already">Ω PROTOCOL_OMEGA — sécurisé. Soumettez le dossier.</div></div>`;
+  if (G.omegaExpired) return `<div class="ps"><div class="ptx" style="color:var(--r)">Ω PROTOCOL_OMEGA — fichier effacé par THE CORPORATION.</div></div>`;
+  if (G._omegaGrabbing) return `<div class="ps"><button class="ev-collect-btn" disabled style="opacity:.5;cursor:wait">[ ⏳ EXTRACTION DE PROTOCOL_OMEGA... ]</button></div>`;
+  return `<div class="ps" style="border-color:var(--r)"><div style="font-size:10px;color:var(--r);letter-spacing:2px;margin-bottom:6px">Ω FICHIER DÉTECTÉ — PROTOCOL_OMEGA.bin</div>
+    <div class="ptx" style="margin-bottom:8px">Preuve de la manipulation par l'IA de THE CORPORATION. Extraction longue, traçage élevé.</div>
+    <button class="ev-collect-btn" onclick="grabOmega()">[ Ω EXTRAIRE PROTOCOL_OMEGA — +6% TRAÇAGE ]</button></div>`;
+}
+function grabOmega(){
+  if (!G.omegaDeadline || G.omegaFound || G.omegaExpired || G._omegaGrabbing || G.gameOver) return;
+  if (G.hist[G.histIdx] !== 'sp3_adv') return;
+  G._omegaGrabbing = true;
+  refreshPage();
+  AUD.scan(); trigGlitch(2);
+  showNotif('Ω Extraction en cours', 'Ne quittez pas... 8 secondes.', 'warn');
+  CLOCK.after(8000, () => {
+    G._omegaGrabbing = false;
+    if (G.gameOver || G.omegaExpired) { refreshPage(); return; }
+    G.omegaFound = true;
+    addT(6);
+    AUD.evidence(); trigGlitch(3);
+    updateOmegaWidget();
+    showNotif('Ω PROTOCOL_OMEGA SÉCURISÉ', 'Soumettez le dossier pour révéler la vérité.', 'lic');
+    addMail({ id:'omega_ok', from:'RÉEL_SPECTR3@gh0st.onion', subject:'Ω Vous l\'avez. Soumettez maintenant.', unread:true,
+      body:`PROTOCOL_OMEGA est entre vos mains.\n\nIl prouve que l'IA a falsifié une partie des preuves\net permet aux autorités de séparer le vrai du faux.\n\nSoumettez le dossier. Maintenant.\n\n— Le vrai SPECTR3` });
+    refreshPage();
+    if (openWins['dossier']) renderDossier('dossier');
+  });
+}
 
 // ================================================================
 // HOOK SMART VIRUSES INTO EXISTING VIRUS SCHEDULE
@@ -4114,7 +4373,8 @@ setInterval(()=>{if(G.running&&!G.gameOver&&!G.paused){checkLic();updateAVW();}}
 setInterval(()=>{if(G.running&&!G.gameOver&&openWins['antivirus'])renderAntivirus('antivirus');},12000);
 
 // Random virus every 100-180 real seconds
-function schedVirus(){setTimeout(()=>{if(G.running&&!G.gameOver&&!G.virusActive&&!G.paused)trigVirus();if(!G.gameOver)schedVirus();},180000+Math.random()*60000);}
+// Random virus every 3-4 game minutes
+function schedVirus(){CLOCK.after(180000+Math.random()*60000,()=>{if(G.running&&!G.gameOver&&!G.virusActive)trigVirus();if(!G.gameOver)schedVirus();});}
 
 // ================================================================
 // GAME OVER / WIN
@@ -4128,26 +4388,33 @@ function trigBSOD(){
 function showLose(title,reason){
   G.gameOver=true;
   AUD.lose(); AUD.stopBGM();
-  const e=(Date.now()-G.startMs)/1000;const m=Math.floor(e/60),s=Math.floor(e%60);
+  const {m,s}=playedTime();
   document.getElementById('ov-t').textContent=title;document.getElementById('ov-t').className='ov-t lose';
   document.getElementById('ov-r').textContent=reason;
-  document.getElementById('ov-st').innerHTML=`Temps survécu : ${m} min ${s} sec\nPreuves collectées : ${G.evidence.length}/23\nNœuds proxy trouvés : ${G.proxies.size}/20\nTraçage final : ${Math.round(G.tracking)}%`;
+  document.getElementById('ov-st').innerHTML=`Temps survécu : ${m} min ${s} sec\nPreuves collectées : ${G.evidence.length}/${G.EV_TOTAL}\nNœuds proxy trouvés : ${G.proxies.size}/${G.PROXY_TOTAL}\nTraçage final : ${Math.round(G.tracking)}%`;
   document.getElementById('ov').classList.add('on');
 }
-function showWin(){
+const ENDINGS = {
+  normal: { title:'DOSSIER TRANSMIS', text: n => `Vous avez exposé THE CORPORATION.\n${n} preuves transmises aux autorités internationales.` },
+  true:   { title:'VÉRITÉ RÉVÉLÉE',  text: n => `Dossier + PROTOCOL_OMEGA transmis.\nL'IA de THE CORPORATION est démasquée, ses falsifications annulées.\nMAMADOUSTAR et TWEKAAZ ne peuvent plus rien effacer.\n${n} preuves — et la vérité sur SPECTR3.` },
+  bitter: { title:'VICTOIRE AMÈRE',  text: n => `${n} preuves transmises... mais sans PROTOCOL_OMEGA.\nLes avocats de THE CORPORATION contestent le dossier et l'IA efface ses traces.\nQuelques têtes tombent. MAMADOUSTAR et TWEKAAZ, eux, disparaissent.` },
+};
+function playedTime(){ const e=(Date.now()-G.startMs-G.pausedMs)/1000; return {m:Math.floor(e/60), s:Math.floor(e%60)}; }
+function showWin(ending='normal'){
   G.gameOver=true;trigGlitch(4);
   AUD.win(); AUD.stopBGM();
+  const E = ENDINGS[ending] || ENDINGS.normal;
   setTimeout(()=>{
-    const e=(Date.now()-G.startMs)/1000;const m=Math.floor(e/60),s=Math.floor(e%60);
-    document.getElementById('ov-t').textContent='DOSSIER TRANSMIS';document.getElementById('ov-t').className='ov-t win';
-    document.getElementById('ov-r').textContent=`Vous avez exposé THE CORPORATION.\n${G.evidence.length} preuves transmises aux autorités internationales.`;
-    document.getElementById('ov-st').innerHTML=`Temps utilisé : ${m} min ${s} sec\nPreuves : ${G.evidence.length}/23\nNœuds proxy : ${G.proxies.size}/20\nCrédits : ${G.coins}\nTraçage final : ${Math.round(G.tracking)}%`;
+    const {m,s}=playedTime();
+    document.getElementById('ov-t').textContent=E.title;document.getElementById('ov-t').className='ov-t win';
+    document.getElementById('ov-r').textContent=E.text(G.evidence.length);
+    document.getElementById('ov-st').innerHTML=`Temps utilisé : ${m} min ${s} sec\nPreuves : ${G.evidence.length}/${G.EV_TOTAL}\nNœuds proxy : ${G.proxies.size}/${G.PROXY_TOTAL}\nCrédits : ${G.coins}\nTraçage final : ${Math.round(G.tracking)}%`;
     document.getElementById('ov').classList.add('on');
   },400);
 }
 
 // ================================================================
-// TIMER — 1 real second = 8 in-game seconds
+// TIMER — CONFIG.GAME_IG_SEC in-game seconds over CONFIG.GAME_REAL_MIN real minutes
 // ================================================================
 function startTimer(){
   G.startMs = Date.now();
@@ -4156,7 +4423,7 @@ function startTimer(){
     if (G.gameOver) { clearInterval(iv); return; }
     if (G.paused || G.gameOver) return;
     const realElapsed = (Date.now() - G.startMs - G.pausedMs) / 1000;
-    const igRem = Math.max(0, G.totalIGSec - realElapsed * 24);
+    const igRem = Math.max(0, G.totalIGSec - realElapsed * (CONFIG.GAME_IG_SEC / (CONFIG.GAME_REAL_MIN * 60)));
     const igSecFloor = Math.floor(igRem);
     // Only update DOM when the displayed second actually changes
     if (igSecFloor !== lastSec) {
@@ -4172,7 +4439,7 @@ function startTimer(){
         showLose('TEMPS ÉCOULÉ','12 heures système épuisées.\nTHE CORPORATION a effacé toutes les preuves.');
       }
     }
-  }, 125); // 125ms = 1 real second / 8 = exactly 1 in-game second per tick
+  }, 125);
 }
 function startClock(){
   const u=()=>{const n=new Date();document.getElementById('clock-w').textContent=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');};
@@ -4711,12 +4978,10 @@ function startupSeq(){
           schedLic(LIC_FIRST);schedVirus();
           schedCorpAttack(); // THE CORPORATION starts attacking
           schedScreamer(); // 5 screamers spread across the run
-          // First mission arrives after 90 real seconds
-          setTimeout(() => { if (!G.gameOver) sendMissionEmail(); }, 90000);
-          // Then every 5min
-          setTimeout(() => schedNextMission(), 90000 + MISSION_INTERVAL);
+          // First mission; each next one is scheduled when the previous one ends
+          schedNextMission(CONFIG.MISSION_FIRST_MS);
           openWin('mail');
-          setTimeout(()=>{openWin('browser');showNotif('📧 3 messages non lus','Message URGENT de SPECTR3 + message de vos clients !','warn');showNotif('🛡 Antivirus','Premier code PIN dans ~70 secondes.','err');showNotif('🧹 Astuce','Purgez régulièrement le cache TOR dans la barre !','lic');},900);
+          setTimeout(()=>{openWin('browser');showNotif('📧 3 messages non lus','Message URGENT de SPECTR3 + message de vos clients !','warn');showNotif('🛡 Antivirus',`Premier code PIN dans ~${Math.round(LIC_FIRST/1000)} secondes.`,'err');showNotif('🧹 Astuce','Purgez régulièrement le cache TOR dans la barre !','lic');},900);
         },600);
       },300);return;
     }
@@ -4750,6 +5015,26 @@ function bootGame() {
   }, 500);
 }
 
+
+// Fill the {{RULE}} placeholders of the debrief from CONFIG
+function fillRuleTexts(){
+  const V = {
+    EVID_NEED: CONFIG.EVID_NEED, EV_TOTAL: Object.keys(EV).length, GAME_MIN: CONFIG.GAME_REAL_MIN,
+    FAKE_PCT: Math.round(CONFIG.FAKE_RATIO*100), MAX_FAKES: CONFIG.MAX_FAKES,
+    VERIFIER_PRICE: CONFIG.VERIFIER_PRICE, VERIFIER_USES: CONFIG.VERIFIER_USES, CRACK_PRICE: CONFIG.CRACK_PRICE,
+    NET_MON: CONFIG.NET_MONITORED_MULT, NET_SEC: CONFIG.NET_SECURE_MULT,
+    MISSION_TTL: fmtMin(CONFIG.MISSION_TTL_MS), MISSION_EVERY: fmtMin(CONFIG.MISSION_INTERVAL_MS), MAX_STRIKES: CONFIG.MAX_STRIKES,
+    LIC_DUR: fmtMin(CONFIG.LIC_DUR_MS), PIN_RESEND: fmtMin(CONFIG.PIN_RESEND_MS),
+    PURGE_AMOUNT: CONFIG.PURGE_AMOUNT, PURGE_CD: fmtMin(CONFIG.PURGE_DELAY_MS),
+    PROXY_TOTAL: Object.keys(PROXY_LOCATIONS).length, PROXY_RED: CONFIG.PROXY_REDUCTION,
+    CLOAK_DUR: CONFIG.CLOAK_DUR_MS/1000, CLOAK_CD: fmtMin(CONFIG.CLOAK_CD_MS),
+  };
+  const db = document.getElementById('debrief');
+  if (db) db.innerHTML = db.innerHTML.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in V ? V[k] : m));
+  G.PROXY_TOTAL = V.PROXY_TOTAL;
+  const pt = document.getElementById('proxy-total'); if (pt) pt.textContent = V.PROXY_TOTAL;
+}
+fillRuleTexts();
 
 function confirmRestart() {
   document.getElementById('ctx').classList.remove('on');
