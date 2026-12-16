@@ -11,7 +11,7 @@ function isPageBlocked(id){
 
 // Page HTML + the extras every page may need this run
 function buildPageHtml(id, pg){
-  let html = pg.render ? pg.render() : '';
+  let html = siteBarHtml(id, pg) + (pg.render ? pg.render() : '');
   // Evidence placed on a page whose template has no collect slot: append it
   if (G.evMap[id] && !html.includes('data-evslot')) html += `<div class="ps">${pageEvBtn(id)}</div>`;
   // The forum leak hosts the mirror links of offline networks
@@ -45,7 +45,10 @@ function renderPage(id, isRefresh = false){
     const cnt = document.getElementById('br-cnt');
     const urlEl = document.getElementById('br-url');
     if (urlEl && PAGES[id]) urlEl.value = PAGES[id].url || id;
-    if (cnt) cnt.innerHTML = `<div style="text-align:center;padding:30px 20px;"><div style="font-size:36px;margin-bottom:12px">🔐</div><div style="font-size:15px;color:var(--g);font-weight:700;letter-spacing:2px;margin-bottom:8px">AUTHENTIFICATION REQUISE</div><div style="font-size:14px;color:var(--td);margin-bottom:16px;line-height:1.7">Cette page nécessite des identifiants.<br>Trouvez les credentials dans vos <span style="color:var(--y)">preuves collectées</span>.</div><button onclick="showLoginModal('${id}')" style="padding:10px 20px;background:rgba(0,255,65,.08);border:1px solid var(--gd);color:var(--g);font-family:var(--font);font-size:14px;cursor:pointer;border-radius:2px;letter-spacing:2px;">[ 🔐 SE CONNECTER ]</button></div>`;
+    if (cnt) cnt.innerHTML = blockedCard({ icon:'lock', tone:'g', title:'AUTHENTIFICATION REQUISE',
+      body:`Cette page nécessite des identifiants.<br>Ils se trouvent dans vos <span style="color:var(--y)">preuves collectées</span>.`,
+      action:`<button class="blk-btn" onclick="showLoginModal('${id}')">${ico('lock')} SE CONNECTER</button>`,
+      foot: PAGES[id]?.url || id });
     return;
   }
   // Apply network tracking multiplier for this page
@@ -54,15 +57,10 @@ function renderPage(id, isRefresh = false){
   const offDomain = isNetworkOffline(id);
   if (offDomain && !(G.unlockedPages?.has('net_'+offDomain))) {
     const cnt = document.getElementById('br-cnt');
-    if (cnt) cnt.innerHTML = `<div style="text-align:center;padding:30px 20px;">
-      <div style="font-size:36px;margin-bottom:12px">🚫</div>
-      <div style="font-size:15px;color:var(--r);font-weight:700;letter-spacing:2px;margin-bottom:8px">RÉSEAU HORS-LIGNE</div>
-      <div style="font-size:14px;color:var(--td);margin-bottom:12px;line-height:1.7">
-        Ce réseau est temporairement inaccessible ce run.<br>
-        Cherchez un <span style="color:var(--y)">lien miroir</span> dans le forum darknet pour y accéder.
-      </div>
-      <div style="font-size:12px;color:#444">Réseau : ${offDomain.toUpperCase()}</div>
-    </div>`;
+    if (cnt) cnt.innerHTML = blockedCard({ icon:'antenna', tone:'r', title:'RÉSEAU HORS-LIGNE',
+      body:`Ce réseau est inaccessible pour cette partie.<br>Un <span style="color:var(--y)">lien miroir</span> circule sur le forum darknet.`,
+      action:`<button class="blk-btn" onclick="nav('f_leak')">${ico('arrow-right')} OUVRIR LE FORUM</button>`,
+      foot:'Réseau : ' + offDomain.toUpperCase() });
     const urlEl = document.getElementById('br-url');
     if (urlEl && PAGES[id]) urlEl.value = PAGES[id].url || id;
     return;
@@ -78,7 +76,7 @@ function renderPage(id, isRefresh = false){
   const pg=PAGES[id]||PAGES['404'];
   const url=document.getElementById('br-url');if(url)url.value=pg.url||'ghost://unknown';
   const cnt=document.getElementById('br-cnt');if(!cnt)return;
-  cnt.innerHTML='<div style="color:var(--td);padding:18px;font-size:13px;text-align:center;">Connexion en cours...<br><span style="font-size:11px;opacity:.5">Chiffrement TOR actif...</span></div>';
+  cnt.innerHTML=`<div class="page-loading"><div class="pl-spin"></div>Connexion à ${(pg.url||'').split('/')[0]}…<span>routage TOR · 3 relais</span></div>`;
   // Apply network mult to this page's tracking costs
   const _pageMult = G._curNetMult || 1.0;
   G._renderNetMult = _pageMult; // pages read this during their render

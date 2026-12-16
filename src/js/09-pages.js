@@ -7,7 +7,7 @@ home:{url:'ghost://newtab',render(){return `<div class="pt">🌐 GHOST BROWSER v
 <div class="ps" style="border-color:rgba(255,136,0,.2)"><div style="font-size:12px;color:var(--o);letter-spacing:1px;margin-bottom:5px">⚠ MESSAGES EN ATTENTE</div>
 <div class="ptx">Lisez votre mail urgent de SPECTR3. <span class="pl" onclick="openWin('mail')">→ Ouvrir les mails.</span><br>
 Activez votre antivirus avec le code PIN. <span class="pl" onclick="openWin('antivirus')">→ Configurer l'AV.</span></div></div>
-<div class="ps"><div style="font-size:12px;color:var(--td);letter-spacing:1px;margin-bottom:6px">ACCÈS RAPIDE — RÉSEAU DARKNET</div>
+<div class="ps quick"><div style="font-size:12px;color:var(--td);letter-spacing:1px;margin-bottom:6px">ACCÈS RAPIDE — RÉSEAU DARKNET</div>
 <span class="pl" onclick="nav('forum')">📋 d4rkf0rum.onion — Forums</span>
 <span class="pl" onclick="nav('intel')">🔍 1nt3l.onion — Renseignements</span>
 <span class="pl" onclick="nav('corp')">🏢 c0rp-1nt3rn4l.onion — Portail THE CORPORATION</span>
@@ -16,9 +16,9 @@ Activez votre antivirus avec le code PIN. <span class="pl" onclick="openWin('ant
 <span class="pl" onclick="nav('blk')">📁 bl4ckm41l.onion — Archive chantage</span>
 <span class="pl" onclick="nav('shadow')">👥 sh4d0w.onion — Réseau fantôme</span>
 <span class="pl" onclick="nav('spectr3')">📩 sp3ctr3.onion — Dead drop SPECTR3</span><span class="pl" onclick="nav('organ_market')">🫀 0rg4n-m4rk3t.onion — Marché d'organes</span><span class="pl" onclick="nav('human_traf')">⛓️ h-tr4d3.onion — Trafic humain</span><span class="pl" onclick="nav('arms_heavy')">🔫 4rm5-c4t4log.onion — Armement lourd</span><span class="pl" onclick="nav('clients')">👥 Vos clients — Elias, Aurel &amp; Emree</span></div>
-<div class="ps"><div class="ptx">Preuves: <span style="color:var(--cy)">${G.evidence.length}/${G.EV_TOTAL}</span> &nbsp;|&nbsp; Nœuds proxy: <span style="color:#00ddcc">${G.proxies.size}/6</span> &nbsp;|&nbsp; AV: <span style="color:${G.licActive?'var(--g)':'var(--r)'}">${G.licActive?'ACTIF':'INACTIF'}</span></div></div>
+<div class="ps"><div class="ptx">Preuves: <span style="color:var(--cy)">${G.evidence.length}/${G.EV_TOTAL}</span> &nbsp;|&nbsp; Nœuds proxy: <span style="color:var(--cy)">${G.proxies.size}/${G.PROXY_TOTAL}</span> &nbsp;|&nbsp; AV: <span style="color:${G.licActive?'var(--g)':'var(--r)'}">${G.licActive?'ACTIF':'INACTIF'}</span></div></div>
 <div class="ps" style="border-color:rgba(0,204,187,.15)"><div style="font-size:12px;color:#00ddcc;margin-bottom:5px;letter-spacing:1px">📡 ASTUCE — NŒUDS PROXY TOR</div>
-<div class="ptx" style="font-size:13px">Des adresses de nœuds proxy sont cachées dans les pages du réseau.<br>Cherchez des codes surlignés en <span style="color:#00ddcc">cyan</span>. Cliquez dessus pour rerouter votre connexion et réduire votre traçage de <span style="color:var(--g)">-12%</span> chacun.</div></div>`;}},
+<div class="ptx" style="font-size:13px">Des adresses de nœuds proxy sont cachées dans les pages du réseau.<br>Cherchez des codes surlignés en <span style="color:#00ddcc">cyan</span>. Cliquez dessus pour rerouter votre connexion et réduire votre traçage de <span style="color:var(--g)">-${CONFIG.PROXY_REDUCTION}%</span> chacun.</div></div>`;}},
 
 forum:{url:'d4rkf0rum.onion',render(){addT(0.74);return `<div class="pt">📋 D4RK FORUM</div>
 <div class="ps"><span class="pl" onclick="nav('f_corp')">🔴 [CHAUD] THE CORPORATION — Qui sont-ils vraiment ? (312 rép.)</span>

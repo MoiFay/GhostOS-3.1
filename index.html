@@ -489,6 +489,67 @@ body.paused .ev-collect-btn.scanning::before{animation-play-state:paused;}
   #track-bar-c{width:70px;}
   #evid-w,#proxy-w,#coins-w,#strikes-w{padding:0 7px;}
 }
+
+/* ---------------- PAGES : bandeau de site, chargement, cartes bloquées ---------------- */
+.site-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-4px 0 16px;padding:8px 12px;border:1px solid var(--b);border-radius:var(--rad);background:var(--s2);font-size:var(--fs-xs);}
+.site-dom{color:var(--td);letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.site-chip{display:inline-flex;align-items:center;gap:6px;color:var(--tm);white-space:nowrap;}
+.site-chip.r{color:var(--r);}
+.site-chip.c{color:var(--cy);}
+.page-loading{display:flex;flex-direction:column;align-items:center;gap:10px;padding:60px 20px;color:var(--td);font-size:var(--fs);}
+.page-loading span{color:var(--tm);font-size:var(--fs-xs);letter-spacing:.1em;}
+.pl-spin{width:26px;height:26px;border-radius:50%;border:2px solid var(--b2);border-top-color:var(--g);animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.blk-card{max-width:440px;margin:40px auto;padding:28px 26px;text-align:center;background:var(--s2);border:1px solid var(--b);border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:12px;}
+.blk-ico{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(var(--tone),.1);border:1px solid rgba(var(--tone),.35);color:rgb(var(--tone));}
+.blk-ico .ico{width:26px;height:26px;}
+.blk-title{font-size:15px;font-weight:700;letter-spacing:.08em;color:rgb(var(--tone));}
+.blk-body{font-size:var(--fs);color:var(--td);line-height:1.7;}
+.blk-btn{display:inline-flex;align-items:center;gap:8px;margin-top:4px;padding:10px 18px;background:rgba(var(--tone),.1);border:1px solid rgba(var(--tone),.5);color:rgb(var(--tone));font-size:var(--fs-s);font-weight:700;letter-spacing:.06em;border-radius:var(--rad);cursor:pointer;}
+.blk-btn:hover{background:rgba(var(--tone),.2);}
+.blk-foot{font-size:var(--fs-xs);color:var(--tm);letter-spacing:.06em;}
+.tone-r{--tone:var(--r-a);} .tone-y{--tone:var(--y-a);} .tone-g{--tone:var(--g-a);} .tone-c{--tone:var(--c-a);}
+/* Accueil : accès rapide en tuiles */
+.ps.quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px;}
+.ps.quick > div:first-child{grid-column:1/-1;}
+.ps.quick .pl{margin:0;padding:9px 12px;border:1px solid var(--b);border-radius:var(--rad);background:var(--s);color:var(--t);font-size:var(--fs-s);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:border-color .15s,background .15s;}
+.ps.quick .pl:hover{border-color:rgba(var(--g-a),.45);background:rgba(var(--g-a),.05);text-decoration:none;color:var(--g);}
+
+/* ---------------- MAIL : deux colonnes ---------------- */
+#ml-list{width:42%;min-width:220px;max-width:340px;overflow-y:auto;border-right:1px solid var(--b);flex-shrink:0;}
+#ml-viewer{flex:1;overflow-y:auto;display:block;}
+.ml-item.sel{background:var(--s3)!important;box-shadow:inset 3px 0 0 var(--g);}
+.ml-empty{height:100%;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--tm);font-size:var(--fs-s);}
+.ml-empty .ico{width:30px;height:30px;}
+
+/* ---------------- CLAVIER ---------------- */
+kbd{display:inline-block;min-width:22px;padding:1px 6px;border:1px solid var(--b2);border-bottom-width:2px;border-radius:4px;background:var(--s3);color:var(--t);font-family:var(--font);font-size:var(--fs-xs);text-align:center;line-height:1.5;}
+#kb-help{position:fixed;inset:0;z-index:15000;display:none;align-items:center;justify-content:center;background:rgba(4,7,6,.7);backdrop-filter:blur(4px);}
+#kb-help.on{display:flex;}
+.kb-box{width:520px;max-width:92vw;background:var(--s);border:1px solid var(--wb);border-radius:12px;box-shadow:var(--shadow);padding:6px 0 14px;animation:winIn .18s var(--ease);}
+.kb-hdr{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 10px 18px;font-size:var(--fs-s);font-weight:700;letter-spacing:.12em;color:var(--td);border-bottom:1px solid var(--b);margin-bottom:6px;}
+.kb-row{display:flex;align-items:center;gap:16px;padding:8px 18px;font-size:var(--fs);color:var(--t);}
+.kb-keys{width:150px;flex-shrink:0;display:flex;align-items:center;gap:4px;}
+.kb-keys i{font-style:normal;color:var(--tm);font-size:var(--fs-xs);}
+.kb-foot{padding:10px 18px 0;font-size:var(--fs-xs);color:var(--tm);}
+
+/* ---------------- TUTORIEL ---------------- */
+#tuto{position:fixed;left:16px;bottom:calc(var(--tb-h) + 16px);width:340px;z-index:9500;background:rgba(17,24,21,.97);border:1px solid rgba(var(--g-a),.35);border-radius:12px;padding:14px 16px 14px;box-shadow:var(--shadow),0 0 0 4px rgba(var(--g-a),.06);opacity:0;transform:translateY(10px);transition:opacity .25s,transform .25s var(--ease);pointer-events:none;backdrop-filter:blur(8px);}
+#tuto.on{opacity:1;transform:none;pointer-events:auto;}
+.tuto-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.tuto-step{font-size:var(--fs-xs);color:var(--g);letter-spacing:.12em;font-weight:700;}
+.tuto-skip{font-size:var(--fs-xs);color:var(--tm);cursor:pointer;}
+.tuto-skip:hover{color:var(--t);text-decoration:underline;}
+.tuto-title{font-size:15px;font-weight:700;color:var(--t);margin-bottom:6px;}
+.tuto-text{font-size:var(--fs-s);color:var(--td);line-height:1.65;}
+.tuto-text b{color:var(--t);}
+.tuto-dots{display:flex;gap:5px;margin-top:12px;}
+.tuto-dots i{width:18px;height:4px;border-radius:2px;background:var(--b2);}
+.tuto-dots i.ok{background:var(--gd);} .tuto-dots i.cur{background:var(--g);width:30px;}
+.tuto-next{margin-top:12px;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;background:var(--gk);border:1px solid rgba(var(--g-a),.45);color:var(--g);font-size:var(--fs-s);font-weight:700;border-radius:var(--rad);cursor:pointer;}
+.tuto-next:hover{background:rgba(var(--g-a),.2);}
+.tuto-target{position:relative;outline:2px solid var(--g)!important;outline-offset:3px;animation:tutoPulse 1.4s infinite!important;}
+@keyframes tutoPulse{0%,100%{outline-color:rgba(var(--g-a),1);}50%{outline-color:rgba(var(--g-a),.25);}}
 </style>
 </head>
 <body>
@@ -764,6 +825,9 @@ body.paused .ev-collect-btn.scanning::before{animation-play-state:paused;}
   <div class="ci" onclick="purgeCache()"><svg class="ico" aria-hidden="true"><use href="#i-eraser"/></svg> Purge cache TOR</div>
   <div class="ci" id="ctx-inspect" onclick="openInspector()"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg> Inspecter la page</div>
   <div class="csep"></div>
+  <div class="ci" onclick="document.getElementById('ctx').classList.remove('on');toggleShortcutHelp(true)"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg> Raccourcis clavier</div>
+  <div class="ci" onclick="startTutorial(true)"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg> Revoir le tutoriel</div>
+  <div class="csep"></div>
   <div class="ci" onclick="confirmRestart()"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg> Redémarrer</div>
 </div>
 <div id="virus-pop">
@@ -829,6 +893,30 @@ function ico(name, extra = '') {
 }
 // Icône du volume selon un niveau 0–1
 function volIco(v) { return ico(v <= 0 ? 'vol-x' : v < 0.4 ? 'vol-low' : 'vol'); }
+
+// Carte « page inaccessible » commune (identifiants, réseau hors-ligne, chiffrement)
+// tone : 'r' (menace), 'y' (preuve / achat), 'g' (action)
+function blockedCard({ icon, tone = 'r', title, body, action = '', foot = '' }) {
+  return `<div class="blk-card tone-${tone}">
+    <div class="blk-ico">${ico(icon)}</div>
+    <div class="blk-title">${title}</div>
+    <div class="blk-body">${body}</div>
+    ${action}
+    ${foot ? `<div class="blk-foot">${foot}</div>` : ''}
+  </div>`;
+}
+
+// Bandeau en haut de chaque site : domaine + état du réseau pour cette partie
+function siteBarHtml(id, pg) {
+  if (!pg?.url || pg.url.startsWith('ghost://')) return '';
+  let net = null;
+  for (const [d, pages] of Object.entries(typeof DOMAIN_MAP !== 'undefined' ? DOMAIN_MAP : {})) if (pages.includes(id)) net = d;
+  const st = net ? G.netStatus?.[net] : null;
+  const chip = st === 'monitored' ? `<span class="site-chip r">${ico('alert')} RÉSEAU SURVEILLÉ · traçage ×${CONFIG.NET_MONITORED_MULT}</span>`
+             : st === 'secure'    ? `<span class="site-chip c">${ico('shield')} RÉSEAU SÉCURISÉ · traçage ×${CONFIG.NET_SECURE_MULT}</span>`
+             : `<span class="site-chip">${ico('lock')} TOR · chiffré</span>`;
+  return `<div class="site-bar"><span class="site-dom">${pg.url.split('/')[0]}</span>${chip}</div>`;
+}
 // ================================================================
 // CONFIG — single source of truth for every game rule.
 // The debrief, the mails and the README all quote these values.
@@ -1695,28 +1783,32 @@ function shopSW(id,ico,n,d,p){return `<div class="scard"><div class="sc-ico">${i
 
 function renderMail(id){
   const b=document.getElementById('wb-'+id);
-  b.innerHTML=`<div id="ml-list" style="overflow-y:auto;flex:1;"></div><div id="ml-viewer" class="ml-viewer" style="flex:1;overflow-y:auto;"></div>`;
+  b.style.flexDirection='row';
+  b.innerHTML=`<div id="ml-list"></div><div id="ml-viewer" class="ml-viewer"></div>`;
+  closeMail();
   refreshMailList();
 }
 function refreshMailList(){
   const el=document.getElementById('ml-list');if(!el)return;
-  el.innerHTML=G.mails.slice().reverse().map(m=>`<div class="ml-item ${G.mailRead[m.id]?'':'unread'} ${m.urgent&&!G.mailRead[m.id]?'urg':''}" id="mi-${m.id}" onclick="openMail('${m.id}')"><div class="mlfrom">${!G.mailRead[m.id]?'<span class="mldot"></span>':''}${m.from}</div><div class="mlsubj">${m.subject}</div></div>`).join('');
+  el.innerHTML=G.mails.slice().reverse().map(m=>`<div class="ml-item ${G._mailOpen===m.id?'sel':''} ${G.mailRead[m.id]?'':'unread'} ${m.urgent&&!G.mailRead[m.id]?'urg':''}" id="mi-${m.id}" onclick="openMail('${m.id}')"><div class="mlfrom">${!G.mailRead[m.id]?'<span class="mldot"></span>':''}${m.from}</div><div class="mlsubj">${m.subject}</div></div>`).join('');
 }
 function openMail(id){
   const m=G.mails.find(x=>x.id===id);if(!m)return;
   G.mailRead[id]=true;
+  G._mailOpen=id;
   const v=document.getElementById('ml-viewer');if(!v)return;
   v.classList.add('on');
   let extra='';
-  if(m.pin){extra=`<div class="pin-box"><h4>🔑 CODE PIN ANTIVIRUS</h4><div class="pin-code">${m.pin}</div><button class="pin-copy" onclick="copyPinAV('${m.pin}')">[ COPIER DANS L'ANTIVIRUS ]</button></div>`;}
-  v.innerHTML=`<div style="margin-bottom:10px"><button class="brbtn" onclick="closeMail()">◄ Retour</button></div><div class="mvfrom">De : ${m.from}</div><div class="mvsubj">${m.subject}</div>${m.encrypted?buildEncMail(m.body):`<div class="mvbody">${m.body}</div>`}${extra}`;
+  if(m.pin){extra=`<div class="pin-box"><h4>🔑 CODE PIN ANTIVIRUS</h4><div class="pin-code">${m.pin}</div><button class="pin-copy" onclick="copyPinAV('${m.pin}')">${ico('shield')} COPIER DANS L'ANTIVIRUS</button></div>`;}
+  document.querySelectorAll('.ml-item.sel').forEach(e=>e.classList.remove('sel'));document.getElementById('mi-'+id)?.classList.add('sel');
+  v.innerHTML=`<div class="mvfrom">De : ${m.from}</div><div class="mvsubj">${m.subject}</div>${m.encrypted?buildEncMail(m.body):`<div class="mvbody">${m.body}</div>`}${extra}`;
   const item=document.getElementById('mi-'+id);if(item){item.classList.remove('unread','urg');item.querySelector('.mldot')?.remove();}
   // If it's a mission mail, show the mission modal directly
   if(m.missionId && G.activeMission?.id===m.missionId){
     setTimeout(()=>showMissionModal(),300);
   }
 }
-function closeMail(){const v=document.getElementById('ml-viewer');if(v){v.classList.remove('on');v.innerHTML='';}}
+function closeMail(){const v=document.getElementById('ml-viewer');G._mailOpen=null;if(v){v.classList.remove('on');v.innerHTML=`<div class="ml-empty">${ico('mail')}<div>Sélectionnez un message</div></div>`;}}
 function copyPinAV(pin){openWin('antivirus');setTimeout(()=>{const el=document.getElementById('av-pin');if(el){el.value=pin;el.focus();showNotif('📋 PIN prêt','Cliquez sur [ ACTIVER LICENCE ].','lic');}},200);}
 function buildEncMail(body){return `<div class="enc-wrap" id="enc-body">${body}</div><button class="dec-btn" id="dec-btn" onclick="toggleDec()">[ DÉCODER LE MESSAGE CHIFFRÉ ]</button>`;}
 function toggleDec(){const enc=document.getElementById('enc-body');const btn=document.getElementById('dec-btn');if(!enc)return;if(enc.classList.contains('decoded')){enc.classList.remove('decoded');btn.textContent='[ DÉCODER LE MESSAGE CHIFFRÉ ]';}else{enc.classList.add('decoded');btn.textContent='[ RE-CHIFFRER ]';showNotif('🔓 Déchiffré','Lisez les instructions de SPECTR3.','lic');}}
@@ -2010,7 +2102,7 @@ function isPageBlocked(id){
 
 // Page HTML + the extras every page may need this run
 function buildPageHtml(id, pg){
-  let html = pg.render ? pg.render() : '';
+  let html = siteBarHtml(id, pg) + (pg.render ? pg.render() : '');
   // Evidence placed on a page whose template has no collect slot: append it
   if (G.evMap[id] && !html.includes('data-evslot')) html += `<div class="ps">${pageEvBtn(id)}</div>`;
   // The forum leak hosts the mirror links of offline networks
@@ -2044,7 +2136,10 @@ function renderPage(id, isRefresh = false){
     const cnt = document.getElementById('br-cnt');
     const urlEl = document.getElementById('br-url');
     if (urlEl && PAGES[id]) urlEl.value = PAGES[id].url || id;
-    if (cnt) cnt.innerHTML = `<div style="text-align:center;padding:30px 20px;"><div style="font-size:36px;margin-bottom:12px">🔐</div><div style="font-size:15px;color:var(--g);font-weight:700;letter-spacing:2px;margin-bottom:8px">AUTHENTIFICATION REQUISE</div><div style="font-size:14px;color:var(--td);margin-bottom:16px;line-height:1.7">Cette page nécessite des identifiants.<br>Trouvez les credentials dans vos <span style="color:var(--y)">preuves collectées</span>.</div><button onclick="showLoginModal('${id}')" style="padding:10px 20px;background:rgba(0,255,65,.08);border:1px solid var(--gd);color:var(--g);font-family:var(--font);font-size:14px;cursor:pointer;border-radius:2px;letter-spacing:2px;">[ 🔐 SE CONNECTER ]</button></div>`;
+    if (cnt) cnt.innerHTML = blockedCard({ icon:'lock', tone:'g', title:'AUTHENTIFICATION REQUISE',
+      body:`Cette page nécessite des identifiants.<br>Ils se trouvent dans vos <span style="color:var(--y)">preuves collectées</span>.`,
+      action:`<button class="blk-btn" onclick="showLoginModal('${id}')">${ico('lock')} SE CONNECTER</button>`,
+      foot: PAGES[id]?.url || id });
     return;
   }
   // Apply network tracking multiplier for this page
@@ -2053,15 +2148,10 @@ function renderPage(id, isRefresh = false){
   const offDomain = isNetworkOffline(id);
   if (offDomain && !(G.unlockedPages?.has('net_'+offDomain))) {
     const cnt = document.getElementById('br-cnt');
-    if (cnt) cnt.innerHTML = `<div style="text-align:center;padding:30px 20px;">
-      <div style="font-size:36px;margin-bottom:12px">🚫</div>
-      <div style="font-size:15px;color:var(--r);font-weight:700;letter-spacing:2px;margin-bottom:8px">RÉSEAU HORS-LIGNE</div>
-      <div style="font-size:14px;color:var(--td);margin-bottom:12px;line-height:1.7">
-        Ce réseau est temporairement inaccessible ce run.<br>
-        Cherchez un <span style="color:var(--y)">lien miroir</span> dans le forum darknet pour y accéder.
-      </div>
-      <div style="font-size:12px;color:#444">Réseau : ${offDomain.toUpperCase()}</div>
-    </div>`;
+    if (cnt) cnt.innerHTML = blockedCard({ icon:'antenna', tone:'r', title:'RÉSEAU HORS-LIGNE',
+      body:`Ce réseau est inaccessible pour cette partie.<br>Un <span style="color:var(--y)">lien miroir</span> circule sur le forum darknet.`,
+      action:`<button class="blk-btn" onclick="nav('f_leak')">${ico('arrow-right')} OUVRIR LE FORUM</button>`,
+      foot:'Réseau : ' + offDomain.toUpperCase() });
     const urlEl = document.getElementById('br-url');
     if (urlEl && PAGES[id]) urlEl.value = PAGES[id].url || id;
     return;
@@ -2077,7 +2167,7 @@ function renderPage(id, isRefresh = false){
   const pg=PAGES[id]||PAGES['404'];
   const url=document.getElementById('br-url');if(url)url.value=pg.url||'ghost://unknown';
   const cnt=document.getElementById('br-cnt');if(!cnt)return;
-  cnt.innerHTML='<div style="color:var(--td);padding:18px;font-size:13px;text-align:center;">Connexion en cours...<br><span style="font-size:11px;opacity:.5">Chiffrement TOR actif...</span></div>';
+  cnt.innerHTML=`<div class="page-loading"><div class="pl-spin"></div>Connexion à ${(pg.url||'').split('/')[0]}…<span>routage TOR · 3 relais</span></div>`;
   // Apply network mult to this page's tracking costs
   const _pageMult = G._curNetMult || 1.0;
   G._renderNetMult = _pageMult; // pages read this during their render
@@ -2145,7 +2235,7 @@ home:{url:'ghost://newtab',render(){return `<div class="pt">🌐 GHOST BROWSER v
 <div class="ps" style="border-color:rgba(255,136,0,.2)"><div style="font-size:12px;color:var(--o);letter-spacing:1px;margin-bottom:5px">⚠ MESSAGES EN ATTENTE</div>
 <div class="ptx">Lisez votre mail urgent de SPECTR3. <span class="pl" onclick="openWin('mail')">→ Ouvrir les mails.</span><br>
 Activez votre antivirus avec le code PIN. <span class="pl" onclick="openWin('antivirus')">→ Configurer l'AV.</span></div></div>
-<div class="ps"><div style="font-size:12px;color:var(--td);letter-spacing:1px;margin-bottom:6px">ACCÈS RAPIDE — RÉSEAU DARKNET</div>
+<div class="ps quick"><div style="font-size:12px;color:var(--td);letter-spacing:1px;margin-bottom:6px">ACCÈS RAPIDE — RÉSEAU DARKNET</div>
 <span class="pl" onclick="nav('forum')">📋 d4rkf0rum.onion — Forums</span>
 <span class="pl" onclick="nav('intel')">🔍 1nt3l.onion — Renseignements</span>
 <span class="pl" onclick="nav('corp')">🏢 c0rp-1nt3rn4l.onion — Portail THE CORPORATION</span>
@@ -2154,9 +2244,9 @@ Activez votre antivirus avec le code PIN. <span class="pl" onclick="openWin('ant
 <span class="pl" onclick="nav('blk')">📁 bl4ckm41l.onion — Archive chantage</span>
 <span class="pl" onclick="nav('shadow')">👥 sh4d0w.onion — Réseau fantôme</span>
 <span class="pl" onclick="nav('spectr3')">📩 sp3ctr3.onion — Dead drop SPECTR3</span><span class="pl" onclick="nav('organ_market')">🫀 0rg4n-m4rk3t.onion — Marché d'organes</span><span class="pl" onclick="nav('human_traf')">⛓️ h-tr4d3.onion — Trafic humain</span><span class="pl" onclick="nav('arms_heavy')">🔫 4rm5-c4t4log.onion — Armement lourd</span><span class="pl" onclick="nav('clients')">👥 Vos clients — Elias, Aurel &amp; Emree</span></div>
-<div class="ps"><div class="ptx">Preuves: <span style="color:var(--cy)">${G.evidence.length}/${G.EV_TOTAL}</span> &nbsp;|&nbsp; Nœuds proxy: <span style="color:#00ddcc">${G.proxies.size}/6</span> &nbsp;|&nbsp; AV: <span style="color:${G.licActive?'var(--g)':'var(--r)'}">${G.licActive?'ACTIF':'INACTIF'}</span></div></div>
+<div class="ps"><div class="ptx">Preuves: <span style="color:var(--cy)">${G.evidence.length}/${G.EV_TOTAL}</span> &nbsp;|&nbsp; Nœuds proxy: <span style="color:var(--cy)">${G.proxies.size}/${G.PROXY_TOTAL}</span> &nbsp;|&nbsp; AV: <span style="color:${G.licActive?'var(--g)':'var(--r)'}">${G.licActive?'ACTIF':'INACTIF'}</span></div></div>
 <div class="ps" style="border-color:rgba(0,204,187,.15)"><div style="font-size:12px;color:#00ddcc;margin-bottom:5px;letter-spacing:1px">📡 ASTUCE — NŒUDS PROXY TOR</div>
-<div class="ptx" style="font-size:13px">Des adresses de nœuds proxy sont cachées dans les pages du réseau.<br>Cherchez des codes surlignés en <span style="color:#00ddcc">cyan</span>. Cliquez dessus pour rerouter votre connexion et réduire votre traçage de <span style="color:var(--g)">-12%</span> chacun.</div></div>`;}},
+<div class="ptx" style="font-size:13px">Des adresses de nœuds proxy sont cachées dans les pages du réseau.<br>Cherchez des codes surlignés en <span style="color:#00ddcc">cyan</span>. Cliquez dessus pour rerouter votre connexion et réduire votre traçage de <span style="color:var(--g)">-${CONFIG.PROXY_REDUCTION}%</span> chacun.</div></div>`;}},
 
 forum:{url:'d4rkf0rum.onion',render(){addT(0.74);return `<div class="pt">📋 D4RK FORUM</div>
 <div class="ps"><span class="pl" onclick="nav('f_corp')">🔴 [CHAUD] THE CORPORATION — Qui sont-ils vraiment ? (312 rép.)</span>
@@ -4047,27 +4137,16 @@ function isPageLocked(pageId) {
 
 function renderLockedPage(pageId) {
   const pageName = PAGES[pageId]?.url || pageId;
-  return `
-    <div style="text-align:center;padding:30px 20px;">
-      <div style="font-size:36px;margin-bottom:12px">🔐</div>
-      <div style="font-size:16px;color:var(--r);font-weight:700;letter-spacing:2px;margin-bottom:8px">ACCÈS REFUSÉ</div>
-      <div style="font-size:14px;color:var(--td);margin-bottom:16px;line-height:1.7">
-        ${pageName}<br>
-        Cette section est protégée par un chiffrement de niveau 5.<br>
-        Un <span style="color:var(--y)">Crackeur</span> est requis pour y accéder.
-      </div>
-      <button onclick="buyCrackeurForPage('${pageId}')"
-        style="padding:10px 20px;background:rgba(255,221,0,.08);border:1px solid var(--y);color:var(--y);font-family:var(--font);font-size:14px;cursor:pointer;border-radius:2px;letter-spacing:2px;">
-        [ 🔓 ACHETER CRACKEUR — 120 💰 ]
-      </button>
-      <div style="font-size:12px;color:var(--td);margin-top:10px">Débloque cette page pour toute la partie.</div>
-    </div>`;
+  return blockedCard({ icon:'lock', tone:'y', title:'ACCÈS REFUSÉ — CHIFFREMENT NIVEAU 5',
+    body:`Un <span style="color:var(--y)">Crackeur</span> est requis pour lire cette section.<br>Il la débloque pour toute la partie.`,
+    action:`<button class="blk-btn" onclick="buyCrackeurForPage('${pageId}')">${ico('coins')} ACHETER UN CRACKEUR — ${CONFIG.CRACK_PRICE} crédits</button>`,
+    foot: pageName });
 }
 
 function buyCrackeurForPage(pageId) {
   if (!LOCKED_PAGES.has(pageId)) return;
-  if (G.coins < 120) { showNotif('❌ Crédits insuffisants', `Il vous faut 120 crédits. Vous avez ${G.coins}.`, 'err'); return; }
-  G.coins -= 120; updateCoins();
+  if (G.coins < CONFIG.CRACK_PRICE) { showNotif('❌ Crédits insuffisants', `Il vous faut ${CONFIG.CRACK_PRICE} crédits. Vous avez ${G.coins}.`, 'err'); return; }
+  G.coins -= CONFIG.CRACK_PRICE; updateCoins();
   if (!G.unlockedPages) G.unlockedPages = new Set();
   G.unlockedPages.add(pageId);
   LOCKED_PAGES.delete(pageId);
@@ -5346,6 +5425,142 @@ document.addEventListener('mousedown', e => {
 });
 
 
+// ================================================================
+// RACCOURCIS CLAVIER — et leur aide (touche H ou ?)
+// ================================================================
+const SHORTCUTS = [
+  ['Espace', 'Pause / reprendre'],
+  ['1 … 5', 'Navigateur · Dossier · Mail · Boutique · Antivirus'],
+  ['P', 'Purger le cache TOR'],
+  ['C', 'Activer GhostCloak (si installé)'],
+  ['Échap', 'Fermer la fenêtre active ou le panneau ouvert'],
+  ['Alt + ← / →', 'Page précédente / suivante du navigateur'],
+  ['H ou ?', 'Afficher cette aide'],
+];
+const KEY_APPS = { '1':'browser', '2':'dossier', '3':'mail', '4':'shop', '5':'antivirus' };
+
+function toggleShortcutHelp(force) {
+  let el = document.getElementById('kb-help');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'kb-help';
+    el.onclick = e => { if (e.target === el) toggleShortcutHelp(false); };
+    el.innerHTML = `<div class="kb-box"><div class="kb-hdr">RACCOURCIS CLAVIER<span class="wbtn" onclick="toggleShortcutHelp(false)">${ico('x')}</span></div>
+      ${SHORTCUTS.map(([k, d]) => `<div class="kb-row"><span class="kb-keys">${k.split(' ').map(p => /^[+…\/ou]+$/.test(p) ? `<i>${p}</i>` : `<kbd>${p}</kbd>`).join(' ')}</span><span>${d}</span></div>`).join('')}
+      <div class="kb-foot">Les raccourcis sont ignorés pendant la saisie dans un champ.</div></div>`;
+    document.body.appendChild(el);
+  }
+  const on = force ?? !el.classList.contains('on');
+  el.classList.toggle('on', on);
+}
+
+function isTyping() { return ['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName) || document.activeElement?.isContentEditable; }
+function anyModalOpen() { return ['m-modal', 'mg-modal'].some(id => document.getElementById(id)?.classList.contains('on')) || document.getElementById('screamer')?.style.display === 'flex'; }
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    // Du plus « léger » au plus « lourd » : aide, panneaux, menu, puis fenêtre active
+    const help = document.getElementById('kb-help');
+    if (help?.classList.contains('on')) { toggleShortcutHelp(false); return; }
+    const ctx = document.getElementById('ctx'); if (ctx?.classList.contains('on')) { ctx.classList.remove('on'); return; }
+    const nh = document.getElementById('notif-hist-panel'); if (nh?.classList.contains('on')) { toggleNotifHistory(); return; }
+    const vp = document.getElementById('vol-panel'); if (vp && vp.style.display !== 'none') { vp.style.display = 'none'; return; }
+    if (document.getElementById('m-modal')?.classList.contains('on')) { closeMissionModal(); return; }
+    if (isTyping()) { document.activeElement.blur(); return; }
+    if (!G.running || G.paused || anyModalOpen()) return;
+    const w = document.querySelector('.window.focused');
+    if (w) closeWin(w.id.replace('win-', ''));
+    return;
+  }
+  if (!G.running || G.gameOver || isTyping() || e.ctrlKey || e.metaKey) return;
+  if (e.altKey) {
+    if (e.key === 'ArrowLeft' && openWins['browser']) { e.preventDefault(); brBack(); }
+    if (e.key === 'ArrowRight' && openWins['browser']) { e.preventDefault(); brFwd(); }
+    return;
+  }
+  if (e.key === 'h' || e.key === 'H' || e.key === '?') { toggleShortcutHelp(); return; }
+  if (G.paused || anyModalOpen()) return;
+  if (KEY_APPS[e.key]) { openWin(KEY_APPS[e.key]); return; }
+  if (e.key === 'p' || e.key === 'P') { purgeCache(); return; }
+  if ((e.key === 'c' || e.key === 'C') && G.software.ghostCloak) { activateCloak(); return; }
+});
+// ================================================================
+// TUTORIEL — guide les premières minutes, étape par étape
+// ================================================================
+// Chaque étape se valide toute seule quand le joueur a fait l'action.
+// Affiché à la première partie ; rejouable depuis le menu clic droit.
+const TUTO_KEY = 'ghostos.tutoDone';
+const TUTO_STEPS = [
+  { title: 'Lisez le mail urgent', target: '#tb-mail-anchor',
+    text: () => `SPECTR3 vous a écrit. Ouvrez <b>Mail</b> (icône du bureau ou touche <kbd>3</kbd>) et lisez son message.`,
+    done: () => Object.keys(G.mailRead).length > 0 },
+  { title: 'Activez l\'antivirus', target: '#av-w',
+    text: () => G.pendingLics.length
+      ? `Un code PIN est arrivé par mail. Cliquez <b>Copier dans l'antivirus</b>, puis <b>Activer</b>. Sans licence, un virus peut tout effacer.`
+      : `SPECTR3 envoie un code PIN par mail dans moins d'une minute. Gardez un œil sur la boîte de réception.`,
+    done: () => G.licActive },
+  { title: 'Sécurisez une première preuve', target: '#evid-w',
+    text: () => `Dans le <b>Navigateur</b> (touche <kbd>1</kbd>), explorez les sites du darknet. Sur une page avec un document, cliquez <b>Sécuriser la preuve</b>. Chaque collecte fait monter le traçage.`,
+    done: () => G.evidence.length > 0 },
+  { title: 'Gardez le traçage sous contrôle', target: '#track-w',
+    text: () => `À 100 %, vous êtes localisé. Faites-le baisser avec la <b>purge</b> (touche <kbd>P</kbd>) et les <span style="color:var(--cy)">nœuds proxy cyan</span> cachés dans les pages.`,
+    done: () => G.tracking < (G._tutoTrack ?? 0) || G.proxies.size > 0, ack: true },
+  { title: 'Ouvrez votre dossier', target: '#evid-w',
+    text: () => `Le <b>Dossier</b> (touche <kbd>2</kbd>) liste vos preuves. Il en faut ${G.EVID_NEED} pour le transmettre — et attention aux fausses : achetez le <b>Vérificateur</b> en boutique.`,
+    done: () => !!openWins['dossier'], ack: true },
+];
+const TUTO = { i: -1, iv: null };
+
+function startTutorial(force = false) {
+  if (!force) { try { if (localStorage.getItem(TUTO_KEY)) return; } catch (e) {} }
+  document.getElementById('ctx')?.classList.remove('on');
+  TUTO.i = -1; clearInterval(TUTO.iv);
+  let card = document.getElementById('tuto');
+  if (!card) { card = document.createElement('div'); card.id = 'tuto'; document.body.appendChild(card); }
+  nextTutoStep();
+  TUTO.iv = setInterval(tickTutorial, 500);
+}
+function nextTutoStep() {
+  document.querySelectorAll('.tuto-target').forEach(e => e.classList.remove('tuto-target'));
+  TUTO.i++;
+  // Les étapes déjà réalisées sont sautées
+  while (TUTO.i < TUTO_STEPS.length && !TUTO_STEPS[TUTO.i].ack && TUTO_STEPS[TUTO.i].done()) TUTO.i++;
+  if (TUTO.i >= TUTO_STEPS.length) { endTutorial(true); return; }
+  G._tutoTrack = G.tracking;
+  renderTutorial();
+}
+function renderTutorial() {
+  const s = TUTO_STEPS[TUTO.i], card = document.getElementById('tuto');
+  if (!s || !card) return;
+  const n = TUTO_STEPS.length;
+  card.innerHTML = `<div class="tuto-top"><span class="tuto-step">TUTORIEL · ${TUTO.i + 1}/${n}</span><span class="tuto-skip" onclick="endTutorial(false)">Passer</span></div>
+    <div class="tuto-title">${s.title}</div><div class="tuto-text">${s.text()}</div>
+    <div class="tuto-dots">${TUTO_STEPS.map((_, k) => `<i class="${k < TUTO.i ? 'ok' : k === TUTO.i ? 'cur' : ''}"></i>`).join('')}</div>
+    ${s.ack ? `<button class="tuto-next" onclick="nextTutoStep()">${TUTO.i === n - 1 ? 'Terminer' : 'Compris'} ${ico('arrow-right')}</button>` : ''}`;
+  card._text = s.text();
+  card.classList.add('on');
+  const tgt = s.target === '#tb-mail-anchor' ? document.querySelector('.dicon[ondblclick*="mail"]') : document.querySelector(s.target);
+  tgt?.classList.add('tuto-target');
+}
+function tickTutorial() {
+  if (TUTO.i < 0 || G.gameOver) { if (G.gameOver) endTutorial(false); return; }
+  const s = TUTO_STEPS[TUTO.i];
+  if (s.done()) { AUD.licenseOk?.(); nextTutoStep(); return; }
+  // Texte dynamique (ex. le PIN est arrivé entre-temps)
+  if (document.getElementById('tuto')?._text !== s.text()) renderTutorial();
+}
+function endTutorial(completed) {
+  clearInterval(TUTO.iv); TUTO.i = -1;
+  try { localStorage.setItem(TUTO_KEY, '1'); } catch (e) {}
+  document.querySelectorAll('.tuto-target').forEach(e => e.classList.remove('tuto-target'));
+  const card = document.getElementById('tuto');
+  if (card) { card.classList.remove('on'); setTimeout(() => card.remove(), 300); }
+  if (completed) showNotif('✅ Tutoriel terminé', 'Raccourcis clavier : touche H à tout moment.', 'lic');
+}
+// Démarre quelques secondes après l'arrivée sur le bureau
+const _tutoWait = setInterval(() => {
+  if (G.running) { clearInterval(_tutoWait); setTimeout(() => { if (!G.gameOver) startTutorial(); }, 3000); }
+}, 500);
 </script>
 </body>
 </html>

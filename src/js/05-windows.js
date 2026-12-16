@@ -294,28 +294,32 @@ function shopSW(id,ico,n,d,p){return `<div class="scard"><div class="sc-ico">${i
 
 function renderMail(id){
   const b=document.getElementById('wb-'+id);
-  b.innerHTML=`<div id="ml-list" style="overflow-y:auto;flex:1;"></div><div id="ml-viewer" class="ml-viewer" style="flex:1;overflow-y:auto;"></div>`;
+  b.style.flexDirection='row';
+  b.innerHTML=`<div id="ml-list"></div><div id="ml-viewer" class="ml-viewer"></div>`;
+  closeMail();
   refreshMailList();
 }
 function refreshMailList(){
   const el=document.getElementById('ml-list');if(!el)return;
-  el.innerHTML=G.mails.slice().reverse().map(m=>`<div class="ml-item ${G.mailRead[m.id]?'':'unread'} ${m.urgent&&!G.mailRead[m.id]?'urg':''}" id="mi-${m.id}" onclick="openMail('${m.id}')"><div class="mlfrom">${!G.mailRead[m.id]?'<span class="mldot"></span>':''}${m.from}</div><div class="mlsubj">${m.subject}</div></div>`).join('');
+  el.innerHTML=G.mails.slice().reverse().map(m=>`<div class="ml-item ${G._mailOpen===m.id?'sel':''} ${G.mailRead[m.id]?'':'unread'} ${m.urgent&&!G.mailRead[m.id]?'urg':''}" id="mi-${m.id}" onclick="openMail('${m.id}')"><div class="mlfrom">${!G.mailRead[m.id]?'<span class="mldot"></span>':''}${m.from}</div><div class="mlsubj">${m.subject}</div></div>`).join('');
 }
 function openMail(id){
   const m=G.mails.find(x=>x.id===id);if(!m)return;
   G.mailRead[id]=true;
+  G._mailOpen=id;
   const v=document.getElementById('ml-viewer');if(!v)return;
   v.classList.add('on');
   let extra='';
-  if(m.pin){extra=`<div class="pin-box"><h4>🔑 CODE PIN ANTIVIRUS</h4><div class="pin-code">${m.pin}</div><button class="pin-copy" onclick="copyPinAV('${m.pin}')">[ COPIER DANS L'ANTIVIRUS ]</button></div>`;}
-  v.innerHTML=`<div style="margin-bottom:10px"><button class="brbtn" onclick="closeMail()">◄ Retour</button></div><div class="mvfrom">De : ${m.from}</div><div class="mvsubj">${m.subject}</div>${m.encrypted?buildEncMail(m.body):`<div class="mvbody">${m.body}</div>`}${extra}`;
+  if(m.pin){extra=`<div class="pin-box"><h4>🔑 CODE PIN ANTIVIRUS</h4><div class="pin-code">${m.pin}</div><button class="pin-copy" onclick="copyPinAV('${m.pin}')">${ico('shield')} COPIER DANS L'ANTIVIRUS</button></div>`;}
+  document.querySelectorAll('.ml-item.sel').forEach(e=>e.classList.remove('sel'));document.getElementById('mi-'+id)?.classList.add('sel');
+  v.innerHTML=`<div class="mvfrom">De : ${m.from}</div><div class="mvsubj">${m.subject}</div>${m.encrypted?buildEncMail(m.body):`<div class="mvbody">${m.body}</div>`}${extra}`;
   const item=document.getElementById('mi-'+id);if(item){item.classList.remove('unread','urg');item.querySelector('.mldot')?.remove();}
   // If it's a mission mail, show the mission modal directly
   if(m.missionId && G.activeMission?.id===m.missionId){
     setTimeout(()=>showMissionModal(),300);
   }
 }
-function closeMail(){const v=document.getElementById('ml-viewer');if(v){v.classList.remove('on');v.innerHTML='';}}
+function closeMail(){const v=document.getElementById('ml-viewer');G._mailOpen=null;if(v){v.classList.remove('on');v.innerHTML=`<div class="ml-empty">${ico('mail')}<div>Sélectionnez un message</div></div>`;}}
 function copyPinAV(pin){openWin('antivirus');setTimeout(()=>{const el=document.getElementById('av-pin');if(el){el.value=pin;el.focus();showNotif('📋 PIN prêt','Cliquez sur [ ACTIVER LICENCE ].','lic');}},200);}
 function buildEncMail(body){return `<div class="enc-wrap" id="enc-body">${body}</div><button class="dec-btn" id="dec-btn" onclick="toggleDec()">[ DÉCODER LE MESSAGE CHIFFRÉ ]</button>`;}
 function toggleDec(){const enc=document.getElementById('enc-body');const btn=document.getElementById('dec-btn');if(!enc)return;if(enc.classList.contains('decoded')){enc.classList.remove('decoded');btn.textContent='[ DÉCODER LE MESSAGE CHIFFRÉ ]';}else{enc.classList.add('decoded');btn.textContent='[ RE-CHIFFRER ]';showNotif('🔓 Déchiffré','Lisez les instructions de SPECTR3.','lic');}}

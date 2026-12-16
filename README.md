@@ -167,6 +167,22 @@ Trois fins possibles selon ce que vous aurez découvert : *Dossier transmis*, *V
 
 ---
 
+## ⌨️ Raccourcis clavier
+
+| Touche | Action |
+|---|---|
+| `Espace` | Pause / reprendre |
+| `1` … `5` | Navigateur · Dossier · Mail · Boutique · Antivirus |
+| `P` | Purger le cache TOR |
+| `C` | Activer GhostCloak (si installé) |
+| `Échap` | Fermer la fenêtre active ou le panneau ouvert |
+| `Alt` + `←` / `→` | Page précédente / suivante du navigateur |
+| `H` ou `?` | Aide des raccourcis |
+
+Un **tutoriel** guide la première partie (mail, antivirus, première preuve, traçage, dossier). Il se rejoue depuis le menu clic droit du bureau.
+
+---
+
 ## 🚀 Lancer le jeu
 
 ```bash

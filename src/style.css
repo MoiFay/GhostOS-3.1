@@ -479,3 +479,64 @@ body.paused .ev-collect-btn.scanning::before{animation-play-state:paused;}
   #track-bar-c{width:70px;}
   #evid-w,#proxy-w,#coins-w,#strikes-w{padding:0 7px;}
 }
+
+/* ---------------- PAGES : bandeau de site, chargement, cartes bloquées ---------------- */
+.site-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-4px 0 16px;padding:8px 12px;border:1px solid var(--b);border-radius:var(--rad);background:var(--s2);font-size:var(--fs-xs);}
+.site-dom{color:var(--td);letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.site-chip{display:inline-flex;align-items:center;gap:6px;color:var(--tm);white-space:nowrap;}
+.site-chip.r{color:var(--r);}
+.site-chip.c{color:var(--cy);}
+.page-loading{display:flex;flex-direction:column;align-items:center;gap:10px;padding:60px 20px;color:var(--td);font-size:var(--fs);}
+.page-loading span{color:var(--tm);font-size:var(--fs-xs);letter-spacing:.1em;}
+.pl-spin{width:26px;height:26px;border-radius:50%;border:2px solid var(--b2);border-top-color:var(--g);animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.blk-card{max-width:440px;margin:40px auto;padding:28px 26px;text-align:center;background:var(--s2);border:1px solid var(--b);border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:12px;}
+.blk-ico{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(var(--tone),.1);border:1px solid rgba(var(--tone),.35);color:rgb(var(--tone));}
+.blk-ico .ico{width:26px;height:26px;}
+.blk-title{font-size:15px;font-weight:700;letter-spacing:.08em;color:rgb(var(--tone));}
+.blk-body{font-size:var(--fs);color:var(--td);line-height:1.7;}
+.blk-btn{display:inline-flex;align-items:center;gap:8px;margin-top:4px;padding:10px 18px;background:rgba(var(--tone),.1);border:1px solid rgba(var(--tone),.5);color:rgb(var(--tone));font-size:var(--fs-s);font-weight:700;letter-spacing:.06em;border-radius:var(--rad);cursor:pointer;}
+.blk-btn:hover{background:rgba(var(--tone),.2);}
+.blk-foot{font-size:var(--fs-xs);color:var(--tm);letter-spacing:.06em;}
+.tone-r{--tone:var(--r-a);} .tone-y{--tone:var(--y-a);} .tone-g{--tone:var(--g-a);} .tone-c{--tone:var(--c-a);}
+/* Accueil : accès rapide en tuiles */
+.ps.quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px;}
+.ps.quick > div:first-child{grid-column:1/-1;}
+.ps.quick .pl{margin:0;padding:9px 12px;border:1px solid var(--b);border-radius:var(--rad);background:var(--s);color:var(--t);font-size:var(--fs-s);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:border-color .15s,background .15s;}
+.ps.quick .pl:hover{border-color:rgba(var(--g-a),.45);background:rgba(var(--g-a),.05);text-decoration:none;color:var(--g);}
+
+/* ---------------- MAIL : deux colonnes ---------------- */
+#ml-list{width:42%;min-width:220px;max-width:340px;overflow-y:auto;border-right:1px solid var(--b);flex-shrink:0;}
+#ml-viewer{flex:1;overflow-y:auto;display:block;}
+.ml-item.sel{background:var(--s3)!important;box-shadow:inset 3px 0 0 var(--g);}
+.ml-empty{height:100%;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--tm);font-size:var(--fs-s);}
+.ml-empty .ico{width:30px;height:30px;}
+
+/* ---------------- CLAVIER ---------------- */
+kbd{display:inline-block;min-width:22px;padding:1px 6px;border:1px solid var(--b2);border-bottom-width:2px;border-radius:4px;background:var(--s3);color:var(--t);font-family:var(--font);font-size:var(--fs-xs);text-align:center;line-height:1.5;}
+#kb-help{position:fixed;inset:0;z-index:15000;display:none;align-items:center;justify-content:center;background:rgba(4,7,6,.7);backdrop-filter:blur(4px);}
+#kb-help.on{display:flex;}
+.kb-box{width:520px;max-width:92vw;background:var(--s);border:1px solid var(--wb);border-radius:12px;box-shadow:var(--shadow);padding:6px 0 14px;animation:winIn .18s var(--ease);}
+.kb-hdr{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 10px 18px;font-size:var(--fs-s);font-weight:700;letter-spacing:.12em;color:var(--td);border-bottom:1px solid var(--b);margin-bottom:6px;}
+.kb-row{display:flex;align-items:center;gap:16px;padding:8px 18px;font-size:var(--fs);color:var(--t);}
+.kb-keys{width:150px;flex-shrink:0;display:flex;align-items:center;gap:4px;}
+.kb-keys i{font-style:normal;color:var(--tm);font-size:var(--fs-xs);}
+.kb-foot{padding:10px 18px 0;font-size:var(--fs-xs);color:var(--tm);}
+
+/* ---------------- TUTORIEL ---------------- */
+#tuto{position:fixed;left:16px;bottom:calc(var(--tb-h) + 16px);width:340px;z-index:9500;background:rgba(17,24,21,.97);border:1px solid rgba(var(--g-a),.35);border-radius:12px;padding:14px 16px 14px;box-shadow:var(--shadow),0 0 0 4px rgba(var(--g-a),.06);opacity:0;transform:translateY(10px);transition:opacity .25s,transform .25s var(--ease);pointer-events:none;backdrop-filter:blur(8px);}
+#tuto.on{opacity:1;transform:none;pointer-events:auto;}
+.tuto-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.tuto-step{font-size:var(--fs-xs);color:var(--g);letter-spacing:.12em;font-weight:700;}
+.tuto-skip{font-size:var(--fs-xs);color:var(--tm);cursor:pointer;}
+.tuto-skip:hover{color:var(--t);text-decoration:underline;}
+.tuto-title{font-size:15px;font-weight:700;color:var(--t);margin-bottom:6px;}
+.tuto-text{font-size:var(--fs-s);color:var(--td);line-height:1.65;}
+.tuto-text b{color:var(--t);}
+.tuto-dots{display:flex;gap:5px;margin-top:12px;}
+.tuto-dots i{width:18px;height:4px;border-radius:2px;background:var(--b2);}
+.tuto-dots i.ok{background:var(--gd);} .tuto-dots i.cur{background:var(--g);width:30px;}
+.tuto-next{margin-top:12px;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;background:var(--gk);border:1px solid rgba(var(--g-a),.45);color:var(--g);font-size:var(--fs-s);font-weight:700;border-radius:var(--rad);cursor:pointer;}
+.tuto-next:hover{background:rgba(var(--g-a),.2);}
+.tuto-target{position:relative;outline:2px solid var(--g)!important;outline-offset:3px;animation:tutoPulse 1.4s infinite!important;}
+@keyframes tutoPulse{0%,100%{outline-color:rgba(var(--g-a),1);}50%{outline-color:rgba(var(--g-a),.25);}}
