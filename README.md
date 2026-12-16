@@ -167,6 +167,38 @@ Trois fins possibles selon ce que vous aurez découvert : *Dossier transmis*, *V
 
 ---
 
+## 🎚️ Difficulté, score et sauvegarde
+
+Le niveau se choisit en bas du briefing, avant d'allumer l'ordinateur :
+
+| Niveau | Preuves | Durée | Fausses tolérées | Particularités |
+|---|---|---|---|---|
+| **INFILTRÉ** | 12 | 35 min | 3 | traçage ×0,8, moins d'intrusions, licences plus longues |
+| **OPÉRATEUR** | 15 | 30 min | 2 | l'expérience prévue |
+| **FANTÔME** | 18 | 30 min | 1 | traçage ×1,2, 30 % de fausses preuves, licences et missions plus courtes |
+
+En fin de partie, un **score** et un **rang** (S à D) résument la partie : preuves authentiques, nœuds proxy, missions, intrusions repoussées, temps restant et traçage maximum. Une défaite ne dépasse pas le rang C. Le meilleur score de chaque niveau est conservé.
+
+La partie est **sauvegardée automatiquement** (toutes les 20 s, à chaque preuve et en quittant la page), uniquement à un moment calme : pas de virus, de mini-jeu ou d'extraction en cours. Au retour, le briefing propose **REPRENDRE**. Une mission en cours au moment de la déconnexion est annulée sans strike.
+
+---
+
+## ⌨️ Raccourcis clavier
+
+| Touche | Action |
+|---|---|
+| `Espace` | Pause / reprendre |
+| `1` … `5` | Navigateur · Dossier · Mail · Boutique · Antivirus |
+| `P` | Purger le cache TOR |
+| `C` | Activer GhostCloak (si installé) |
+| `Échap` | Fermer la fenêtre active ou le panneau ouvert |
+| `Alt` + `←` / `→` | Page précédente / suivante du navigateur |
+| `H` ou `?` | Aide des raccourcis |
+
+Un **tutoriel** guide la première partie (mail, antivirus, première preuve, traçage, dossier). Il se rejoue depuis le menu clic droit du bureau.
+
+---
+
 ## 🚀 Lancer le jeu
 
 ```bash
@@ -180,14 +212,33 @@ python3 -m http.server 8080
 
 **Navigateurs supportés :** Chrome, Firefox, Edge (dernières versions)  
 **Requis :** JavaScript activé, Web Audio API (supporté par tous les navigateurs modernes)
+**Écran :** 1024 px de large minimum conseillés, souris et clavier. Sur un écran plus petit ou tactile, le jeu prévient, ouvre les fenêtres en plein écran et ouvre les applications d'un simple appui.
+
+### En ligne (GitHub Pages)
+
+Le workflow `.github/workflows/pages.yml` publie `index.html` à chaque push sur `main`. Il faut l'activer une seule fois : **Settings → Pages → Source : GitHub Actions**. Le jeu est alors en ligne sur `https://moifay.github.io/GhostOS-3.1/`.
+
+## ♿ Accessibilité
+
+⚠️ Le jeu contient des **flashs lumineux**, des **sons forts** et des **images effrayantes soudaines** (screamers).
+
+Les options se règlent en bas du briefing, ou en jeu via clic droit sur le bureau → **Accessibilité** :
+- **Flashs et glitchs** : désactivés, les attaques ne font plus clignoter l'écran (un léger voile reste).
+- **Animations** : désactivées, plus de tremblements, pulsations ni transitions.
+- **Screamers** : *Normaux*, *Doux* (un simple message, sans image ni cri) ou *Aucun*.
+
+Si le système demande de réduire les animations, flashs et animations sont coupés et les screamers passent en *Doux* par défaut. Tous les éléments cliquables de l'interface sont accessibles au clavier (`Tab` puis `Entrée` ou `Espace`), et les notifications sont annoncées aux lecteurs d'écran.
 
 ---
 
 ## 🛠️ Stack technique
 
 - **100% HTML / CSS / JS vanilla** — aucune dépendance, aucun framework
-- **Fichier unique** (`index.html`) — tout le jeu est dedans
-- **Toutes les règles** (durées, coûts, seuils) sont réunies dans l'objet `CONFIG` en haut du script
+- **Fichier unique à jouer** (`index.html`) — généré depuis les sources de `src/`
+- **Toutes les règles** (durées, coûts, seuils) sont réunies dans l'objet `CONFIG` (`src/js/01-config-clock.js`)
+- **Horloge de jeu unique** (`CLOCK`) — tous les minuteurs et échéances du gameplay en dépendent, la pause gèle tout
+- **Interface « console moderne »** — police JetBrains Mono, icônes SVG maison (sprite dans `src/body.html`, helper `ico()`), palette en variables CSS dans `src/style.css`
+- **Bureau** — fenêtres placées sans se recouvrir, accrochage aux bords (gauche / droite / haut = plein écran), double-clic sur la barre de titre pour agrandir
 - **Web Audio API** — génération sonore procédurale
 - **Canvas API** — animation matrix de fond
 - Fenêtres draggables/resizables natives en JS pur
@@ -197,9 +248,26 @@ python3 -m http.server 8080
 ## 📁 Structure du projet
 
 ```
-index.html              ← Le jeu complet (fichier unique)
-README.md               ← Ce fichier
+index.html                  ← Le jeu complet, GÉNÉRÉ (ne pas modifier à la main)
+build.js                    ← Assemble src/ en index.html (Node, sans dépendance)
+src/
+  index.template.html       ← Squelette de la page avec les lignes @include
+  style.css                 ← Tout le CSS
+  body.html                 ← Le HTML du bureau, des fenêtres et des écrans
+  js/01-config-clock.js     ← CONFIG (règles) et CLOCK (horloge pausable)
+  js/02-state.js … 27-boot.js  ← Le reste du jeu, un fichier par système
+README.md                   ← Ce fichier
 ```
+
+## 🔧 Modifier le jeu
+
+1. Modifier les fichiers de `src/` (jamais `index.html` directement).
+2. Reconstruire : `node build.js`
+3. Ouvrir `index.html` pour tester.
+
+Les fichiers JS de `src/js/` sont des scripts classiques qui partagent la même portée globale : ils sont concaténés dans l'ordre de leur numéro, qui compte donc. `node build.js --check` vérifie que `index.html` est à jour (c'est aussi ce que fait la CI GitHub à chaque push).
+
+Pour tout minuteur ou toute échéance qui touche au gameplay, utiliser `CLOCK.after()`, `CLOCK.every()` et `CLOCK.now()` plutôt que `setTimeout` / `Date.now()` : sinon la pause ne l'arrêtera pas.
 
 ---
 
