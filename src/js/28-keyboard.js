@@ -35,6 +35,7 @@ document.addEventListener('keydown', e => {
     // Du plus « léger » au plus « lourd » : aide, panneaux, menu, puis fenêtre active
     const help = document.getElementById('kb-help');
     if (help?.classList.contains('on')) { toggleShortcutHelp(false); return; }
+    if (document.getElementById('a11y-modal')?.classList.contains('on')) { toggleA11yPanel(false); return; }
     const ctx = document.getElementById('ctx'); if (ctx?.classList.contains('on')) { ctx.classList.remove('on'); return; }
     const nh = document.getElementById('notif-hist-panel'); if (nh?.classList.contains('on')) { toggleNotifHistory(); return; }
     const vp = document.getElementById('vol-panel'); if (vp && vp.style.display !== 'none') { vp.style.display = 'none'; return; }

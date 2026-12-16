@@ -212,6 +212,22 @@ python3 -m http.server 8080
 
 **Navigateurs supportés :** Chrome, Firefox, Edge (dernières versions)  
 **Requis :** JavaScript activé, Web Audio API (supporté par tous les navigateurs modernes)
+**Écran :** 1024 px de large minimum conseillés, souris et clavier. Sur un écran plus petit ou tactile, le jeu prévient, ouvre les fenêtres en plein écran et ouvre les applications d'un simple appui.
+
+### En ligne (GitHub Pages)
+
+Le workflow `.github/workflows/pages.yml` publie `index.html` à chaque push sur `main`. Il faut l'activer une seule fois : **Settings → Pages → Source : GitHub Actions**. Le jeu est alors en ligne sur `https://moifay.github.io/GhostOS-3.1/`.
+
+## ♿ Accessibilité
+
+⚠️ Le jeu contient des **flashs lumineux**, des **sons forts** et des **images effrayantes soudaines** (screamers).
+
+Les options se règlent en bas du briefing, ou en jeu via clic droit sur le bureau → **Accessibilité** :
+- **Flashs et glitchs** : désactivés, les attaques ne font plus clignoter l'écran (un léger voile reste).
+- **Animations** : désactivées, plus de tremblements, pulsations ni transitions.
+- **Screamers** : *Normaux*, *Doux* (un simple message, sans image ni cri) ou *Aucun*.
+
+Si le système demande de réduire les animations, flashs et animations sont coupés et les screamers passent en *Doux* par défaut. Tous les éléments cliquables de l'interface sont accessibles au clavier (`Tab` puis `Entrée` ou `Espace`), et les notifications sont annoncées aux lecteurs d'écran.
 
 ---
 
