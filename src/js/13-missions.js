@@ -77,8 +77,6 @@ function rClient(){
 function rTemplate(){ return MISSION_TEMPLATES[Math.floor(Math.random()*MISSION_TEMPLATES.length)]; }
 
 // How long the offer email stays open before strike (real seconds)
-const MISSION_WORK_TTL   = CONFIG.MISSION_TTL_MS;      // time to launch the hack after receiving
-const MISSION_INTERVAL   = CONFIG.MISSION_INTERVAL_MS; // delay before the next mission
 
 let missionNextTimer = null;
 let missionWorkTimer  = null;
@@ -99,7 +97,7 @@ function sendMissionEmail() {
     id: mid, client, tmpl, reward,
     puzzle: tmpl.puzzle,
     state: 'active',
-    workExpiry: CLOCK.now() + MISSION_WORK_TTL,
+    workExpiry: CLOCK.now() + CONFIG.MISSION_TTL_MS,
   };
   G.activeMission = mission;
   // Mail with a direct "Launch hack" button
@@ -110,14 +108,14 @@ function sendMissionEmail() {
     unread: true, urgent: true,
     missionId: mid,
     body:
-`MISSION TRANSMISE PAR SPECTR3\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nClient : ${client.prefix} ${client.name} (@7uP.onion)\nMission : ${title}\n\n${desc}\n\nRémunération : 💰 ${reward} crédits\n\n⚠ DÉLAI : ${fmtMin(MISSION_WORK_TTL)} pour lancer le hack.\nPassé ce délai = ÉCHEC + STRIKE.\n\n— SPECTR3 (intermédiaire certifié)`
+`MISSION TRANSMISE PAR SPECTR3\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nClient : ${client.prefix} ${client.name} (@7uP.onion)\nMission : ${title}\n\n${desc}\n\nRémunération : 💰 ${reward} crédits\n\n⚠ DÉLAI : ${fmtMin(CONFIG.MISSION_TTL_MS)} pour lancer le hack.\nPassé ce délai = ÉCHEC + STRIKE.\n\n— SPECTR3 (intermédiaire certifié)`
   });
-  showNotif(`🎯 MISSION REÇUE`, `${client.prefix} ${client.name} — ${fmtMin(MISSION_WORK_TTL)} pour lancer le hack !`, 'warn');
+  showNotif(`🎯 MISSION REÇUE`, `${client.prefix} ${client.name} — ${fmtMin(CONFIG.MISSION_TTL_MS)} pour lancer le hack !`, 'warn');
   AUD.urgentMail();
   updateMissionWidget();
   // Work timer starts immediately
   CLOCK.cancel(missionWorkTimer);
-  missionWorkTimer = CLOCK.after(MISSION_WORK_TTL, () => {
+  missionWorkTimer = CLOCK.after(CONFIG.MISSION_TTL_MS, () => {
     // A hack in progress is not interrupted: its own timer decides
     if (G.activeMission?.id === mid && G.activeMission.state === 'active' && !isMinigameOpen()) {
       addStrike(`Mission expirée (non lancée) : "${title}"`);
@@ -129,7 +127,7 @@ function sendMissionEmail() {
 }
 
 // Only one "next mission" timer exists at any time.
-function schedNextMission(delay = MISSION_INTERVAL) {
+function schedNextMission(delay = CONFIG.MISSION_INTERVAL_MS) {
   if (G.gameOver) return;
   CLOCK.cancel(missionNextTimer);
   missionNextTimer = CLOCK.after(delay, () => { if (!G.gameOver) sendMissionEmail(); });
@@ -206,6 +204,7 @@ setInterval(() => {
 // ================================================================
 function addStrike(reason) {
   G.strikes++;
+  G.stats.missionsFail++;
   updateStrikeWidget();
   showNotif(`⚠ STRIKE ${G.strikes}/${G.MAX_STRIKES} !`, reason, 'err');
   AUD.virusAlert();

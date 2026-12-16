@@ -145,8 +145,8 @@ function buyItem(id,price){
       G.tracking=Math.max(0,G.tracking-18);updateTrackUI();
       showNotif('🧹 Purge Massive','Traçage réduit de 18% !','lic');trigGlitch(1);break;
     case 'repair':
-      dismissVirus();G.licExpiry=CLOCK.now()+LIC_DUR;G.licActive=true;
-      G.pendingLics.push({pin:'REPAIR',validUntil:CLOCK.now()+LIC_DUR});
+      dismissVirus();G.licExpiry=CLOCK.now()+CONFIG.LIC_DUR_MS;G.licActive=true;
+      G.pendingLics.push({pin:'REPAIR',validUntil:CLOCK.now()+CONFIG.LIC_DUR_MS});
       updateAVW();showNotif('🔧 Réparation','Virus supprimé + licence temporaire.','lic');
       if(openWins['antivirus'])renderAntivirus('antivirus');break;
     case 'crack':

@@ -550,6 +550,41 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border:1px solid var(--b
 .tuto-next:hover{background:rgba(var(--g-a),.2);}
 .tuto-target{position:relative;outline:2px solid var(--g)!important;outline-offset:3px;animation:tutoPulse 1.4s infinite!important;}
 @keyframes tutoPulse{0%,100%{outline-color:rgba(var(--g-a),1);}50%{outline-color:rgba(var(--g-a),.25);}}
+
+/* ---------------- DIFFICULTÉ / REPRISE (briefing) ---------------- */
+.diff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px;}
+.diff-card{display:flex;flex-direction:column;align-items:flex-start;gap:7px;text-align:left;padding:14px;background:var(--s);border:1px solid var(--b);border-radius:10px;color:var(--td);cursor:pointer;transition:all .15s;}
+.diff-card:hover{border-color:var(--b2);}
+.diff-card.on{border-color:rgba(var(--g-a),.6);background:rgba(var(--g-a),.05);box-shadow:0 0 0 3px rgba(var(--g-a),.08);}
+.diff-name{font-size:14px;font-weight:800;letter-spacing:.14em;color:var(--t);}
+.diff-card.on .diff-name{color:var(--g);}
+.diff-desc{font-size:var(--fs-s);line-height:1.5;}
+.diff-facts{font-size:var(--fs-xs);color:var(--tm);}
+.diff-best{font-size:var(--fs-xs);color:var(--y);}
+.resume-card{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px;padding:16px 18px;border:1px solid rgba(var(--c-a),.45);background:rgba(var(--c-a),.06);border-radius:10px;}
+.resume-title{display:flex;align-items:center;gap:8px;font-size:var(--fs-s);font-weight:800;letter-spacing:.12em;color:var(--cy);margin-bottom:5px;}
+.resume-info{font-size:var(--fs-s);color:var(--td);}
+.resume-btns{display:flex;gap:8px;flex-shrink:0;}
+.resume-go{display:inline-flex;align-items:center;gap:7px;padding:10px 18px;background:rgba(var(--c-a),.14);border:1px solid rgba(var(--c-a),.6);color:var(--cy);font-weight:800;letter-spacing:.1em;border-radius:var(--rad);cursor:pointer;}
+.resume-go:hover{background:rgba(var(--c-a),.24);}
+.resume-del{padding:10px 12px;background:transparent;border:1px solid var(--b2);color:var(--tm);border-radius:var(--rad);cursor:pointer;font-size:var(--fs-xs);}
+.resume-del:hover{color:var(--r);border-color:var(--rd);}
+
+/* ---------------- ÉCRAN DE FIN ---------------- */
+.ov-st.end{white-space:normal;padding:18px 20px;width:min(640px,92vw);line-height:1.4;}
+.end-score{display:flex;align-items:center;gap:18px;padding-bottom:16px;margin-bottom:14px;border-bottom:1px solid var(--b);}
+.end-rank{width:64px;height:64px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;border:2px solid currentColor;}
+.r-S{color:var(--y);background:rgba(var(--y-a),.08);} .r-A{color:var(--g);background:rgba(var(--g-a),.08);} .r-B{color:var(--cy);background:rgba(var(--c-a),.08);}
+.r-C{color:var(--td);} .r-D{color:var(--r);background:rgba(var(--r-a),.08);}
+.end-pts{font-size:24px;font-weight:800;color:var(--t);}
+.end-diff{font-size:var(--fs-s);color:var(--td);margin-top:3px;letter-spacing:.06em;}
+.end-record{color:var(--y);font-weight:700;}
+.end-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.end-tile{display:flex;flex-direction:column;gap:4px;padding:10px 12px;background:var(--s2);border:1px solid var(--b);border-radius:8px;}
+.end-tile span{font-size:var(--fs-xs);color:var(--tm);}
+.end-tile b{font-size:15px;color:var(--t);}
+.end-tile.y b{color:var(--y);} .end-tile.r b{color:var(--r);} .end-tile.c b{color:var(--cy);}
+@media (max-width:760px){ .end-grid{grid-template-columns:repeat(2,1fr);} .diff-grid{grid-template-columns:1fr;} }
 </style>
 </head>
 <body>
@@ -597,6 +632,8 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border:1px solid var(--b
       </div>
     </div>
 
+    <div id="db-resume"></div>
+
     <!-- SITUATION -->
     <div class="db-section">
       <div class="db-section-title">SITUATION</div>
@@ -636,7 +673,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border:1px solid var(--b
         <p>THE CORPORATION a infiltré le réseau avec de <span class="warn">fausses preuves indétectables à l'œil nu</span>.<br>
         Vous ne verrez <strong style="color:var(--r)">aucun signe visible</strong> qu'une preuve est fausse au moment de la collecter.<br>
         Les fausses preuves et les vraies se ressemblent exactement dans le dossier.<br><br>
-        <strong style="color:var(--y)">Soumettre plus de {{MAX_FAKES}} fausses preuves = DOSSIER REJETÉ = fin de partie.</strong></p>
+        <strong style="color:var(--y)">{{FAKES_RULE}} = DOSSIER REJETÉ = fin de partie.</strong></p>
       </div>
       <div class="db-block yellow" style="margin-top:7px">
         <div class="db-block-title">🔬 LE VÉRIFICATEUR EST VOTRE SEUL OUTIL — ACHETEZ-LE EN PRIORITÉ</div>
@@ -748,6 +785,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border:1px solid var(--b
       </div>
     </div>
 
+    <div id="db-diff"></div>
     <button class="db-boot-btn" onclick="bootGame()">
       ⏻ &nbsp; ALLUMER L'ORDINATEUR
     </button>
@@ -945,6 +983,7 @@ const CONFIG = {
   MAX_STRIKES:        3,
   NET_MONITORED_MULT: 1.5,
   NET_SECURE_MULT:    0.5,
+  TRACK_MULT:         1.0,           // base tracking multiplier (difficulty)
   OMEGA_WINDOW_MS:    5*60*1000,     // time to grab PROTOCOL_OMEGA after the twist
   VERIFIER_PRICE:     80,
   VERIFIER_USES:      3,
@@ -1027,9 +1066,10 @@ const G = {
   _collecting: new Set(),   // proofs currently being extracted
   _verifying: false,
   _silentRender: false,     // true while a page is refreshed (no tracking, no events)
+  difficulty: 'normal',
+  // Statistiques de la partie (écran de fin)
+  stats: { maxTrack:0, missionsOk:0, missionsFail:0, intrusionsOk:0, intrusionsLost:0, purges:0, earned:0 },
 };
-const LIC_DUR   = CONFIG.LIC_DUR_MS;
-const LIC_FIRST = CONFIG.LIC_FIRST_MS;
 
 // ================================================================
 // 18 EVIDENCE DEFINITIONS  (cost = tracking % added on collection)
@@ -1311,6 +1351,7 @@ function finalizeCollect(id, def) {
       body:`Credentials extraits depuis la preuve "${def.n}" :\n\nIdentifiant : ${_cred.user}\nMot de passe : ${_cred.pass}\n\nPage accessible : ${PAGES[_cred.page]?.url || _cred.page}\n\n— GhostOS System` });
     PAGES[_cred.page] = HIDDEN_PAGES[_cred.page];
   }
+  saveGame();
 }
 
 function addEv(id) {
@@ -1375,6 +1416,7 @@ function purgeCache() {
   }
   G.purgeCooldown = CLOCK.now() + G.PURGE_DELAY;
   G.tracking = Math.max(0, G.tracking - G.PURGE_AMOUNT);
+  G.stats.purges++;
   updateTrackUI();
   AUD.purge();
   showNotif('🧹 Cache TOR purgé', `Traçage -${G.PURGE_AMOUNT}% — Cooldown: ${G.PURGE_DELAY/1000}s`, 'lic');
@@ -1448,13 +1490,13 @@ function activateLic(pin){
   if(!lic){showNotif('❌ PIN INVALIDE','Code non reconnu.','err');return false;}
   if(CLOCK.now()>lic.validUntil){showNotif('⏰ PIN EXPIRÉ','Ce code a expiré — attendez le prochain mail.','err');return false;}
   // Licence runs for LIC_DUR from NOW (activation time), not from send time
-  G.licPin=p; G.licExpiry=CLOCK.now()+LIC_DUR; G.licActive=true;
+  G.licPin=p; G.licExpiry=CLOCK.now()+CONFIG.LIC_DUR_MS; G.licActive=true;
   G.pendingLics=G.pendingLics.filter(l=>l.pin!==p);
   updateAVW(); AUD.licenseOk();
-  showNotif('✅ LICENCE ACTIVÉE','Antivirus actif — '+fmtMin(LIC_DUR)+'.','lic');
+  showNotif('✅ LICENCE ACTIVÉE','Antivirus actif — '+fmtMin(CONFIG.LIC_DUR_MS)+'.','lic');
   if(openWins['antivirus'])renderAntivirus('antivirus');
   // Schedule next PIN to arrive ~30s before this licence expires
-  schedLic(LIC_DUR - 30000);
+  schedLic(CONFIG.LIC_DUR_MS - 30000);
   return true;
 }
 function checkLic(){
@@ -1481,7 +1523,7 @@ function updateAVW(){
   }
 }
 function recalcTrackMult(){
-  let m=1.0;
+  let m=CONFIG.TRACK_MULT;
   if(G.software.vpn)m*=0.85;
   if(G.software.traceblock)m*=0.75;
   G.trackMult=m;
@@ -2960,8 +3002,8 @@ function buyItem(id,price){
       G.tracking=Math.max(0,G.tracking-18);updateTrackUI();
       showNotif('🧹 Purge Massive','Traçage réduit de 18% !','lic');trigGlitch(1);break;
     case 'repair':
-      dismissVirus();G.licExpiry=CLOCK.now()+LIC_DUR;G.licActive=true;
-      G.pendingLics.push({pin:'REPAIR',validUntil:CLOCK.now()+LIC_DUR});
+      dismissVirus();G.licExpiry=CLOCK.now()+CONFIG.LIC_DUR_MS;G.licActive=true;
+      G.pendingLics.push({pin:'REPAIR',validUntil:CLOCK.now()+CONFIG.LIC_DUR_MS});
       updateAVW();showNotif('🔧 Réparation','Virus supprimé + licence temporaire.','lic');
       if(openWins['antivirus'])renderAntivirus('antivirus');break;
     case 'crack':
@@ -3053,11 +3095,12 @@ function addT(n){
   const netMult = G._renderNetMult || 1.0;
   const totalMult = G.trackMult * (G.silentVirus ? G.silentVirusMult : 1.0) * netMult;
   G.tracking=Math.min(100,G.tracking+n*totalMult);
+  G.stats.maxTrack=Math.max(G.stats.maxTrack,G.tracking);
   updateTrackUI();
   if(G.tracking>=100)trackedGameOver();
   if(G.running&&!G.gameOver)checkNarrativeTwist();
 }
-function addC(n){G.coins+=n;updateCoins();}
+function addC(n){G.coins+=n;if(n>0)G.stats.earned+=n;updateCoins();}
 function updateCoins(){document.getElementById('coins-disp').textContent=G.coins;const sb=document.getElementById('sbal');if(sb)sb.textContent=G.coins;}
 function updateTrackUI(){
   const bar=document.getElementById('track-bar');const pct=document.getElementById('track-pct');
@@ -3246,8 +3289,6 @@ function rClient(){
 function rTemplate(){ return MISSION_TEMPLATES[Math.floor(Math.random()*MISSION_TEMPLATES.length)]; }
 
 // How long the offer email stays open before strike (real seconds)
-const MISSION_WORK_TTL   = CONFIG.MISSION_TTL_MS;      // time to launch the hack after receiving
-const MISSION_INTERVAL   = CONFIG.MISSION_INTERVAL_MS; // delay before the next mission
 
 let missionNextTimer = null;
 let missionWorkTimer  = null;
@@ -3268,7 +3309,7 @@ function sendMissionEmail() {
     id: mid, client, tmpl, reward,
     puzzle: tmpl.puzzle,
     state: 'active',
-    workExpiry: CLOCK.now() + MISSION_WORK_TTL,
+    workExpiry: CLOCK.now() + CONFIG.MISSION_TTL_MS,
   };
   G.activeMission = mission;
   // Mail with a direct "Launch hack" button
@@ -3279,14 +3320,14 @@ function sendMissionEmail() {
     unread: true, urgent: true,
     missionId: mid,
     body:
-`MISSION TRANSMISE PAR SPECTR3\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nClient : ${client.prefix} ${client.name} (@7uP.onion)\nMission : ${title}\n\n${desc}\n\nRémunération : 💰 ${reward} crédits\n\n⚠ DÉLAI : ${fmtMin(MISSION_WORK_TTL)} pour lancer le hack.\nPassé ce délai = ÉCHEC + STRIKE.\n\n— SPECTR3 (intermédiaire certifié)`
+`MISSION TRANSMISE PAR SPECTR3\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nClient : ${client.prefix} ${client.name} (@7uP.onion)\nMission : ${title}\n\n${desc}\n\nRémunération : 💰 ${reward} crédits\n\n⚠ DÉLAI : ${fmtMin(CONFIG.MISSION_TTL_MS)} pour lancer le hack.\nPassé ce délai = ÉCHEC + STRIKE.\n\n— SPECTR3 (intermédiaire certifié)`
   });
-  showNotif(`🎯 MISSION REÇUE`, `${client.prefix} ${client.name} — ${fmtMin(MISSION_WORK_TTL)} pour lancer le hack !`, 'warn');
+  showNotif(`🎯 MISSION REÇUE`, `${client.prefix} ${client.name} — ${fmtMin(CONFIG.MISSION_TTL_MS)} pour lancer le hack !`, 'warn');
   AUD.urgentMail();
   updateMissionWidget();
   // Work timer starts immediately
   CLOCK.cancel(missionWorkTimer);
-  missionWorkTimer = CLOCK.after(MISSION_WORK_TTL, () => {
+  missionWorkTimer = CLOCK.after(CONFIG.MISSION_TTL_MS, () => {
     // A hack in progress is not interrupted: its own timer decides
     if (G.activeMission?.id === mid && G.activeMission.state === 'active' && !isMinigameOpen()) {
       addStrike(`Mission expirée (non lancée) : "${title}"`);
@@ -3298,7 +3339,7 @@ function sendMissionEmail() {
 }
 
 // Only one "next mission" timer exists at any time.
-function schedNextMission(delay = MISSION_INTERVAL) {
+function schedNextMission(delay = CONFIG.MISSION_INTERVAL_MS) {
   if (G.gameOver) return;
   CLOCK.cancel(missionNextTimer);
   missionNextTimer = CLOCK.after(delay, () => { if (!G.gameOver) sendMissionEmail(); });
@@ -3375,6 +3416,7 @@ setInterval(() => {
 // ================================================================
 function addStrike(reason) {
   G.strikes++;
+  G.stats.missionsFail++;
   updateStrikeWidget();
   showNotif(`⚠ STRIKE ${G.strikes}/${G.MAX_STRIKES} !`, reason, 'err');
   AUD.virusAlert();
@@ -3938,10 +3980,12 @@ function closeMG(success) {
   if (intrusionTarget) {
     if (G.gameOver) { intrusionTarget = null; return; }
     if (success) {
+      G.stats.intrusionsOk++;
       finalizeCollect(intrusionTarget.id, intrusionTarget.def);
       showNotif('✅ Intrusion repoussée !', 'Preuve sécurisée malgré l\'attaque.', 'lic');
     } else {
       // Don't get the new evidence + lose a random existing one
+      G.stats.intrusionsLost++;
       showNotif('💥 DONNÉES PERDUES', 'Intrusion réussie — une preuve effacée de votre dossier !', 'err');
       AUD.lose();
       trigGlitch(4);
@@ -3961,7 +4005,8 @@ function closeMG(success) {
   const m = G.activeMission;
   if (!m) return;
   if (success) {
-    clearTimeout(missionWorkTimer);
+    CLOCK.cancel(missionWorkTimer);
+    G.stats.missionsOk++;
     addC(m.reward);
     showNotif(`✅ MISSION RÉUSSIE`, `+${m.reward} 💰 — ${m.client.name} vous remercie.`, 'lic');
     AUD.evidence();
@@ -4542,9 +4587,11 @@ let twistTriggered = false;
 
 function checkNarrativeTwist() {
   if (twistTriggered || G.gameOver) return;
-  // Fire when player is exactly 1 proof away from winning
+  // Fire when the player is 1 authentic proof away from what the dossier needs
+  // (capped by the authentic proofs that actually exist this run)
   const realProofs = G.evidence.filter(e => !G.fakeEvIds.has(e.id)).length;
-  if (realProofs < G.EVID_NEED - 1) return;
+  const realTotal = G.EV_TOTAL - G.fakeEvIds.size;
+  if (realProofs < Math.min(G.EVID_NEED, realTotal) - 1) return;
   twistTriggered = true;
   CLOCK.after(500, () => {
     if (G.gameOver) return;
@@ -4731,7 +4778,7 @@ function showLose(title,reason){
   const {m,s}=playedTime();
   document.getElementById('ov-t').textContent=title;document.getElementById('ov-t').className='ov-t lose';
   document.getElementById('ov-r').textContent=reason;
-  document.getElementById('ov-st').innerHTML=`Temps survécu : ${m} min ${s} sec\nPreuves collectées : ${G.evidence.length}/${G.EV_TOTAL}\nNœuds proxy trouvés : ${G.proxies.size}/${G.PROXY_TOTAL}\nTraçage final : ${Math.round(G.tracking)}%`;
+  renderEndStats(false);
   document.getElementById('ov').classList.add('on');
 }
 const ENDINGS = {
@@ -4748,7 +4795,7 @@ function showWin(ending='normal'){
     const {m,s}=playedTime();
     document.getElementById('ov-t').textContent=E.title;document.getElementById('ov-t').className='ov-t win';
     document.getElementById('ov-r').textContent=E.text(G.evidence.length);
-    document.getElementById('ov-st').innerHTML=`Temps utilisé : ${m} min ${s} sec\nPreuves : ${G.evidence.length}/${G.EV_TOTAL}\nNœuds proxy : ${G.proxies.size}/${G.PROXY_TOTAL}\nCrédits : ${G.coins}\nTraçage final : ${Math.round(G.tracking)}%`;
+    renderEndStats(true, ending);
     document.getElementById('ov').classList.add('on');
   },400);
 }
@@ -5314,18 +5361,24 @@ function startupSeq(){
           if (desk) desk.style.visibility = '';
           if (tbar) tbar.style.visibility = '';
           G.running=true;
-          initEvMap();
-          initLockedPages();
-          initProceduralGen(); // Chains, network statuses, secondary objective
-          initMatrix();startTimer();startClock();initMails();
+          const save = G._resumeData; G._resumeData = null;
+          if (save) restoreGame(save);   // partie sauvegardée : on reprend son état
+          else {
+            initEvMap();
+            initLockedPages();
+            initProceduralGen(); // Chains, network statuses, secondary objective
+          }
+          initMatrix();startTimer();startClock();
+          if (save) afterRestore(save); else { initMails(); schedLic(CONFIG.LIC_FIRST_MS); }
           AUD.startBGM();
-          schedLic(LIC_FIRST);schedVirus();
+          schedVirus();
           schedCorpAttack(); // THE CORPORATION starts attacking
           schedScreamer(); // 5 screamers spread across the run
           // First mission; each next one is scheduled when the previous one ends
-          schedNextMission(CONFIG.MISSION_FIRST_MS);
+          schedNextMission(save ? 60000 : CONFIG.MISSION_FIRST_MS);
           openWin('mail');
-          setTimeout(()=>{openWin('browser');showNotif('📧 3 messages non lus','Message URGENT de SPECTR3 + message de vos clients !','warn');showNotif('🛡 Antivirus',`Premier code PIN dans ~${Math.round(LIC_FIRST/1000)} secondes.`,'err');showNotif('🧹 Astuce','Purgez régulièrement le cache TOR dans la barre !','lic');},900);
+          if (save) setTimeout(()=>{openWin('browser');showNotif('↻ Partie reprise',`${G.evidence.length}/${G.EVID_NEED} preuves — traçage ${Math.round(G.tracking)} %.`,'lic');if(save.hadMission)showNotif('🎯 Mission annulée','La mission en cours a été perdue à la déconnexion. Une nouvelle arrive bientôt.','warn');},900);
+          else setTimeout(()=>{openWin('browser');showNotif('📧 3 messages non lus','Message URGENT de SPECTR3 + message de vos clients !','warn');showNotif('🛡 Antivirus',`Premier code PIN dans ~${Math.round(CONFIG.LIC_FIRST_MS/1000)} secondes.`,'err');showNotif('🧹 Astuce','Purgez régulièrement le cache TOR dans la barre !','lic');},900);
         },600);
       },300);return;
     }
@@ -5365,6 +5418,7 @@ function fillRuleTexts(){
   const V = {
     EVID_NEED: CONFIG.EVID_NEED, EV_TOTAL: Object.keys(EV).length, GAME_MIN: CONFIG.GAME_REAL_MIN,
     FAKE_PCT: Math.round(CONFIG.FAKE_RATIO*100), MAX_FAKES: CONFIG.MAX_FAKES,
+    FAKES_RULE: CONFIG.MAX_FAKES ? `Soumettre plus de ${CONFIG.MAX_FAKES} fausse${CONFIG.MAX_FAKES>1?'s':''} preuve${CONFIG.MAX_FAKES>1?'s':''}` : 'Soumettre une seule fausse preuve',
     VERIFIER_PRICE: CONFIG.VERIFIER_PRICE, VERIFIER_USES: CONFIG.VERIFIER_USES, CRACK_PRICE: CONFIG.CRACK_PRICE,
     NET_MON: CONFIG.NET_MONITORED_MULT, NET_SEC: CONFIG.NET_SECURE_MULT,
     MISSION_TTL: fmtMin(CONFIG.MISSION_TTL_MS), MISSION_EVERY: fmtMin(CONFIG.MISSION_INTERVAL_MS), MAX_STRIKES: CONFIG.MAX_STRIKES,
@@ -5374,7 +5428,9 @@ function fillRuleTexts(){
     CLOAK_DUR: CONFIG.CLOAK_DUR_MS/1000, CLOAK_CD: fmtMin(CONFIG.CLOAK_CD_MS),
   };
   const db = document.getElementById('debrief');
-  if (db) db.innerHTML = db.innerHTML.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in V ? V[k] : m));
+  // The original template is kept so the texts can be refilled when the difficulty changes
+  if (db) { db._tpl = db._tpl || db.innerHTML; db.innerHTML = db._tpl.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in V ? V[k] : m)); }
+  if (window.__progReady) renderLaunchPanel();   // défini dans 30-progression.js
   G.PROXY_TOTAL = V.PROXY_TOTAL;
   const pt = document.getElementById('proxy-total'); if (pt) pt.textContent = V.PROXY_TOTAL;
 }
@@ -5561,6 +5617,198 @@ function endTutorial(completed) {
 const _tutoWait = setInterval(() => {
   if (G.running) { clearInterval(_tutoWait); setTimeout(() => { if (!G.gameOver) startTutorial(); }, 3000); }
 }, 500);
+// ================================================================
+// PROGRESSION — difficulté, score de fin de partie, sauvegarde
+// ================================================================
+
+// ---------------- DIFFICULTÉ ----------------
+// Chaque niveau ne change que des valeurs de CONFIG ; « normal » = valeurs de base.
+const CONFIG_BASE = { ...CONFIG };
+const DIFFICULTIES = {
+  easy: { label: 'INFILTRÉ', mult: 0.8,
+    desc: 'Pour découvrir l\'histoire. Plus de temps, moins de pièges.',
+    cfg: { EVID_NEED: 12, GAME_REAL_MIN: 35, TRACK_MULT: 0.8, INTRUSION_CHANCE: 0.25, FAKE_RATIO: 0.2,
+           MAX_FAKES: 3, LIC_DUR_MS: 4.5*60*1000, MISSION_TTL_MS: 5*60*1000, PURGE_AMOUNT: 5 } },
+  normal: { label: 'OPÉRATEUR', mult: 1,
+    desc: 'L\'expérience prévue : chaque décision compte.', cfg: {} },
+  hard: { label: 'FANTÔME', mult: 1.4,
+    desc: 'Traçage rapide, plus de fausses preuves, une seule erreur tolérée.',
+    cfg: { EVID_NEED: 18, TRACK_MULT: 1.2, INTRUSION_CHANCE: 0.45, FAKE_RATIO: 0.3, MAX_FAKES: 1,
+           LIC_DUR_MS: 3*60*1000, MISSION_TTL_MS: 3*60*1000, PURGE_AMOUNT: 3 } },
+};
+const DIFF_KEY = 'ghostos.difficulty', SAVE_KEY = 'ghostos.save.v1', BEST_KEY = 'ghostos.best';
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} },
+};
+
+function applyDifficulty(key) {
+  if (!DIFFICULTIES[key]) key = 'normal';
+  Object.assign(CONFIG, CONFIG_BASE, DIFFICULTIES[key].cfg);
+  G.difficulty = key;
+  G.EVID_NEED = CONFIG.EVID_NEED;
+  G.PURGE_AMOUNT = CONFIG.PURGE_AMOUNT;
+  G.PURGE_DELAY = G.software.purgeTurbo ? CONFIG.PURGE_TURBO_MS : CONFIG.PURGE_DELAY_MS;
+  recalcTrackMult();
+}
+function pickDifficulty(key) {
+  applyDifficulty(key);
+  store.set(DIFF_KEY, key);
+  const db = document.getElementById('debrief'), y = db?.scrollTop;
+  fillRuleTexts();            // les textes du briefing suivent la difficulté
+  if (db) db.scrollTop = y;
+  AUD.click?.();
+}
+
+// Panneau de lancement du briefing : reprise de partie + choix de difficulté
+function renderLaunchPanel() {
+  const d = document.getElementById('db-diff');
+  if (d) d.innerHTML = `<div class="db-section-title">DIFFICULTÉ</div><div class="diff-grid">${
+    Object.entries(DIFFICULTIES).map(([k, v]) => {
+      const c = { ...CONFIG_BASE, ...v.cfg }, best = store.get(BEST_KEY)?.[k];
+      return `<button class="diff-card ${G.difficulty === k ? 'on' : ''}" onclick="pickDifficulty('${k}')">
+        <span class="diff-name">${v.label}</span><span class="diff-desc">${v.desc}</span>
+        <span class="diff-facts">${c.EVID_NEED} preuves · ${c.GAME_REAL_MIN} min · ${c.MAX_FAKES ? `${c.MAX_FAKES} fausse${c.MAX_FAKES > 1 ? 's' : ''} tolérée${c.MAX_FAKES > 1 ? 's' : ''}` : 'aucune fausse tolérée'}</span>
+        ${best ? `<span class="diff-best">Record : ${best.score} pts · rang ${best.rank}</span>` : ''}</button>`;
+    }).join('')}</div>`;
+  const r = document.getElementById('db-resume'), s = store.get(SAVE_KEY);
+  if (r) r.innerHTML = s ? `<div class="resume-card">
+      <div><div class="resume-title">${ico('refresh')} PARTIE EN COURS</div>
+      <div class="resume-info">${DIFFICULTIES[s.difficulty]?.label || ''} · ${s.G.evidence.length}/${s.G.EVID_NEED} preuves · traçage ${Math.round(s.G.tracking)} % · ${Math.floor(s.elapsed/60000)} min jouées · sauvegardée ${agoText(s.savedAt)}</div></div>
+      <div class="resume-btns"><button class="resume-go" onclick="resumeGame_()">${ico('play')} REPRENDRE</button><button class="resume-del" onclick="if(confirm('Effacer la partie sauvegardée ?')){clearSave();renderLaunchPanel();}">Effacer</button></div>
+    </div>` : '';
+}
+function agoText(t) {
+  const m = Math.round((Date.now() - t) / 60000);
+  return m < 1 ? 'à l\'instant' : m < 60 ? `il y a ${m} min` : m < 1440 ? `il y a ${Math.round(m/60)} h` : `il y a ${Math.round(m/1440)} j`;
+}
+
+// ---------------- SCORE ET ÉCRAN DE FIN ----------------
+const RANKS = [['S', 3000], ['A', 2300], ['B', 1600], ['C', 900], ['D', 0]];
+function computeScore(won, ending) {
+  const st = G.stats;
+  const real = G.evidence.filter(e => !G.fakeEvIds.has(e.id)).length;
+  const fakes = G.evidence.length - real;
+  const played = (CLOCK.now() - G.startMs) / 1000;
+  const leftMin = Math.max(0, CONFIG.GAME_REAL_MIN - played / 60);
+  let pts = real * (won ? 60 : 40) + G.proxies.size * 25 + st.missionsOk * 80 + st.intrusionsOk * 40;
+  if (won) {
+    pts += 1000 + Math.round(leftMin * 30) - Math.round(st.maxTrack * 4) - fakes * 150;
+    if (ending === 'true') pts += 600;
+    if (ending === 'bitter') pts -= 200;
+  }
+  pts = Math.max(0, Math.round(pts * (DIFFICULTIES[G.difficulty]?.mult || 1)));
+  let rank = RANKS.find(([, min]) => pts >= min)[0];
+  if (!won && ['S', 'A', 'B'].includes(rank)) rank = 'C';   // une défaite ne dépasse jamais C
+  return { pts, rank, real, fakes, played };
+}
+function renderEndStats(won, ending) {
+  clearSave();
+  const sc = computeScore(won, ending), st = G.stats;
+  const best = store.get(BEST_KEY) || {};
+  const prev = best[G.difficulty];
+  const record = won && (!prev || sc.pts > prev.score);
+  if (record) { best[G.difficulty] = { score: sc.pts, rank: sc.rank }; store.set(BEST_KEY, best); }
+  const t = `${Math.floor(sc.played/60)} min ${String(Math.floor(sc.played%60)).padStart(2,'0')}`;
+  const tile = (label, val, tone = '') => `<div class="end-tile ${tone}"><span>${label}</span><b>${val}</b></div>`;
+  document.getElementById('ov-st').innerHTML = `
+    <div class="end-score"><div class="end-rank r-${sc.rank}">${sc.rank}</div>
+      <div><div class="end-pts">${sc.pts.toLocaleString('fr-FR')} pts</div>
+      <div class="end-diff">${DIFFICULTIES[G.difficulty]?.label || ''}${record ? ' · <span class="end-record">nouveau record</span>' : prev ? ` · record ${prev.score} pts` : ''}</div></div></div>
+    <div class="end-grid">
+      ${tile('Temps', t)}
+      ${tile('Preuves authentiques', `${sc.real}/${G.EVID_NEED}`, 'y')}
+      ${tile('Fausses dans le dossier', sc.fakes, sc.fakes ? 'r' : '')}
+      ${tile('Nœuds proxy', `${G.proxies.size}/${G.PROXY_TOTAL}`, 'c')}
+      ${tile('Missions', `${st.missionsOk} ✓ · ${st.missionsFail} ✗`)}
+      ${tile('Intrusions repoussées', `${st.intrusionsOk}/${st.intrusionsOk + st.intrusionsLost}`)}
+      ${tile('Traçage max', Math.round(st.maxTrack) + ' %', st.maxTrack >= 90 ? 'r' : '')}
+      ${tile('Crédits gagnés', st.earned, 'y')}
+    </div>`;
+  document.getElementById('ov-st').classList.add('end');
+}
+
+// ---------------- SAUVEGARDE ----------------
+// Une sauvegarde n'est prise qu'à un moment « calme » : pas de virus, de mini-jeu,
+// d'extraction ou d'attaque en cours. Les échéances sont stockées en relatif.
+const SAVE_FIELDS = ['coins','tracking','software','evidence','EVID_NEED','verifierUses','chains','netStatus','offlineMirrors',
+  'secondaryObj','licPin','licActive','silentVirus','silentVirusMult','mails','mailRead','licCount','evMap','inspMap','dlMap',
+  'missionCount','strikes','omegaFound','omegaExpired','EV_TOTAL','_clogTrapped','stats','_fakePin'];
+const SAVE_SETS = ['fakeEvIds','verifiedEvIds','proxies','downloads','inspectedPages','unlockedPages'];
+const SAVE_TIMES = ['licExpiry','purgeCooldown','cloakCooldown','firstLicSentMs','omegaDeadline'];
+
+function canSave() {
+  return G.running && !G.gameOver && !G.virusActive && !isMinigameOpen() && !G._collecting.size
+    && !activeSmartVirus && !G._corruptedDossier && !G._lagActive && !G.cloakActive && !G._omegaGrabbing
+    && document.getElementById('screamer')?.style.display !== 'flex' && !document.getElementById('fake-crash');
+}
+function saveGame() {
+  if (!canSave()) return false;
+  const now = CLOCK.now(), g = {};
+  SAVE_FIELDS.forEach(k => g[k] = k === 'evidence' ? G.evidence.map(e => e.id) : G[k]);
+  SAVE_SETS.forEach(k => g[k] = [...(G[k] || [])]);
+  SAVE_TIMES.forEach(k => g[k] = G[k] ? G[k] - now : 0);
+  g.pendingLics = G.pendingLics.map(l => ({ pin: l.pin, validUntil: l.validUntil - now }));
+  store.set(SAVE_KEY, {
+    v: 1, savedAt: Date.now(), difficulty: G.difficulty, elapsed: now - G.startMs, G: g,
+    lockedPages: [...LOCKED_PAGES], twistTriggered, screamerFired, corpAttackCount,
+    hadMission: !!G.activeMission,
+  });
+  return true;
+}
+function clearSave() { store.del(SAVE_KEY); }
+
+// Bouton « Reprendre » du briefing
+function resumeGame_() {
+  const s = store.get(SAVE_KEY);
+  if (!s || s.v !== 1) { clearSave(); renderLaunchPanel(); return; }
+  applyDifficulty(s.difficulty);
+  G._resumeData = s;
+  bootGame();
+}
+// Appelé par la séquence de démarrage à la place de la génération d'une nouvelle partie
+function restoreGame(s) {
+  const now = CLOCK.now(), g = s.G;
+  SAVE_FIELDS.forEach(k => { if (k in g) G[k] = g[k]; });
+  G.evidence = (g.evidence || []).map(id => EV[id]).filter(Boolean);
+  SAVE_SETS.forEach(k => G[k] = new Set(g[k] || []));
+  SAVE_TIMES.forEach(k => G[k] = g[k] ? now + g[k] : 0);
+  G.pendingLics = (g.pendingLics || []).map(l => ({ pin: l.pin, validUntil: now + l.validUntil }));
+  // Pages cachées dont les identifiants ont déjà été extraits
+  G.evidence.forEach(e => { const c = LOGIN_CREDENTIALS[e.id]; if (c) PAGES[c.page] = HIDDEN_PAGES[c.page]; });
+  LOCKED_PAGES.clear(); (s.lockedPages || []).forEach(p => LOCKED_PAGES.add(p));
+  twistTriggered = !!s.twistTriggered; screamerFired = s.screamerFired || 0; corpAttackCount = s.corpAttackCount || 0;
+  recalcTrackMult();
+  if (G.software.purgeTurbo) G.PURGE_DELAY = CONFIG.PURGE_TURBO_MS;
+  return true;
+}
+// Une fois le chrono démarré : remet l'horloge, l'interface et les menaces en route
+function afterRestore(s) {
+  const now = CLOCK.now();
+  G.startMs = now - s.elapsed;
+  ['evid-cnt', 'proxy-cnt', 'evid-total'].forEach((id, i) => { const e = document.getElementById(id); if (e) e.textContent = [G.evidence.length, G.proxies.size, G.EV_TOTAL][i]; });
+  updateCoins(); updateTrackUI(); updateAVW(); updateStrikeWidget(); updatePurgeUI(); updateCloakWidget();
+  if (G.silentVirus) updateSVWidget?.();
+  // Prochain code PIN
+  if (G.licActive) schedLic(Math.max(0, G.licExpiry - now - 30000));
+  else if (G.licCount === 0) schedLic(Math.max(5000, CONFIG.LIC_FIRST_MS - s.elapsed));
+  else schedLic(10000);
+  // PROTOCOL_OMEGA
+  if (twistTriggered && G.omegaDeadline) {
+    const dl = G.omegaDeadline; G.omegaDeadline = 0; startOmega(); G.omegaDeadline = dl;
+    if (G.omegaExpired) { const w = document.getElementById('omega-w'); if (w) { w.textContent = 'Ω EFFACÉ'; w.style.animation = ''; w.style.opacity = '.6'; } }
+    updateOmegaWidget();
+  }
+}
+// Sauvegarde automatique : toutes les 20 s, à chaque preuve, et en quittant la page
+setInterval(() => { if (G.running && !G.gameOver) saveGame(); }, 20000);
+window.addEventListener('beforeunload', () => { if (G.running && !G.gameOver) saveGame(); });
+
+// État initial du briefing
+window.__progReady = true;
+applyDifficulty(store.get(DIFF_KEY) || 'normal');
+fillRuleTexts();
 </script>
 </body>
 </html>

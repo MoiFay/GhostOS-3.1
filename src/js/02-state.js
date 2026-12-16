@@ -50,9 +50,10 @@ const G = {
   _collecting: new Set(),   // proofs currently being extracted
   _verifying: false,
   _silentRender: false,     // true while a page is refreshed (no tracking, no events)
+  difficulty: 'normal',
+  // Statistiques de la partie (écran de fin)
+  stats: { maxTrack:0, missionsOk:0, missionsFail:0, intrusionsOk:0, intrusionsLost:0, purges:0, earned:0 },
 };
-const LIC_DUR   = CONFIG.LIC_DUR_MS;
-const LIC_FIRST = CONFIG.LIC_FIRST_MS;
 
 // ================================================================
 // 18 EVIDENCE DEFINITIONS  (cost = tracking % added on collection)

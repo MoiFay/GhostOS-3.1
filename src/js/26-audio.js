@@ -403,18 +403,24 @@ function startupSeq(){
           if (desk) desk.style.visibility = '';
           if (tbar) tbar.style.visibility = '';
           G.running=true;
-          initEvMap();
-          initLockedPages();
-          initProceduralGen(); // Chains, network statuses, secondary objective
-          initMatrix();startTimer();startClock();initMails();
+          const save = G._resumeData; G._resumeData = null;
+          if (save) restoreGame(save);   // partie sauvegardée : on reprend son état
+          else {
+            initEvMap();
+            initLockedPages();
+            initProceduralGen(); // Chains, network statuses, secondary objective
+          }
+          initMatrix();startTimer();startClock();
+          if (save) afterRestore(save); else { initMails(); schedLic(CONFIG.LIC_FIRST_MS); }
           AUD.startBGM();
-          schedLic(LIC_FIRST);schedVirus();
+          schedVirus();
           schedCorpAttack(); // THE CORPORATION starts attacking
           schedScreamer(); // 5 screamers spread across the run
           // First mission; each next one is scheduled when the previous one ends
-          schedNextMission(CONFIG.MISSION_FIRST_MS);
+          schedNextMission(save ? 60000 : CONFIG.MISSION_FIRST_MS);
           openWin('mail');
-          setTimeout(()=>{openWin('browser');showNotif('📧 3 messages non lus','Message URGENT de SPECTR3 + message de vos clients !','warn');showNotif('🛡 Antivirus',`Premier code PIN dans ~${Math.round(LIC_FIRST/1000)} secondes.`,'err');showNotif('🧹 Astuce','Purgez régulièrement le cache TOR dans la barre !','lic');},900);
+          if (save) setTimeout(()=>{openWin('browser');showNotif('↻ Partie reprise',`${G.evidence.length}/${G.EVID_NEED} preuves — traçage ${Math.round(G.tracking)} %.`,'lic');if(save.hadMission)showNotif('🎯 Mission annulée','La mission en cours a été perdue à la déconnexion. Une nouvelle arrive bientôt.','warn');},900);
+          else setTimeout(()=>{openWin('browser');showNotif('📧 3 messages non lus','Message URGENT de SPECTR3 + message de vos clients !','warn');showNotif('🛡 Antivirus',`Premier code PIN dans ~${Math.round(CONFIG.LIC_FIRST_MS/1000)} secondes.`,'err');showNotif('🧹 Astuce','Purgez régulièrement le cache TOR dans la barre !','lic');},900);
         },600);
       },300);return;
     }

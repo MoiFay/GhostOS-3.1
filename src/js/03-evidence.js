@@ -254,6 +254,7 @@ function finalizeCollect(id, def) {
       body:`Credentials extraits depuis la preuve "${def.n}" :\n\nIdentifiant : ${_cred.user}\nMot de passe : ${_cred.pass}\n\nPage accessible : ${PAGES[_cred.page]?.url || _cred.page}\n\n— GhostOS System` });
     PAGES[_cred.page] = HIDDEN_PAGES[_cred.page];
   }
+  saveGame();
 }
 
 function addEv(id) {

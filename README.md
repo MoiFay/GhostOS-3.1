@@ -167,6 +167,22 @@ Trois fins possibles selon ce que vous aurez découvert : *Dossier transmis*, *V
 
 ---
 
+## 🎚️ Difficulté, score et sauvegarde
+
+Le niveau se choisit en bas du briefing, avant d'allumer l'ordinateur :
+
+| Niveau | Preuves | Durée | Fausses tolérées | Particularités |
+|---|---|---|---|---|
+| **INFILTRÉ** | 12 | 35 min | 3 | traçage ×0,8, moins d'intrusions, licences plus longues |
+| **OPÉRATEUR** | 15 | 30 min | 2 | l'expérience prévue |
+| **FANTÔME** | 18 | 30 min | 1 | traçage ×1,2, 30 % de fausses preuves, licences et missions plus courtes |
+
+En fin de partie, un **score** et un **rang** (S à D) résument la partie : preuves authentiques, nœuds proxy, missions, intrusions repoussées, temps restant et traçage maximum. Une défaite ne dépasse pas le rang C. Le meilleur score de chaque niveau est conservé.
+
+La partie est **sauvegardée automatiquement** (toutes les 20 s, à chaque preuve et en quittant la page), uniquement à un moment calme : pas de virus, de mini-jeu ou d'extraction en cours. Au retour, le briefing propose **REPRENDRE**. Une mission en cours au moment de la déconnexion est annulée sans strike.
+
+---
+
 ## ⌨️ Raccourcis clavier
 
 | Touche | Action |

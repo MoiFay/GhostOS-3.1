@@ -26,6 +26,7 @@ const CONFIG = {
   MAX_STRIKES:        3,
   NET_MONITORED_MULT: 1.5,
   NET_SECURE_MULT:    0.5,
+  TRACK_MULT:         1.0,           // base tracking multiplier (difficulty)
   OMEGA_WINDOW_MS:    5*60*1000,     // time to grab PROTOCOL_OMEGA after the twist
   VERIFIER_PRICE:     80,
   VERIFIER_USES:      3,

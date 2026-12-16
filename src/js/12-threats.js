@@ -56,11 +56,12 @@ function addT(n){
   const netMult = G._renderNetMult || 1.0;
   const totalMult = G.trackMult * (G.silentVirus ? G.silentVirusMult : 1.0) * netMult;
   G.tracking=Math.min(100,G.tracking+n*totalMult);
+  G.stats.maxTrack=Math.max(G.stats.maxTrack,G.tracking);
   updateTrackUI();
   if(G.tracking>=100)trackedGameOver();
   if(G.running&&!G.gameOver)checkNarrativeTwist();
 }
-function addC(n){G.coins+=n;updateCoins();}
+function addC(n){G.coins+=n;if(n>0)G.stats.earned+=n;updateCoins();}
 function updateCoins(){document.getElementById('coins-disp').textContent=G.coins;const sb=document.getElementById('sbal');if(sb)sb.textContent=G.coins;}
 function updateTrackUI(){
   const bar=document.getElementById('track-bar');const pct=document.getElementById('track-pct');

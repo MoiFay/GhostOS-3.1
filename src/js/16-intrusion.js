@@ -50,10 +50,12 @@ function closeMG(success) {
   if (intrusionTarget) {
     if (G.gameOver) { intrusionTarget = null; return; }
     if (success) {
+      G.stats.intrusionsOk++;
       finalizeCollect(intrusionTarget.id, intrusionTarget.def);
       showNotif('✅ Intrusion repoussée !', 'Preuve sécurisée malgré l\'attaque.', 'lic');
     } else {
       // Don't get the new evidence + lose a random existing one
+      G.stats.intrusionsLost++;
       showNotif('💥 DONNÉES PERDUES', 'Intrusion réussie — une preuve effacée de votre dossier !', 'err');
       AUD.lose();
       trigGlitch(4);
@@ -73,7 +75,8 @@ function closeMG(success) {
   const m = G.activeMission;
   if (!m) return;
   if (success) {
-    clearTimeout(missionWorkTimer);
+    CLOCK.cancel(missionWorkTimer);
+    G.stats.missionsOk++;
     addC(m.reward);
     showNotif(`✅ MISSION RÉUSSIE`, `+${m.reward} 💰 — ${m.client.name} vous remercie.`, 'lic');
     AUD.evidence();

@@ -13,7 +13,7 @@ function showLose(title,reason){
   const {m,s}=playedTime();
   document.getElementById('ov-t').textContent=title;document.getElementById('ov-t').className='ov-t lose';
   document.getElementById('ov-r').textContent=reason;
-  document.getElementById('ov-st').innerHTML=`Temps survécu : ${m} min ${s} sec\nPreuves collectées : ${G.evidence.length}/${G.EV_TOTAL}\nNœuds proxy trouvés : ${G.proxies.size}/${G.PROXY_TOTAL}\nTraçage final : ${Math.round(G.tracking)}%`;
+  renderEndStats(false);
   document.getElementById('ov').classList.add('on');
 }
 const ENDINGS = {
@@ -30,7 +30,7 @@ function showWin(ending='normal'){
     const {m,s}=playedTime();
     document.getElementById('ov-t').textContent=E.title;document.getElementById('ov-t').className='ov-t win';
     document.getElementById('ov-r').textContent=E.text(G.evidence.length);
-    document.getElementById('ov-st').innerHTML=`Temps utilisé : ${m} min ${s} sec\nPreuves : ${G.evidence.length}/${G.EV_TOTAL}\nNœuds proxy : ${G.proxies.size}/${G.PROXY_TOTAL}\nCrédits : ${G.coins}\nTraçage final : ${Math.round(G.tracking)}%`;
+    renderEndStats(true, ending);
     document.getElementById('ov').classList.add('on');
   },400);
 }

@@ -42,6 +42,7 @@ function purgeCache() {
   }
   G.purgeCooldown = CLOCK.now() + G.PURGE_DELAY;
   G.tracking = Math.max(0, G.tracking - G.PURGE_AMOUNT);
+  G.stats.purges++;
   updateTrackUI();
   AUD.purge();
   showNotif('🧹 Cache TOR purgé', `Traçage -${G.PURGE_AMOUNT}% — Cooldown: ${G.PURGE_DELAY/1000}s`, 'lic');
@@ -115,13 +116,13 @@ function activateLic(pin){
   if(!lic){showNotif('❌ PIN INVALIDE','Code non reconnu.','err');return false;}
   if(CLOCK.now()>lic.validUntil){showNotif('⏰ PIN EXPIRÉ','Ce code a expiré — attendez le prochain mail.','err');return false;}
   // Licence runs for LIC_DUR from NOW (activation time), not from send time
-  G.licPin=p; G.licExpiry=CLOCK.now()+LIC_DUR; G.licActive=true;
+  G.licPin=p; G.licExpiry=CLOCK.now()+CONFIG.LIC_DUR_MS; G.licActive=true;
   G.pendingLics=G.pendingLics.filter(l=>l.pin!==p);
   updateAVW(); AUD.licenseOk();
-  showNotif('✅ LICENCE ACTIVÉE','Antivirus actif — '+fmtMin(LIC_DUR)+'.','lic');
+  showNotif('✅ LICENCE ACTIVÉE','Antivirus actif — '+fmtMin(CONFIG.LIC_DUR_MS)+'.','lic');
   if(openWins['antivirus'])renderAntivirus('antivirus');
   // Schedule next PIN to arrive ~30s before this licence expires
-  schedLic(LIC_DUR - 30000);
+  schedLic(CONFIG.LIC_DUR_MS - 30000);
   return true;
 }
 function checkLic(){
@@ -148,7 +149,7 @@ function updateAVW(){
   }
 }
 function recalcTrackMult(){
-  let m=1.0;
+  let m=CONFIG.TRACK_MULT;
   if(G.software.vpn)m*=0.85;
   if(G.software.traceblock)m*=0.75;
   G.trackMult=m;

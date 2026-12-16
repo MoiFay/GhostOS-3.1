@@ -5,9 +5,11 @@ let twistTriggered = false;
 
 function checkNarrativeTwist() {
   if (twistTriggered || G.gameOver) return;
-  // Fire when player is exactly 1 proof away from winning
+  // Fire when the player is 1 authentic proof away from what the dossier needs
+  // (capped by the authentic proofs that actually exist this run)
   const realProofs = G.evidence.filter(e => !G.fakeEvIds.has(e.id)).length;
-  if (realProofs < G.EVID_NEED - 1) return;
+  const realTotal = G.EV_TOTAL - G.fakeEvIds.size;
+  if (realProofs < Math.min(G.EVID_NEED, realTotal) - 1) return;
   twistTriggered = true;
   CLOCK.after(500, () => {
     if (G.gameOver) return;

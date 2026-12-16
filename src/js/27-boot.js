@@ -29,6 +29,7 @@ function fillRuleTexts(){
   const V = {
     EVID_NEED: CONFIG.EVID_NEED, EV_TOTAL: Object.keys(EV).length, GAME_MIN: CONFIG.GAME_REAL_MIN,
     FAKE_PCT: Math.round(CONFIG.FAKE_RATIO*100), MAX_FAKES: CONFIG.MAX_FAKES,
+    FAKES_RULE: CONFIG.MAX_FAKES ? `Soumettre plus de ${CONFIG.MAX_FAKES} fausse${CONFIG.MAX_FAKES>1?'s':''} preuve${CONFIG.MAX_FAKES>1?'s':''}` : 'Soumettre une seule fausse preuve',
     VERIFIER_PRICE: CONFIG.VERIFIER_PRICE, VERIFIER_USES: CONFIG.VERIFIER_USES, CRACK_PRICE: CONFIG.CRACK_PRICE,
     NET_MON: CONFIG.NET_MONITORED_MULT, NET_SEC: CONFIG.NET_SECURE_MULT,
     MISSION_TTL: fmtMin(CONFIG.MISSION_TTL_MS), MISSION_EVERY: fmtMin(CONFIG.MISSION_INTERVAL_MS), MAX_STRIKES: CONFIG.MAX_STRIKES,
@@ -38,7 +39,9 @@ function fillRuleTexts(){
     CLOAK_DUR: CONFIG.CLOAK_DUR_MS/1000, CLOAK_CD: fmtMin(CONFIG.CLOAK_CD_MS),
   };
   const db = document.getElementById('debrief');
-  if (db) db.innerHTML = db.innerHTML.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in V ? V[k] : m));
+  // The original template is kept so the texts can be refilled when the difficulty changes
+  if (db) { db._tpl = db._tpl || db.innerHTML; db.innerHTML = db._tpl.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in V ? V[k] : m)); }
+  if (window.__progReady) renderLaunchPanel();   // défini dans 30-progression.js
   G.PROXY_TOTAL = V.PROXY_TOTAL;
   const pt = document.getElementById('proxy-total'); if (pt) pt.textContent = V.PROXY_TOTAL;
 }
