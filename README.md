@@ -5,7 +5,7 @@
 ![GhostOS](https://img.shields.io/badge/GhostOS-v3.1-00ff41?style=flat-square&labelColor=000000)
 ![Langage](https://img.shields.io/badge/Stack-HTML%20%2F%20CSS%20%2F%20JS-00ff41?style=flat-square&labelColor=000000)
 ![Taille](https://img.shields.io/badge/Taille-Single%20File-00ff41?style=flat-square&labelColor=000000)
-![Durée](https://img.shields.io/badge/Durée-~25%20min-00ff41?style=flat-square&labelColor=000000)
+![Durée](https://img.shields.io/badge/Durée-~30%20min-00ff41?style=flat-square&labelColor=000000)
 
 ---
 
@@ -29,25 +29,31 @@ Ils vous financent via un intermédiaire codename **SPECTR3**. Votre mission : i
 
 ## 🎯 Objectif
 
-Collecter **15 preuves sur 23 disponibles** et soumettre le dossier en moins de **25 minutes réelles** (= 12 heures système).
+Collecter **15 preuves sur 34 disponibles** et soumettre le dossier en moins de **30 minutes réelles** (= 12 heures système).
+La pause (bouton ⏸ ou touche ESPACE) arrête tous les chronomètres.
 
 ---
 
 ## ⚙️ Mécaniques de jeu
 
 ### 🔍 Collecte de preuves
-- Les 23 preuves sont distribuées **aléatoirement** à chaque partie dans 3 types d'emplacements :
+- Les 34 preuves sont distribuées **aléatoirement** à chaque partie dans 3 types d'emplacements :
   - **Pages darknet** — bouton `[ 🔒 SÉCURISER LA PREUVE ]` visible dans le contenu
   - **Code source HTML** — via l'outil Inspecter (clic droit), cherchez les éléments jaunes
   - **Téléchargements** — certains fichiers contiennent des données exploitables (d'autres sont infectés)
 - Chaque collecte déclenche un **scan de 5 secondes** obligatoire
-- **30% de chance d'intrusion** lors du scan — un mini-jeu s'ouvre :
+- **35% de chance d'intrusion** à la fin du scan — un mini-jeu s'ouvre :
   - ✅ Victoire → preuve sécurisée
   - ❌ Échec → preuve perdue + **une preuve de votre dossier est effacée**
 
+### 🔬 Fausses preuves
+- ~25% des preuves sont **falsifiées** par THE CORPORATION, sans aucun signe visible
+- Le **Vérificateur** (boutique, 80 💰, 3 analyses) révèle si une preuve est authentique
+- Plus de **2 fausses preuves** dans le dossier soumis = **dossier rejeté**
+
 ### 🎯 Missions clients
-- SPECTR3 transmet des missions de clients privés toutes les **~7 minutes**
-- Missions **auto-acceptées** — vous avez **3 minutes** pour ouvrir le mail et lancer le hack
+- SPECTR3 transmet une mission de client privé **7 minutes après la fin de la précédente** (la première après 1 min 30)
+- Missions **auto-acceptées** — vous avez **4 minutes** pour ouvrir le mail et lancer le hack
 - 3 types de mini-jeux :
   - 🧩 **Séquence** — mémorisez et reproduisez 4 symboles
   - 🗺️ **Routage réseau** — tracez un chemin sur une grille
@@ -60,8 +66,10 @@ Collecter **15 preuves sur 23 disponibles** et soumettre le dossier en moins de 
 - Compteur `● ● ●` visible dans la barre des tâches
 
 ### 🛡️ Antivirus — gestion critique
-- SPECTR3 envoie des **codes PIN** par mail toutes les ~4-5 minutes
-- Chaque licence dure **5 minutes**
+- SPECTR3 envoie des **codes PIN** par mail (premier code après 50 s)
+- Chaque licence dure **3 min 30** après activation ; le code suivant arrive ~30 s avant la fin
+- Un code non utilisé reste valable 4 minutes ; un code manqué est remplacé au bout de 3 minutes
+- Méfiez-vous : THE CORPORATION envoie aussi de **faux codes PIN**
 - Procédure : copier le PIN → app Antivirus → ACTIVER LICENCE
 - **Licence expirée + virus actif = BSOD = mort**
 
@@ -69,6 +77,17 @@ Collecter **15 preuves sur 23 disponibles** et soumettre le dossier en moins de 
 - Chaque collecte de preuve augmente le traçage
 - À **100%** → agents localisés → fin de partie
 - Gérez-le avec : purge cache TOR, nœuds proxy, GhostCloak, logiciels boutique
+
+### 🌐 Statuts réseau
+- À chaque partie, un réseau est **surveillé** (traçage ×1.5), un autre **sécurisé** (×0.5)
+- Un réseau est **hors-ligne** : son lien miroir se trouve sur la page *MEGA LEAK* du forum
+
+### 🔑 Pages cachées
+- Certaines preuves contiennent des **identifiants** qui débloquent 3 pages cachées (envoyés par mail)
+
+### Ω Le twist
+- Quand votre dossier est presque complet, quelqu'un d'autre vous contacte...
+- Un compte à rebours de 5 minutes démarre : récupérez **PROTOCOL_OMEGA** sur `sp3ctr3.onion/advanced` pour obtenir la vraie fin
 
 ### 🔐 Pages verrouillées
 - 3 pages aléatoires par partie sont protégées par chiffrement de niveau 5
@@ -104,14 +123,17 @@ Plus de **30 pages** à explorer, organisées en réseaux :
 
 | Outil | Effet | Source |
 |-------|-------|--------|
-| 🧹 **Purge cache TOR** | -6% traçage | Barre des tâches (cooldown 2 min) |
-| 📡 **20 nœuds proxy TOR** | -12% traçage chacun | Texte cyan cliquable dans les pages et les sources |
+| 🧹 **Purge cache TOR** | -4% traçage | Barre des tâches (cooldown 2 min) |
+| 📡 **20 nœuds proxy TOR** | -8% traçage chacun | Texte cyan cliquable dans les pages et les sources |
 | 👻 **GhostCloak** | 45s sans traçage | Boutique (140 💰, cooldown 3 min) |
 | 🔐 **GhostVPN** | -15% vitesse traçage | Boutique (120 💰) |
 | 🛡️ **TraceBlocker Pro** | -25% vitesse traçage | Boutique (180 💰, cumulable) |
 | ⚡ **PurgeTurbo** | Cooldown purge → 1 min | Boutique (90 💰) |
 | 🧹 **Purge Massive** | -18% traçage direct | Boutique (100 💰) |
 | 🔧 **Kit d'urgence** | Supprime un virus sans licence AV | Boutique (160 💰) |
+| 🔬 **Vérificateur** | 3 analyses authentique / falsifiée | Boutique (80 💰) |
+| 🔍 **Outil d'indice** | Révèle l'emplacement d'une preuve non collectée | Boutique (80 💰) |
+| 📡 **Scanner proxy** | Révèle l'emplacement d'un nœud proxy | Boutique (80 💰) |
 
 ---
 
@@ -131,14 +153,17 @@ Tous les sons sont **générés dynamiquement** via Web Audio API — aucun fich
 |-----------|-------|
 | **Tracé** | Traçage atteint 100% |
 | **BSOD** | Virus actif + licence AV expirée |
-| **Temps écoulé** | 12h système épuisées (~25 min réelles) |
+| **Temps écoulé** | 12h système épuisées (30 min réelles) |
+| **Dossier rejeté** | Plus de 2 fausses preuves soumises |
 | **Viré** | 3 strikes accumulés |
 
 ---
 
 ## 🏆 Condition de victoire
 
-Collecter 15 preuves → ouvrir l'app **📂 Dossier** → cliquer **[ ✅ SOUMETTRE LE DOSSIER ]**
+Collecter 15 preuves (2 fausses maximum) → ouvrir l'app **📂 Dossier** → cliquer **[ ✅ SOUMETTRE LE DOSSIER ]**
+
+Trois fins possibles selon ce que vous aurez découvert : *Dossier transmis*, *Victoire amère* ou *Vérité révélée*.
 
 ---
 
@@ -146,11 +171,11 @@ Collecter 15 preuves → ouvrir l'app **📂 Dossier** → cliquer **[ ✅ SOUME
 
 ```bash
 # Option 1 — Ouvrir directement dans le navigateur
-open darknet_os_game.html
+open index.html
 
 # Option 2 — Via un serveur local
 python3 -m http.server 8080
-# puis ouvrir http://localhost:8080/darknet_os_game.html
+# puis ouvrir http://localhost:8080/index.html
 ```
 
 **Navigateurs supportés :** Chrome, Firefox, Edge (dernières versions)  
@@ -161,7 +186,8 @@ python3 -m http.server 8080
 ## 🛠️ Stack technique
 
 - **100% HTML / CSS / JS vanilla** — aucune dépendance, aucun framework
-- **Fichier unique** (`darknet_os_game.html`) — tout le jeu est dedans
+- **Fichier unique** (`index.html`) — tout le jeu est dedans
+- **Toutes les règles** (durées, coûts, seuils) sont réunies dans l'objet `CONFIG` en haut du script
 - **Web Audio API** — génération sonore procédurale
 - **Canvas API** — animation matrix de fond
 - Fenêtres draggables/resizables natives en JS pur
@@ -171,7 +197,7 @@ python3 -m http.server 8080
 ## 📁 Structure du projet
 
 ```
-darknet_os_game.html    ← Le jeu complet (fichier unique)
+index.html              ← Le jeu complet (fichier unique)
 README.md               ← Ce fichier
 ```
 
