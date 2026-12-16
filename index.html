@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Fichier généré par build.js depuis src/ — ne pas modifier directement. -->
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
@@ -1112,12 +1113,12 @@ function pNode(id, label) {
 // ================================================================
 function purgeCache() {
   if (G.gameOver) return;
-  if (Date.now() < G.purgeCooldown) {
-    const rem = Math.ceil((G.purgeCooldown - Date.now()) / 1000);
+  if (CLOCK.now() < G.purgeCooldown) {
+    const rem = Math.ceil((G.purgeCooldown - CLOCK.now()) / 1000);
     showNotif('⏳ Cooldown actif', `Purge disponible dans ${rem}s.`, 'warn');
     return;
   }
-  G.purgeCooldown = Date.now() + G.PURGE_DELAY;
+  G.purgeCooldown = CLOCK.now() + G.PURGE_DELAY;
   G.tracking = Math.max(0, G.tracking - G.PURGE_AMOUNT);
   updateTrackUI();
   AUD.purge();
@@ -1130,8 +1131,8 @@ function updatePurgeUI() {
   const w = document.getElementById('purge-w');
   const cd = document.getElementById('purge-cd');
   if (!w || !cd) return;
-  if (Date.now() < G.purgeCooldown) {
-    const rem = Math.ceil((G.purgeCooldown - Date.now()) / 1000);
+  if (CLOCK.now() < G.purgeCooldown) {
+    const rem = Math.ceil((G.purgeCooldown - CLOCK.now()) / 1000);
     w.className = 'cd';
     cd.textContent = `(${rem}s)`;
     setTimeout(updatePurgeUI, 1000);
@@ -1166,10 +1167,10 @@ function schedLic(delay){
 }
 function sendLicEmail(){
   G.licCount++;
-  if(G.licCount===1) G.firstLicSentMs = Date.now();
+  if(G.licCount===1) G.firstLicSentMs = CLOCK.now();
   const pin=genPIN();
   // PIN is valid for 4 minutes from send — enough time to read and enter
-  G.pendingLics.push({pin, validUntil:Date.now()+CONFIG.PIN_VALID_MS});
+  G.pendingLics.push({pin, validUntil:CLOCK.now()+CONFIG.PIN_VALID_MS});
   addMail({id:'lic_'+G.licCount,from:'sp3ctr3@gh0st.onion',
     subject:`[URGENT] Licence AV #${String(G.licCount).padStart(3,'0')} — Entrez maintenant`,
     unread:true,urgent:true,pin,
@@ -1190,9 +1191,9 @@ function activateLic(pin){
   const p=pin.toUpperCase().replace(/[^A-Z0-9\-]/g,'');
   const lic=G.pendingLics.find(l=>l.pin===p);
   if(!lic){showNotif('❌ PIN INVALIDE','Code non reconnu.','err');return false;}
-  if(Date.now()>lic.validUntil){showNotif('⏰ PIN EXPIRÉ','Ce code a expiré — attendez le prochain mail.','err');return false;}
+  if(CLOCK.now()>lic.validUntil){showNotif('⏰ PIN EXPIRÉ','Ce code a expiré — attendez le prochain mail.','err');return false;}
   // Licence runs for LIC_DUR from NOW (activation time), not from send time
-  G.licPin=p; G.licExpiry=Date.now()+LIC_DUR; G.licActive=true;
+  G.licPin=p; G.licExpiry=CLOCK.now()+LIC_DUR; G.licActive=true;
   G.pendingLics=G.pendingLics.filter(l=>l.pin!==p);
   updateAVW(); AUD.licenseOk();
   showNotif('✅ LICENCE ACTIVÉE','Antivirus actif — '+fmtMin(LIC_DUR)+'.','lic');
@@ -1203,7 +1204,7 @@ function activateLic(pin){
 }
 function checkLic(){
   if(!G.licActive)return;
-  if(Date.now()>G.licExpiry){
+  if(CLOCK.now()>G.licExpiry){
     G.licActive=false;G.licPin=null;
     updateAVW();
     AUD.licenseExpired();
@@ -1466,8 +1467,8 @@ function renderAntivirus(id){
   const svLine = G.silentVirus ? `<div style="background:rgba(255,0,0,.06);border:1px solid var(--rd);padding:8px;border-radius:2px;margin-bottom:9px;font-size:11px;color:var(--r)">🐛 <strong>VIRUS SILENCIEUX ACTIF</strong> — Traçage x${G.silentVirusMult}<br><span style="font-size:10px;color:var(--td)">Lancez un scan pour le supprimer.</span></div>` : '';
   // Corp kill AV banner
   const corpKillBanner = G._corpKilledExpiry ? (()=>{
-    const remaining=Math.max(0,Math.ceil((G._corpKilledExpiry-Date.now())/1000));
-    const canR=Date.now()<G._corpKilledExpiry;
+    const remaining=Math.max(0,Math.ceil((G._corpKilledExpiry-CLOCK.now())/1000));
+    const canR=CLOCK.now()<G._corpKilledExpiry;
     return `<div style="background:rgba(255,0,0,.08);border:1px solid var(--rd);padding:9px 12px;border-radius:2px;margin-bottom:9px;font-size:11px;"><strong style="color:var(--r)">🔴 AV DÉSACTIVÉ PAR THE CORPORATION</strong><br>${canR?`<span style="color:var(--td);font-size:10px">Licence encore valide ${remaining}s</span><br><button onclick="reactivateAfterCorpKill()" style="margin-top:6px;padding:6px 12px;background:rgba(0,255,65,.08);border:1px solid var(--gd);color:var(--g);font-family:var(--font);font-size:11px;cursor:pointer;border-radius:2px;">[ ⚡ RÉACTIVER LA DERNIÈRE LICENCE ]</button>`:`<span style="color:var(--r);font-size:10px">Licence expirée — attendez le prochain PIN.</span>`}</div>`;
   })() : '';
   b.innerHTML=`<div class="av-wrap">${corpKillBanner}${svLine}<div class="av-sbox"><div class="av-ico">${G.virusActive?'🔴':G.licActive?'🟢':'🟡'}</div><div class="av-info"><h3 class="${G.virusActive?'bad-h':G.licActive?'ok-h':'warn-h'}">${G.virusActive?'⚠ VIRUS ACTIF !':sTxt}</h3><p>${G.virusActive?'Chiffrement en cours ! Scannez maintenant !':sDesc}</p></div></div><div class="av-lsec"><h4>LICENCE</h4><span class="av-ls ${sCls}">${sCls==='ok'?'● ACTIVE':sCls==='exp'?'● EXPIRÉE':'○ AUCUNE'}</span><div style="margin-top:9px"><div style="font-size:10px;color:var(--td);margin-bottom:5px;letter-spacing:1px">ENTRER CODE PIN :</div><input class="av-pininp" id="av-pin" placeholder="XXXX-XXXX" onkeydown="if(event.key==='Enter')activateLic(this.value)" style="text-transform:uppercase;text-align:center;"><button class="av-pinbtn" onclick="activateLic(document.getElementById('av-pin').value)">[ ACTIVER LICENCE ]</button></div></div><button class="av-scanbtn" ${G.licActive?'':'disabled'} onclick="runScan('${id}')">${G.licActive?'[ LANCER UN SCAN COMPLET ]':'[ SCAN INDISPONIBLE — LICENCE REQUISE ]'}</button><div class="av-log" id="av-log-${id}"><span style="color:var(--gd)">GhostProtect v3.1 — Prêt.</span><br><span style="color:var(--td)">${G.licActive?'Licence valide.':'⚠ Aucune licence active.'}</span></div></div>`;
@@ -2607,8 +2608,8 @@ function buyItem(id,price){
       G.tracking=Math.max(0,G.tracking-18);updateTrackUI();
       showNotif('🧹 Purge Massive','Traçage réduit de 18% !','lic');trigGlitch(1);break;
     case 'repair':
-      dismissVirus();G.licExpiry=Date.now()+LIC_DUR;G.licActive=true;
-      G.pendingLics.push({pin:'REPAIR',validUntil:Date.now()+LIC_DUR});
+      dismissVirus();G.licExpiry=CLOCK.now()+LIC_DUR;G.licActive=true;
+      G.pendingLics.push({pin:'REPAIR',validUntil:CLOCK.now()+LIC_DUR});
       updateAVW();showNotif('🔧 Réparation','Virus supprimé + licence temporaire.','lic');
       if(openWins['antivirus'])renderAntivirus('antivirus');break;
     case 'crack':
@@ -2652,13 +2653,13 @@ function activateCloak() {
   if (!G.software.ghostCloak) { showNotif('👻 Non installé','Achetez GhostCloak en boutique.','warn'); return; }
   if (G.gameOver) return;
   if (G.cloakActive) { showNotif('👻 Déjà actif','GhostCloak est déjà en cours.','warn'); return; }
-  if (Date.now() < G.cloakCooldown) {
-    const rem = Math.ceil((G.cloakCooldown - Date.now()) / 1000);
+  if (CLOCK.now() < G.cloakCooldown) {
+    const rem = Math.ceil((G.cloakCooldown - CLOCK.now()) / 1000);
     showNotif('⏳ Cooldown','GhostCloak disponible dans ' + rem + 's.','warn'); return;
   }
   G.cloakActive = true;
-  G.cloakExpiry = Date.now() + CONFIG.CLOAK_DUR_MS;
-  G.cloakCooldown = Date.now() + CONFIG.CLOAK_DUR_MS + CONFIG.CLOAK_CD_MS;
+  G.cloakExpiry = CLOCK.now() + CONFIG.CLOAK_DUR_MS;
+  G.cloakCooldown = CLOCK.now() + CONFIG.CLOAK_DUR_MS + CONFIG.CLOAK_CD_MS;
   showNotif('👻 GHOSTCLOAK ACTIF',`Mode furtif — ${CONFIG.CLOAK_DUR_MS/1000} secondes sans traçage !`,'lic');
   AUD.proxy();
   updateCloakWidget();
@@ -2676,11 +2677,11 @@ function updateCloakWidget() {
   if (!G.software.ghostCloak) { w.style.display = 'none'; return; }
   w.style.display = 'flex';
   if (G.cloakActive) {
-    const rem = Math.max(0, Math.ceil((G.cloakExpiry - Date.now()) / 1000));
+    const rem = Math.max(0, Math.ceil((G.cloakExpiry - CLOCK.now()) / 1000));
     w.style.cssText += ';border-color:var(--cy);color:var(--cy);background:rgba(0,255,238,.12);animation:avBlink .5s infinite;';
     l.textContent = 'ACTIF ' + rem + 's';
-  } else if (Date.now() < G.cloakCooldown) {
-    const rem = Math.ceil((G.cloakCooldown - Date.now()) / 1000);
+  } else if (CLOCK.now() < G.cloakCooldown) {
+    const rem = Math.ceil((G.cloakCooldown - CLOCK.now()) / 1000);
     w.style.cssText = 'display:flex;align-items:center;gap:3px;padding:2px 8px;border-radius:2px;border:1px solid #333;font-size:10px;cursor:not-allowed;white-space:nowrap;color:#555;background:transparent;';
     l.textContent = 'CD ' + rem + 's';
   } else {
@@ -2716,7 +2717,7 @@ function trigVirus(){
   if(G.virusActive||G.gameOver)return;
   // Never fire a virus before the first license PIN has been sent
   // + 10 seconds grace period to give the player time to see the mail
-  if(G.firstLicSentMs===0 || Date.now() < G.firstLicSentMs + 10000) return;
+  if(G.firstLicSentMs===0 || CLOCK.now() < G.firstLicSentMs + 10000) return;
   G.virusActive=true;
   const pop=document.getElementById('virus-pop');
   pop.classList.add('on');pop.style.left=(80+Math.random()*300)+'px';pop.style.top=(60+Math.random()*200)+'px';
@@ -2911,7 +2912,7 @@ function sendMissionEmail() {
     id: mid, client, tmpl, reward,
     puzzle: tmpl.puzzle,
     state: 'active',
-    workExpiry: Date.now() + MISSION_WORK_TTL,
+    workExpiry: CLOCK.now() + MISSION_WORK_TTL,
   };
   G.activeMission = mission;
   // Mail with a direct "Launch hack" button
@@ -2953,7 +2954,7 @@ function showMissionModal() {
   const modal = document.getElementById('m-modal');
   const body  = document.getElementById('m-modal-body');
   const title = m.tmpl.genTitle();
-  const rem   = Math.max(0, m.workExpiry - Date.now());
+  const rem   = Math.max(0, m.workExpiry - CLOCK.now());
   const rm    = Math.floor(rem / 60000);
   const rs    = Math.floor((rem % 60000) / 1000);
   document.getElementById('m-modal-title').textContent = '🎯 MISSION — ' + title;
@@ -2976,7 +2977,7 @@ function showMissionModal() {
   // Live countdown in modal
   clearInterval(window._mCountdownIv);
   window._mCountdownIv = setInterval(() => {
-    const r2  = Math.max(0, m.workExpiry - Date.now());
+    const r2  = Math.max(0, m.workExpiry - CLOCK.now());
     const el  = document.getElementById('m-live-cd');
     if (el) el.textContent = Math.floor(r2/60000) + 'm ' + String(Math.floor((r2%60000)/1000)).padStart(2,'0') + 's';
     if (r2 <= 0) { clearInterval(window._mCountdownIv); closeMissionModal(); }
@@ -2999,7 +3000,7 @@ function updateMissionWidget() {
   if (!G.activeMission) { w.className = ''; return; }
   const m = G.activeMission;
   w.className = 'on';
-  const rem = Math.max(0, m.workExpiry - Date.now());
+  const rem = Math.max(0, m.workExpiry - CLOCK.now());
   const rm  = Math.floor(rem / 60000);
   const rs  = Math.floor((rem % 60000) / 1000);
   const timeStr = `${rm}:${String(rs).padStart(2,'0')}`;
@@ -3856,7 +3857,7 @@ function corpKillAV() {
 
 function reactivateAfterCorpKill() {
   if (!G._corpKilledExpiry) return;
-  if (Date.now() > G._corpKilledExpiry) {
+  if (CLOCK.now() > G._corpKilledExpiry) {
     showNotif('❌ Licence expirée', 'Attendez le prochain code PIN de SPECTR3.', 'err');
     G._corpKilledExpiry = null;
     return;
@@ -4323,15 +4324,7 @@ function resumeGame() {
   G.pausedMs += pauseDuration;
   G.paused = false;
   G._pauseStartMs = 0;
-  // Shift all active deadlines forward by pause duration
-  if (G.licExpiry)            G.licExpiry            += pauseDuration;
-  if (G.cloakExpiry)          G.cloakExpiry          += pauseDuration;
-  if (G.cloakCooldown)        G.cloakCooldown        += pauseDuration;
-  if (G.purgeCooldown)        G.purgeCooldown        += pauseDuration;
-  if (G._corpKilledExpiry)    G._corpKilledExpiry    += pauseDuration;
-  if (G.activeMission?.workExpiry) G.activeMission.workExpiry += pauseDuration;
-  // Shift pending AV lic validUntil
-  G.pendingLics.forEach(l => { l.validUntil += pauseDuration; });
+  // Every deadline is measured with CLOCK.now(), which already excludes pauses.
   const overlay = document.getElementById('pause-overlay');
   if (overlay) overlay.style.display = 'none';
   const btn = document.getElementById('start-btn');
@@ -4355,19 +4348,19 @@ document.addEventListener('keydown', e => {
 });
 
 // PASSIVE TRACKING — slow base rate, accelerated by silent virus
-setInterval(()=>{
+CLOCK.every(15000, ()=>{
   if(G.running&&!G.gameOver){
     // base 0.15%, but if silent virus active it goes through addT which multiplies
     addT(0.22);
     if(G.tracking>65&&Math.random()<0.06)trigGlitch(1);
   }
-},15000);
+});
 
 // Update purge UI every second when on cooldown
-setInterval(()=>{if(G.running&&Date.now()<G.purgeCooldown)updatePurgeUI();},1000);
+CLOCK.every(1000, ()=>{if(G.running&&CLOCK.now()<G.purgeCooldown)updatePurgeUI();});
 
 // License check every 5s + AV widget refresh
-setInterval(()=>{if(G.running&&!G.gameOver&&!G.paused){checkLic();updateAVW();}},5000);
+CLOCK.every(5000, ()=>{if(G.running&&!G.gameOver){checkLic();updateAVW();}});
 
 // Refresh AV window if open
 setInterval(()=>{if(G.running&&!G.gameOver&&openWins['antivirus'])renderAntivirus('antivirus');},12000);
@@ -4399,7 +4392,7 @@ const ENDINGS = {
   true:   { title:'VÉRITÉ RÉVÉLÉE',  text: n => `Dossier + PROTOCOL_OMEGA transmis.\nL'IA de THE CORPORATION est démasquée, ses falsifications annulées.\nMAMADOUSTAR et TWEKAAZ ne peuvent plus rien effacer.\n${n} preuves — et la vérité sur SPECTR3.` },
   bitter: { title:'VICTOIRE AMÈRE',  text: n => `${n} preuves transmises... mais sans PROTOCOL_OMEGA.\nLes avocats de THE CORPORATION contestent le dossier et l'IA efface ses traces.\nQuelques têtes tombent. MAMADOUSTAR et TWEKAAZ, eux, disparaissent.` },
 };
-function playedTime(){ const e=(Date.now()-G.startMs-G.pausedMs)/1000; return {m:Math.floor(e/60), s:Math.floor(e%60)}; }
+function playedTime(){ const e=(CLOCK.now()-G.startMs)/1000; return {m:Math.floor(e/60), s:Math.floor(e%60)}; }
 function showWin(ending='normal'){
   G.gameOver=true;trigGlitch(4);
   AUD.win(); AUD.stopBGM();
@@ -4417,12 +4410,12 @@ function showWin(ending='normal'){
 // TIMER — CONFIG.GAME_IG_SEC in-game seconds over CONFIG.GAME_REAL_MIN real minutes
 // ================================================================
 function startTimer(){
-  G.startMs = Date.now();
+  G.startMs = CLOCK.now();
   let lastSec = -1;
   const iv = setInterval(() => {
     if (G.gameOver) { clearInterval(iv); return; }
     if (G.paused || G.gameOver) return;
-    const realElapsed = (Date.now() - G.startMs - G.pausedMs) / 1000;
+    const realElapsed = (CLOCK.now() - G.startMs) / 1000;
     const igRem = Math.max(0, G.totalIGSec - realElapsed * (CONFIG.GAME_IG_SEC / (CONFIG.GAME_REAL_MIN * 60)));
     const igSecFloor = Math.floor(igRem);
     // Only update DOM when the displayed second actually changes

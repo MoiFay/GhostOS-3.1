@@ -186,8 +186,9 @@ python3 -m http.server 8080
 ## 🛠️ Stack technique
 
 - **100% HTML / CSS / JS vanilla** — aucune dépendance, aucun framework
-- **Fichier unique** (`index.html`) — tout le jeu est dedans
-- **Toutes les règles** (durées, coûts, seuils) sont réunies dans l'objet `CONFIG` en haut du script
+- **Fichier unique à jouer** (`index.html`) — généré depuis les sources de `src/`
+- **Toutes les règles** (durées, coûts, seuils) sont réunies dans l'objet `CONFIG` (`src/js/01-config-clock.js`)
+- **Horloge de jeu unique** (`CLOCK`) — tous les minuteurs et échéances du gameplay en dépendent, la pause gèle tout
 - **Web Audio API** — génération sonore procédurale
 - **Canvas API** — animation matrix de fond
 - Fenêtres draggables/resizables natives en JS pur
@@ -197,9 +198,26 @@ python3 -m http.server 8080
 ## 📁 Structure du projet
 
 ```
-index.html              ← Le jeu complet (fichier unique)
-README.md               ← Ce fichier
+index.html                  ← Le jeu complet, GÉNÉRÉ (ne pas modifier à la main)
+build.js                    ← Assemble src/ en index.html (Node, sans dépendance)
+src/
+  index.template.html       ← Squelette de la page avec les lignes @include
+  style.css                 ← Tout le CSS
+  body.html                 ← Le HTML du bureau, des fenêtres et des écrans
+  js/01-config-clock.js     ← CONFIG (règles) et CLOCK (horloge pausable)
+  js/02-state.js … 27-boot.js  ← Le reste du jeu, un fichier par système
+README.md                   ← Ce fichier
 ```
+
+## 🔧 Modifier le jeu
+
+1. Modifier les fichiers de `src/` (jamais `index.html` directement).
+2. Reconstruire : `node build.js`
+3. Ouvrir `index.html` pour tester.
+
+Les fichiers JS de `src/js/` sont des scripts classiques qui partagent la même portée globale : ils sont concaténés dans l'ordre de leur numéro, qui compte donc. `node build.js --check` vérifie que `index.html` est à jour (c'est aussi ce que fait la CI GitHub à chaque push).
+
+Pour tout minuteur ou toute échéance qui touche au gameplay, utiliser `CLOCK.after()`, `CLOCK.every()` et `CLOCK.now()` plutôt que `setTimeout` / `Date.now()` : sinon la pause ne l'arrêtera pas.
 
 ---
 

@@ -1,0 +1,287 @@
+<!-- DEBRIEF SCREEN -->
+<div id="debrief">
+  <div id="debrief-inner">
+
+    <div class="db-header">
+      <div>
+        <div class="db-logo">GHOST OS</div>
+        <div class="db-classif">▓▓ DOSSIER CLASSIFIÉ — NIVEAU 5 ▓▓</div>
+      </div>
+    </div>
+
+    <!-- SITUATION -->
+    <div class="db-section">
+      <div class="db-section-title">SITUATION</div>
+      <div class="db-block green">
+        <div class="db-block-title">QUI VOUS ENGAGE ?</div>
+        <p>Trois hommes — <span class="hi">Elias, Aurel et Emree</span> — ont tout perdu à cause de <span class="warn">THE CORPORATION</span>, dirigée par <span class="warn">MAMADOUSTAR</span> et son co-fondateur <span class="warn">TWEKAAZ</span>.<br>
+        Femmes enlevées et vendues. Reins prélevés de force. Vies entièrement détruites.<br>
+        Ils vous engagent via <span class="hi">SPECTR3</span>. Votre mission : infiltrer leurs systèmes, constituer un dossier de preuves, et transmettre aux autorités avant qu'il soit trop tard.</p>
+      </div>
+    </div>
+
+    <!-- OBJECTIF -->
+    <div class="db-section">
+      <div class="db-section-title">OBJECTIF PRINCIPAL</div>
+      <div class="db-grid">
+        <div class="db-block yellow">
+          <div class="db-block-title">📂 CONSTITUER UN DOSSIER</div>
+          <p>Collectez <span class="note">{{EVID_NEED}} preuves sur {{EV_TOTAL}}</span> disponibles — emplacements <span class="note">aléatoires à chaque partie</span>.<br>
+          Preuves cachées dans : <span class="note">pages du darknet</span>, <span class="note">codes sources HTML</span> (Inspecter), <span class="note">fichiers à télécharger</span>.<br>
+          Cliquez <span class="note">[ 🔒 SÉCURISER ]</span> pour extraire — un scan se lance automatiquement.<br>
+          Soumettez via l'app <span class="note">📂 Dossier</span> une fois {{EVID_NEED}} preuves atteintes.</p>
+        </div>
+        <div class="db-block red">
+          <div class="db-block-title">⏱ {{GAME_MIN}} MINUTES RÉELLES</div>
+          <p>12 heures système = {{GAME_MIN}} min réelles. La pause (⏸ / ESPACE) arrête tous les chronomètres.<br>
+          Lors de chaque collecte, risque d'<span class="warn">intrusion</span> — un mini-jeu s'ouvre.<br>
+          Victoire → preuve sécurisée. Échec → <span class="warn">preuve perdue + une preuve du dossier effacée</span>.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAUSSES PREUVES — section critique -->
+    <div class="db-section">
+      <div class="db-section-title" style="color:var(--r)">⚠ FAUSSES PREUVES — LISEZ ATTENTIVEMENT</div>
+      <div class="db-block red">
+        <div class="db-block-title">~{{FAKE_PCT}}% DES PREUVES SONT FALSIFIÉES PAR THE CORPORATION</div>
+        <p>THE CORPORATION a infiltré le réseau avec de <span class="warn">fausses preuves indétectables à l'œil nu</span>.<br>
+        Vous ne verrez <strong style="color:var(--r)">aucun signe visible</strong> qu'une preuve est fausse au moment de la collecter.<br>
+        Les fausses preuves et les vraies se ressemblent exactement dans le dossier.<br><br>
+        <strong style="color:var(--y)">Soumettre plus de {{MAX_FAKES}} fausses preuves = DOSSIER REJETÉ = fin de partie.</strong></p>
+      </div>
+      <div class="db-block yellow" style="margin-top:7px">
+        <div class="db-block-title">🔬 LE VÉRIFICATEUR EST VOTRE SEUL OUTIL — ACHETEZ-LE EN PRIORITÉ</div>
+        <p>Sans le <span class="warn">🔬 Vérificateur (boutique, {{VERIFIER_PRICE}} 💰)</span>, <strong style="color:var(--r)">vous ne pouvez pas savoir</strong> quelle preuve est authentique ou falsifiée.<br><br>
+        <strong>Comment ça marche :</strong><br>
+        1. Sur une page avec une preuve → bouton <span class="info">🔬 ANALYSER</span> apparaît à côté de SÉCURISER<br>
+        2. Ou depuis l'app Dossier → bouton 🔬 sur chaque preuve non analysée<br>
+        3. Résultat : <span class="info">✓ AUTHENTIQUE</span> ou <span class="warn">⚠ ANOMALIES DÉTECTÉES</span><br><br>
+        <span class="note">{{VERIFIER_USES}} utilisations par achat. Rachetable. Priorité absolue dès que vous avez {{VERIFIER_PRICE}} crédits.</span></p>
+      </div>
+    </div>
+
+    <!-- CHAQUE PARTIE EST DIFFÉRENTE -->
+    <div class="db-section">
+      <div class="db-section-title">CHAQUE PARTIE EST DIFFÉRENTE</div>
+      <div class="db-grid">
+        <div class="db-block cyan">
+          <div class="db-block-title">🌐 STATUTS RÉSEAU VARIABLES</div>
+          <p><span class="warn">SURVEILLÉ</span> — traçage ×{{NET_MON}} &nbsp;|&nbsp; <span class="info">SÉCURISÉ</span> — traçage ×{{NET_SEC}}<br>
+          <span class="warn">HORS-LIGNE</span> — pages bloquées : le lien miroir est sur la page <span class="note">MEGA LEAK</span> du forum.<br>
+          Vous serez notifié au démarrage.</p>
+        </div>
+        <div class="db-block cyan">
+          <div class="db-block-title">🔗 CHAÎNES DE PREUVES</div>
+          <p>4 groupes thématiques générés aléatoirement.<br>
+          Compléter une chaîne entière (preuves authentiques uniquement) = <span class="info">bonus automatique</span>.<br>
+          Visible dans <span class="info">📂 Dossier</span>.</p>
+        </div>
+        <div class="db-block yellow">
+          <div class="db-block-title">🎯 OBJECTIF SECONDAIRE</div>
+          <p>Un objectif bonus unique par partie.<br>
+          Le remplir = récompense (crédits ou traçage réduit).<br>
+          Consultez <span class="note">📂 Dossier</span> pour le détail.</p>
+        </div>
+        <div class="db-block red">
+          <div class="db-block-title">🔐 3 PAGES VERROUILLÉES</div>
+          <p>Pages protégées par chiffrement.<br>
+          Naviguez dessus → <span class="warn">🛒 Boutique</span> → <span class="warn">Crackeur ({{CRACK_PRICE}} 💰)</span> devient actif.<br>
+          Le Crackeur ne fonctionne <strong>que si vous êtes sur la page verrouillée.</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- MISSIONS -->
+    <div class="db-section">
+      <div class="db-section-title">MISSIONS — REVENUS</div>
+      <div class="db-block cyan">
+        <div class="db-block-title">TRANSMISES PAR SPECTR3 — {{MISSION_TTL}} POUR AGIR</div>
+        <p>Une mission <span class="info">{{MISSION_EVERY}} après la précédente</span>, auto-acceptée. Vous avez <span class="warn">{{MISSION_TTL}}</span> pour ouvrir le mail et cliquer <span class="info">[ ▶ LANCER LE HACK ]</span>.<br>
+        Mini-jeu à compléter (séquence / routage / décodage). Réussir = crédits. Ignorer ou rater = <span class="warn">STRIKE</span>.<br>
+        <span class="warn">{{MAX_STRIKES}} strikes = VIRÉ = fin de partie.</span><br>
+        L'argent vient <span class="note">uniquement des preuves collectées et des missions réussies</span>.</p>
+      </div>
+    </div>
+
+    <!-- MENACES -->
+    <div class="db-section">
+      <div class="db-section-title">MENACES</div>
+      <div class="db-grid">
+        <div class="db-block red">
+          <div class="db-block-title">📈 TRAÇAGE → 100% = FIN</div>
+          <p>Chaque collecte de preuve augmente votre traçage. À 100%, les agents vous localisent.<br>
+          Gérez avec proxies, purges et logiciels boutique.</p>
+        </div>
+        <div class="db-block red">
+          <div class="db-block-title">🦠 VIRUS</div>
+          <p><strong>Destructeur</strong> — scannez l'AV immédiatement quand il apparaît.<br>
+          <strong>Silencieux</strong> — se glisse dans des téléchargements. Accélère le traçage discrètement. Seul un scan AV le détecte.</p>
+        </div>
+        <div class="db-block cyan">
+          <div class="db-block-title">🛡 ANTIVIRUS — CRUCIAL</div>
+          <p>SPECTR3 envoie des <span class="info">codes PIN</span> par mail. Licence : <span class="info">{{LIC_DUR}}</span> après activation. Le code suivant arrive ~30 s avant la fin de la licence (ou {{PIN_RESEND}} après un code manqué).<br>
+          Copiez le PIN → app <span class="info">Antivirus</span> → ACTIVER.<br>
+          <span class="warn">Licence expirée + virus actif = BSOD = mort instantanée.</span> Ne ratez aucun mail.</p>
+        </div>
+        <div class="db-block red">
+          <div class="db-block-title">💀 THE CORPORATION EST ACTIVE</div>
+          <p>Pendant la partie, THE CORPORATION peut : désactiver votre AV, vous envoyer de faux mails SPECTR3, simuler un crash système...<br>
+          <span class="warn">Attendez-vous à l'inattendu.</span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTRE-MESURES -->
+    <div class="db-section">
+      <div class="db-section-title">CONTRE-MESURES DISPONIBLES</div>
+      <div class="db-grid">
+        <div class="db-block green">
+          <div class="db-block-title">🔬 VÉRIFICATEUR — PRIORITÉ #1</div>
+          <p><span class="hi">{{VERIFIER_PRICE}} 💰 → {{VERIFIER_USES}} analyses</span>. Révèle si une preuve est authentique ou falsifiée.<br>
+          Utilisez-le <strong>avant de sécuriser les preuves les plus importantes</strong>. Rachetable autant que nécessaire.<br>
+          <strong style="color:var(--y)">Sans lui, vous soumettrez des fausses sans le savoir.</strong></p>
+        </div>
+        <div class="db-block green">
+          <div class="db-block-title">🧹 PURGE + 📡 PROXIES TOR</div>
+          <p>Purge cache (barre des tâches) → <span class="hi">-{{PURGE_AMOUNT}}% traçage</span>. Cooldown {{PURGE_CD}}.<br>
+          {{PROXY_TOTAL}} nœuds proxy <span class="hi">cyan cliquables</span> dans les pages et codes sources → <span class="hi">-{{PROXY_RED}}% chacun</span>.</p>
+        </div>
+        <div class="db-block green">
+          <div class="db-block-title">👻 GHOSTCLOAK + 🔐 VPN</div>
+          <p>GhostCloak (boutique) → <span class="hi">{{CLOAK_DUR}}s sans aucun traçage</span>, cooldown {{CLOAK_CD}}. Parfait avant une collecte risquée.<br>
+          GhostVPN + TraceBlocker → multiplicateurs permanents de réduction du traçage.</p>
+        </div>
+        <div class="db-block green">
+          <div class="db-block-title">🔍 INSPECTEUR SOURCE</div>
+          <p>Clic droit → <span class="hi">Inspecter</span>. Des preuves et des nœuds proxy sont cachés dans le code HTML de certaines pages.<br>
+          Explorez systématiquement les pages importantes.</p>
+        </div>
+      </div>
+    </div>
+
+    <button class="db-boot-btn" onclick="bootGame()">
+      ⏻ &nbsp; ALLUMER L'ORDINATEUR
+    </button>
+  </div>
+</div>
+
+<!-- STARTUP (OS boot sequence, hidden initially) -->
+<div id="startup" style="display:none;"><div class="su-logo">GHOST OS</div><div class="su-sub">v3.1 — CLASSIFIED BUILD</div><div class="su-bc"><div class="su-b" id="su-bar"></div></div><div class="su-msg" id="su-msg">Initialisation du noyau...</div></div>
+<div id="glitch-ov"></div>
+<div id="bsod"><h1>⚠ GHOST OS — DÉFAILLANCE CRITIQUE</h1><div style="font-size:12px;letter-spacing:2px;margin:4px 0">VIRUS_CRITICAL_INFECTION :: 0x000FF34D</div><p>Un virus destructeur a compromis le kernel.<br>Toutes les données sont en cours d'effacement.<br><span style="color:#ff8888">L'antivirus n'était pas actif. Rien ne peut être fait.</span></p><div id="bsod-cnt" style="font-size:38px;font-weight:700;margin:8px 0">5</div><p style="font-size:10px;color:#88aaff">GhostOS v3.1 — Kernel 2049.dark</p></div>
+<div id="ov"><div id="ov-t" class="ov-t lose">GAME OVER</div><div id="ov-r" class="ov-r"></div><div id="ov-st" class="ov-st"></div><button class="ov-btn" onclick="location.reload()">[ RECOMMENCER ]</button></div>
+<div id="desktop"><canvas id="matrix-canvas"></canvas>
+  <div id="icons">
+    <div class="dicon" ondblclick="openWin('browser')"><div class="dicon-img" style="color:#00ff41">🌐</div><div class="dicon-label">Navigateur</div></div>
+    <div class="dicon" ondblclick="openWin('dossier')"><div class="dicon-img" style="color:#00ffee">📂</div><div class="dicon-label">Dossier</div></div>
+    <div class="dicon" ondblclick="openWin('mail')"><div class="dicon-img" style="color:#4488ff">📧</div><div class="dicon-label">Mail</div></div>
+    <div class="dicon" ondblclick="openWin('shop')"><div class="dicon-img" style="color:#ff8800">🛒</div><div class="dicon-label">Boutique</div></div>
+    <div class="dicon" ondblclick="openWin('antivirus')"><div class="dicon-img" style="color:#ff4444">🛡</div><div class="dicon-label">Antivirus</div></div>
+  </div>
+</div>
+<div id="taskbar">
+  <button id="start-btn" onclick="togglePause()">⏸ GHOST</button>
+  <div id="tb-wins"></div>
+  <div id="tb-right">
+    <div id="evid-w" onclick="openWin('dossier')">📂 <span id="evid-cnt">0</span>/<span id="evid-total">?</span></div>
+    <div id="strikes-w"><span id="sdot0" class="sdot"></span><span id="sdot1" class="sdot"></span><span id="sdot2" class="sdot"></span>&nbsp;STRIKES</div>
+    <div id="mission-w" onclick="showMissionModal()">🎯 <span id="mission-lbl">MISSION EN COURS</span></div>
+    <div id="purge-w" class="ready" onclick="purgeCache()" title="Purger le cache TOR — réduit le traçage">🧹 PURGE <span id="purge-cd">✓</span></div>
+    <div id="cloak-w" style="display:none;align-items:center;gap:3px;padding:2px 8px;border-radius:2px;border:1px solid;font-size:10px;cursor:pointer;white-space:nowrap;transition:all .3s;" onclick="activateCloak()" title="GhostCloak — mode furtif 45s">👻 <span id="cloak-lbl">CLOAK</span></div>
+    <div id="proxy-w" title="Nœuds proxy TOR actifs trouvés">📡 <span id="proxy-cnt">0</span>/<span id="proxy-total">20</span></div>
+    <div id="av-w" class="none" onclick="openWin('antivirus')">🛡 <span id="av-lbl">AV: AUCUNE LICENCE</span></div>
+    <div id="sv-w" onclick="openWin('antivirus')" title="Virus silencieux détecté — Scanner l'antivirus">🐛 <span id="sv-lbl">VIRUS SILENCIEUX</span></div>
+    <div id="coins-w">💰 <span id="coins-disp">0</span></div>
+    <div id="track-w"><span style="color:var(--rd);letter-spacing:1px;font-size:9px">TRACE:</span><div id="track-bar-c"><div id="track-bar"></div></div><span id="track-pct">0%</span></div>
+    <div id="timer-w"><span style="color:var(--r);font-size:9px;letter-spacing:1px">T-SYS:</span><span id="timer-disp">12:00:00</span></div>
+    <span id="clock-w">--:--</span>
+    <div id="notif-hist-btn" onclick="toggleNotifHistory()" title="Historique des notifications">
+      📋<div id="notif-hist-badge"></div>
+    </div>
+    <div id="vol-btn" onclick="toggleVolPanel()" title="Volume" style="position:relative;cursor:pointer;padding:2px 7px;border:1px solid var(--b);border-radius:2px;font-size:11px;color:var(--td);transition:all .2s;user-select:none;" onmouseenter="this.style.borderColor='var(--gd)'" onmouseleave="this.style.borderColor='var(--b)'">
+      <span id="vol-icon">🔊</span>
+    </div>
+    <div id="vol-panel" style="display:none;position:fixed;bottom:50px;right:8px;background:rgba(8,16,8,.97);border:1px solid var(--wb);border-radius:3px;padding:12px 14px;z-index:6000;box-shadow:0 -4px 16px rgba(0,0,0,.8);min-width:160px;">
+      <div style="font-size:9px;color:var(--td);letter-spacing:2px;margin-bottom:8px">VOLUME SYSTÈME</div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span id="vol-icon2" style="font-size:14px;cursor:pointer;" onclick="AUD.setVolume(0);document.getElementById('vol-slider').value=0;">🔊</span>
+        <input id="vol-slider" type="range" min="0" max="100" value="60"
+          oninput="AUD.setVolume(this.value/100);document.getElementById('vol-icon2').textContent=this.value==0?'🔇':this.value<40?'🔉':'🔊';"
+          style="flex:1;accent-color:var(--g);cursor:pointer;height:3px;">
+        <span id="vol-pct" style="font-size:10px;color:var(--td);min-width:26px;text-align:right;">60%</span>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="notif-hist-panel">
+  <div class="nhdr">
+    <span class="nhdr-title">📋 HISTORIQUE</span>
+    <span class="nhdr-clear" onclick="clearNotifHistory()">EFFACER</span>
+  </div>
+  <div id="notif-hist-list"><div style="padding:20px;text-align:center;color:#444;font-size:11px;">Aucune notification</div></div>
+</div>
+<div id="notifs"></div>
+<div id="ctx">
+  <div class="ci" onclick="openWin('browser')">🌐 Navigateur</div>
+  <div class="ci" onclick="openWin('dossier')">📂 Dossier</div>
+  <div class="ci" onclick="openWin('mail')">📧 Mail</div>
+  <div class="csep"></div>
+  <div class="ci" onclick="purgeCache()">🧹 Purge cache TOR</div>
+  <div class="ci" id="ctx-inspect" onclick="openInspector()">🔍 Inspecter la page</div>
+  <div class="csep"></div>
+  <div class="ci" onclick="confirmRestart()">🔄 Redémarrer</div>
+</div>
+<div id="virus-pop">
+  <div class="win-hdr"><span class="win-title">⚠ VIRUS ACTIF — CHIFFREMENT</span><div class="win-ctrls"></div></div>
+  <div class="vp"><span class="vp-ico">💀</span>
+    <div class="vp-txt">PROCESSUS MALVEILLANT ACTIF<br>Chiffrement des fichiers en cours.<br>Scannez l'antivirus immédiatement !<br><span style="font-size:10px;color:#ff6666">Sans licence AV → DONNÉES PERDUES</span></div>
+    <div class="vp-bc"><div class="vp-b" id="vp-b"></div></div>
+    <div style="font-size:10px;color:var(--rd);margin-bottom:9px">Chiffrement : <span id="vp-pct">0</span>%</div>
+    <button style="width:100%;padding:7px;background:rgba(255,0,0,.1);border:1px solid var(--r);color:var(--r);font-family:var(--font);font-size:10px;cursor:pointer;border-radius:2px;" onclick="dismissVirus()">[ IGNORER — TRÈS RISQUÉ ]</button>
+  </div>
+</div>
+<!-- MISSION MODAL -->
+<div id="m-modal">
+  <div class="m-box">
+    <div class="wh"><span class="wt" id="m-modal-title">🎯 NOUVELLE MISSION</span><div class="win-ctrls"><div class="wbtn cl" onclick="skipMission()">✕</div></div></div>
+    <div class="m-body" id="m-modal-body"></div>
+  </div>
+</div>
+<!-- MINIGAME MODAL -->
+<div id="mg-modal">
+  <div class="mg-box">
+    <div class="wh"><span class="wt" id="mg-title">⚙ HACKING EN COURS</span></div>
+    <div class="mg-body" id="mg-body"></div>
+  </div>
+</div>
+<!-- SCREAMER -->
+<div id="screamer" style="display:none;position:fixed;inset:0;z-index:99999;background:#000;align-items:center;justify-content:center;cursor:pointer;" onclick="closeScreamer()">
+  <div id="screamer-inner" style="text-align:center;animation:screamPop .15s ease;"></div>
+</div>
+<!-- RESTART CONFIRM -->
+<div id="restart-modal" style="display:none;position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.85);align-items:center;justify-content:center;">
+  <div style="background:var(--s);border:1px solid var(--rd);border-radius:3px;padding:24px 28px;max-width:340px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.9);">
+    <div style="font-size:22px;margin-bottom:10px">🔄</div>
+    <div style="font-size:14px;font-weight:700;color:var(--t);letter-spacing:2px;margin-bottom:8px">REDÉMARRER ?</div>
+    <div style="font-size:11px;color:var(--td);margin-bottom:18px;line-height:1.7">Toute progression sera perdue.<br>Êtes-vous sûr de vouloir recommencer ?</div>
+    <div style="display:flex;gap:10px;">
+      <button onclick="location.reload()" style="flex:1;padding:9px;background:rgba(255,0,0,.08);border:1px solid var(--rd);color:var(--r);font-family:var(--font);font-size:12px;cursor:pointer;border-radius:2px;letter-spacing:1px;">✓ CONFIRMER</button>
+      <button onclick="document.getElementById('restart-modal').style.display='none'" style="flex:1;padding:9px;background:rgba(0,255,65,.05);border:1px solid var(--gd);color:var(--g);font-family:var(--font);font-size:12px;cursor:pointer;border-radius:2px;letter-spacing:1px;">✕ ANNULER</button>
+    </div>
+  </div>
+</div>
+<!-- PAUSE OVERLAY -->
+<div id="pause-overlay" style="display:none;position:fixed;inset:0;z-index:99990;background:rgba(0,0,0,.92);align-items:center;justify-content:center;flex-direction:column;font-family:var(--font);">
+  <div style="text-align:center;">
+    <div style="font-size:48px;margin-bottom:12px;filter:drop-shadow(0 0 20px var(--g))">⏸</div>
+    <div style="font-size:22px;font-weight:700;color:var(--g);letter-spacing:6px;margin-bottom:6px">PAUSE</div>
+    <div style="font-size:11px;color:var(--td);letter-spacing:2px;margin-bottom:28px">SYSTÈME EN ATTENTE — TOUS LES CHRONOMÈTRES SONT ARRÊTÉS</div>
+    <button onclick="resumeGame()" style="padding:14px 32px;background:rgba(0,255,65,.08);border:1px solid var(--gd);color:var(--g);font-family:var(--font);font-size:13px;cursor:pointer;border-radius:2px;letter-spacing:4px;transition:all .2s;">
+      ▶ &nbsp; REPRENDRE
+    </button>
+    <div style="font-size:10px;color:#333;margin-top:16px">Appuyez sur ESPACE pour reprendre</div>
+  </div>
+</div>
+<div id="wins-c"></div>
+
