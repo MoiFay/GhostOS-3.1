@@ -68,7 +68,7 @@ function renderInspector(id) {
   if (isPageBlocked(curPage)) {
     b.style.cssText = 'flex-direction:column;padding:0;';
     b.innerHTML = `<div class="inspector-source">&lt;!-- ${(PAGES[curPage]?.url || 'ghost://unknown')} --&gt;\n&lt;html&gt;\n  &lt;body&gt;\n    &lt;!-- 403 — contenu chiffré, accès refusé --&gt;\n  &lt;/body&gt;\n&lt;/html&gt;</div>
-    <div style="background:#050505;border-top:1px solid var(--b);padding:7px 12px;font-size:10px;color:var(--td);flex-shrink:0;">🔐 Page inaccessible — débloquez-la pour lire son code source.</div>`;
+    <div style="background:#050505;border-top:1px solid var(--b);padding:7px 12px;font-size:12px;color:var(--td);flex-shrink:0;">🔐 Page inaccessible — débloquez-la pour lire son code source.</div>`;
     return;
   }
   const assignedEvId = G.inspMap[curPage]; // What evidence is hidden here this run
@@ -126,10 +126,10 @@ ${hiddenEl ? `    &lt;!-- CLASSIFIED: ${hiddenEl} --&gt;\n` : ''}    &lt;!-- con
       <div class="itab" style="color:#444">Console</div>
       <div class="itab" style="color:#444">Network</div>
       <div style="flex:1;"></div>
-      <div style="padding:5px 10px;font-size:9px;color:var(--td)">${PAGES[curPage]?.url||'ghost://unknown'}</div>
+      <div style="padding:5px 10px;font-size:11px;color:var(--td)">${PAGES[curPage]?.url||'ghost://unknown'}</div>
     </div>
     <div class="inspector-source">${srcHtml}</div>
-    <div style="background:#050505;border-top:1px solid var(--b);padding:7px 12px;font-size:10px;color:var(--td);flex-shrink:0;">
+    <div style="background:#050505;border-top:1px solid var(--b);padding:7px 12px;font-size:12px;color:var(--td);flex-shrink:0;">
       ${hint}
     </div>`;
 }

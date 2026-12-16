@@ -75,7 +75,7 @@ document.addEventListener('input', e => {
     const pctEl = document.getElementById('vol-pct');
     if (pctEl) pctEl.textContent = e.target.value + '%';
     const icon = document.getElementById('vol-icon');
-    if (icon) icon.textContent = e.target.value == 0 ? '🔇' : e.target.value < 40 ? '🔉' : '🔊';
+    if (icon) icon.innerHTML = volIco(e.target.value / 100);
   }
 });
 

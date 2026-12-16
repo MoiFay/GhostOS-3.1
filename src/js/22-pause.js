@@ -29,7 +29,8 @@ function pauseGame() {
   if (overlay) overlay.style.display = 'flex';
   // Update ghost button
   const btn = document.getElementById('start-btn');
-  if (btn) btn.innerHTML = '▶ REPRENDRE';
+  if (btn) btn.innerHTML = ico('play') + ' REPRENDRE';
+  document.body.classList.add('paused');
 }
 
 function resumeGame() {
@@ -42,7 +43,8 @@ function resumeGame() {
   const overlay = document.getElementById('pause-overlay');
   if (overlay) overlay.style.display = 'none';
   const btn = document.getElementById('start-btn');
-  if (btn) btn.innerHTML = '⏸ GHOST';
+  if (btn) btn.innerHTML = ico('ghost') + ' GHOST ' + ico('pause');
+  document.body.classList.remove('paused');
   AUD.navigate();
 }
 

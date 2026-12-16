@@ -9,6 +9,8 @@ function trigGlitch(n=2){
 const notifHistory = []; // {title, msg, type, time}
 let unreadNotifs = 0;
 
+const NOTIF_MAX = 3;
+function dismissToast(d){ if(!d.isConnected||d.classList.contains('out'))return; d.classList.add('out'); setTimeout(()=>d.remove(),320); }
 function showNotif(title,msg,type='lic'){
   // Store in history
   const now = new Date();
@@ -23,11 +25,13 @@ function showNotif(title,msg,type='lic'){
     if (badge) { badge.style.display='flex'; badge.textContent = unreadNotifs > 9 ? '9+' : unreadNotifs; }
   }
   // Show toast
+  // Au plus NOTIF_MAX à l'écran : les plus anciennes partent dans l'historique
   const c=document.getElementById('notifs');const d=document.createElement('div');
   d.className=`notif ${type}`;d.innerHTML=`<div class="nt ${type}">${title}</div><div>${msg}</div>`;
-  c.appendChild(d);d.onclick=()=>d.remove();
-  setTimeout(()=>{d.style.cssText='opacity:0;transform:translateX(28px);transition:all .35s;';},4500);
-  setTimeout(()=>d.remove(),4900);
+  c.appendChild(d);d.onclick=()=>dismissToast(d);
+  const live=[...c.querySelectorAll('.notif:not(.out)')];
+  live.slice(0,Math.max(0,live.length-NOTIF_MAX)).forEach(dismissToast);
+  setTimeout(()=>dismissToast(d),type==='err'?7000:5000);
 }
 
 function toggleNotifHistory() {
@@ -49,7 +53,7 @@ function renderNotifHistory() {
   const list = document.getElementById('notif-hist-list');
   if (!list) return;
   if (notifHistory.length === 0) {
-    list.innerHTML = '<div style="padding:20px;text-align:center;color:#444;font-size:11px;">Aucune notification</div>';
+    list.innerHTML = '<div style="padding:20px;text-align:center;color:#444;font-size:13px;">Aucune notification</div>';
     return;
   }
   list.innerHTML = notifHistory.map(n => `

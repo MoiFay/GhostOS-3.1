@@ -70,14 +70,14 @@ function showLoginModal(pageId) {
   modal.style.cssText = 'position:fixed;inset:0;z-index:11500;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;';
   modal.innerHTML = `
     <div style="background:var(--s);border:1px solid var(--gd);border-radius:3px;width:340px;padding:20px;font-family:var(--font);">
-      <div style="font-size:11px;color:var(--g);letter-spacing:2px;margin-bottom:14px">🔐 AUTHENTIFICATION REQUISE</div>
-      <div style="font-size:10px;color:var(--td);margin-bottom:10px">Identifiants trouvés dans vos preuves</div>
-      <input id="login-user" placeholder="Identifiant" style="width:100%;background:#0a0a0a;border:1px solid var(--b);color:var(--t);font-family:var(--font);font-size:11px;padding:7px;margin-bottom:7px;border-radius:2px;box-sizing:border-box;">
-      <input id="login-pass" type="password" placeholder="Mot de passe" style="width:100%;background:#0a0a0a;border:1px solid var(--b);color:var(--t);font-family:var(--font);font-size:11px;padding:7px;margin-bottom:12px;border-radius:2px;box-sizing:border-box;">
-      <div id="login-err" style="color:var(--r);font-size:10px;margin-bottom:8px;display:none">❌ Identifiants incorrects</div>
+      <div style="font-size:13px;color:var(--g);letter-spacing:2px;margin-bottom:14px">🔐 AUTHENTIFICATION REQUISE</div>
+      <div style="font-size:12px;color:var(--td);margin-bottom:10px">Identifiants trouvés dans vos preuves</div>
+      <input id="login-user" placeholder="Identifiant" style="width:100%;background:#0a0a0a;border:1px solid var(--b);color:var(--t);font-family:var(--font);font-size:13px;padding:7px;margin-bottom:7px;border-radius:2px;box-sizing:border-box;">
+      <input id="login-pass" type="password" placeholder="Mot de passe" style="width:100%;background:#0a0a0a;border:1px solid var(--b);color:var(--t);font-family:var(--font);font-size:13px;padding:7px;margin-bottom:12px;border-radius:2px;box-sizing:border-box;">
+      <div id="login-err" style="color:var(--r);font-size:12px;margin-bottom:8px;display:none">❌ Identifiants incorrects</div>
       <div style="display:flex;gap:8px;">
-        <button onclick="attemptLogin('${pageId}')" style="flex:1;padding:8px;background:rgba(0,255,65,.08);border:1px solid var(--gd);color:var(--g);font-family:var(--font);font-size:11px;cursor:pointer;border-radius:2px;">[ CONNEXION ]</button>
-        <button onclick="document.getElementById('login-modal').remove()" style="padding:8px 12px;background:transparent;border:1px solid #333;color:#555;font-family:var(--font);font-size:11px;cursor:pointer;border-radius:2px;">✕</button>
+        <button onclick="attemptLogin('${pageId}')" style="flex:1;padding:8px;background:rgba(0,255,65,.08);border:1px solid var(--gd);color:var(--g);font-family:var(--font);font-size:13px;cursor:pointer;border-radius:2px;">[ CONNEXION ]</button>
+        <button onclick="document.getElementById('login-modal').remove()" style="padding:8px 12px;background:transparent;border:1px solid #333;color:#555;font-family:var(--font);font-size:13px;cursor:pointer;border-radius:2px;">✕</button>
       </div>
     </div>`;
   document.body.appendChild(modal);

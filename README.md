@@ -189,6 +189,8 @@ python3 -m http.server 8080
 - **Fichier unique à jouer** (`index.html`) — généré depuis les sources de `src/`
 - **Toutes les règles** (durées, coûts, seuils) sont réunies dans l'objet `CONFIG` (`src/js/01-config-clock.js`)
 - **Horloge de jeu unique** (`CLOCK`) — tous les minuteurs et échéances du gameplay en dépendent, la pause gèle tout
+- **Interface « console moderne »** — police JetBrains Mono, icônes SVG maison (sprite dans `src/body.html`, helper `ico()`), palette en variables CSS dans `src/style.css`
+- **Bureau** — fenêtres placées sans se recouvrir, accrochage aux bords (gauche / droite / haut = plein écran), double-clic sur la barre de titre pour agrandir
 - **Web Audio API** — génération sonore procédurale
 - **Canvas API** — animation matrix de fond
 - Fenêtres draggables/resizables natives en JS pur

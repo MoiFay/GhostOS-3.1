@@ -201,9 +201,9 @@ function buildDecodePuzzle(mission) {
     document.getElementById('mg-body').innerHTML = `
       <div class="mg-instr">Reconstituez le mot de passe chiffré en cliquant sur les caractères dans le bon ordre. Mot à trouver : <strong style="color:var(--cy)">${target.length} caractères</strong>.</div>
       <div class="mg-tbar"><div class="mg-tfill${timeLeft<20?' crit':timeLeft<35?' low':''}" id="mg-tf" style="width:${(timeLeft/60)*100}%"></div></div>
-      <div style="font-size:10px;color:var(--td);margin-bottom:6px;letter-spacing:2px">MOT DE PASSE CIBLE :</div>
+      <div style="font-size:12px;color:var(--td);margin-bottom:6px;letter-spacing:2px">MOT DE PASSE CIBLE :</div>
       <div class="dc-row" style="margin-bottom:14px">${target.split('').map((_,i)=>`<div class="dc-char ${selected[i]?'ok':''}">${selected[i]||'_'}</div>`).join('')}</div>
-      <div style="font-size:10px;color:var(--td);margin-bottom:6px;letter-spacing:2px">CARACTÈRES DISPONIBLES :</div>
+      <div style="font-size:12px;color:var(--td);margin-bottom:6px;letter-spacing:2px">CARACTÈRES DISPONIBLES :</div>
       <div class="dc-row">${pool.map((c,i)=>`<div class="dc-char${selected.includes(c)&&selected.indexOf(c)===pool.indexOf(c)?'':''}" id="dc_${i}" onclick="decodeClick('${c}',${i})">${c}</div>`).join('')}</div>
       <div id="dc-fb"></div>`;
   }

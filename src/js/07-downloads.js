@@ -34,7 +34,7 @@ function dlBtn(fileId) {
   const alreadyCollected = assignedEvId && G.evidence.find(e => e.id === assignedEvId);
   const resultId = 'dlr-' + fileId.replace(/\./g,'_');
   let hint = '';
-  if (alreadyCollected) hint = `<div style="font-size:9px;color:var(--gd);margin-top:3px">✓ Données déjà extraites</div>`;
+  if (alreadyCollected) hint = `<div style="font-size:11px;color:var(--gd);margin-top:3px">✓ Données déjà extraites</div>`;
   // All files look identical — no visual hint about content
   return `
     <div class="dl-btn ${done ? 'done' : ''}" onclick="${done ? '' : `downloadFile('${fileId}')`}" id="dlb-${fileId.replace(/\./g,'_')}">
@@ -44,7 +44,7 @@ function dlBtn(fileId) {
         <div class="dl-size">${f.name} — ${f.size}</div>
         ${hint}
       </span>
-      <span style="font-size:10px;color:inherit;flex-shrink:0">${done ? '✓ TÉLÉCHARGÉ' : '⬇ TÉLÉCHARGER'}</span>
+      <span style="font-size:12px;color:inherit;flex-shrink:0">${done ? '✓ TÉLÉCHARGÉ' : '⬇ TÉLÉCHARGER'}</span>
     </div>
     <div id="${resultId}" style="display:none;"></div>`;
 }

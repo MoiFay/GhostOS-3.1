@@ -56,11 +56,11 @@ function updatePurgeUI() {
   if (CLOCK.now() < G.purgeCooldown) {
     const rem = Math.ceil((G.purgeCooldown - CLOCK.now()) / 1000);
     w.className = 'cd';
-    cd.textContent = `(${rem}s)`;
+    cd.textContent = `${rem}s`;
     setTimeout(updatePurgeUI, 1000);
   } else {
     w.className = 'ready';
-    cd.textContent = '✓';
+    cd.textContent = 'PRÊT';
   }
 }
 
@@ -140,11 +140,11 @@ function updateAVW(){
   const l=document.getElementById('av-lbl');
   if(!w||!l)return;
   if(G.licActive){
-    w.className='ok';l.textContent='AV: ● ACTIF';
+    w.className='ok';l.textContent='AV ACTIF';
   } else if(G.licCount===0){
-    w.className='none';l.textContent='AV: AUCUNE LICENCE';
+    w.className='none';l.textContent='AUCUNE LICENCE';
   } else {
-    w.className='bad';l.textContent='AV: ⚠ LICENCE EXPIRÉE';
+    w.className='bad';l.textContent='LICENCE EXPIRÉE';
   }
 }
 function recalcTrackMult(){

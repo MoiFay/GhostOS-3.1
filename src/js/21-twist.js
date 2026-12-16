@@ -39,7 +39,7 @@ function startOmega(){
     w = document.createElement('div');
     w.id = 'omega-w';
     w.title = 'PROTOCOL_OMEGA — sp3ctr3.onion/advanced';
-    w.style.cssText = 'display:flex;align-items:center;gap:3px;padding:2px 8px;border-radius:2px;border:1px solid var(--r);color:var(--r);font-size:10px;cursor:pointer;white-space:nowrap;animation:avBlink 1s infinite;';
+    w.style.cssText = 'display:flex;align-items:center;gap:3px;padding:2px 8px;border-radius:2px;border:1px solid var(--r);color:var(--r);font-size:12px;cursor:pointer;white-space:nowrap;animation:avBlink 1s infinite;';
     w.onclick = () => nav('sp3_adv');
     document.getElementById('tb-right')?.prepend(w);
   }
@@ -66,7 +66,7 @@ function omegaBlockHtml(){
   if (G.omegaFound) return `<div class="ps"><div class="ev-already">Ω PROTOCOL_OMEGA — sécurisé. Soumettez le dossier.</div></div>`;
   if (G.omegaExpired) return `<div class="ps"><div class="ptx" style="color:var(--r)">Ω PROTOCOL_OMEGA — fichier effacé par THE CORPORATION.</div></div>`;
   if (G._omegaGrabbing) return `<div class="ps"><button class="ev-collect-btn" disabled style="opacity:.5;cursor:wait">[ ⏳ EXTRACTION DE PROTOCOL_OMEGA... ]</button></div>`;
-  return `<div class="ps" style="border-color:var(--r)"><div style="font-size:10px;color:var(--r);letter-spacing:2px;margin-bottom:6px">Ω FICHIER DÉTECTÉ — PROTOCOL_OMEGA.bin</div>
+  return `<div class="ps" style="border-color:var(--r)"><div style="font-size:12px;color:var(--r);letter-spacing:2px;margin-bottom:6px">Ω FICHIER DÉTECTÉ — PROTOCOL_OMEGA.bin</div>
     <div class="ptx" style="margin-bottom:8px">Preuve de la manipulation par l'IA de THE CORPORATION. Extraction longue, traçage élevé.</div>
     <button class="ev-collect-btn" onclick="grabOmega()">[ Ω EXTRAIRE PROTOCOL_OMEGA — +6% TRAÇAGE ]</button></div>`;
 }

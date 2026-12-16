@@ -86,7 +86,7 @@ function corpFakeCrash() {
   overlay.id = 'fake-crash';
   overlay.style.cssText = 'position:fixed;inset:0;background:#000011;z-index:99000;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--font);';
   overlay.innerHTML = `
-    <div style="font-size:11px;color:#4444ff;letter-spacing:2px;margin-bottom:20px">GHOST OS — KERNEL PANIC</div>
+    <div style="font-size:13px;color:#4444ff;letter-spacing:2px;margin-bottom:20px">GHOST OS — KERNEL PANIC</div>
     <div style="color:#fff;font-size:13px;line-height:2;text-align:left;max-width:500px;">
       <div>ERROR: 0xDEAD_B33F :: MEMORY_CORRUPTION</div>
       <div style="color:#888">Dumping kernel state...</div>

@@ -41,7 +41,7 @@ const AUD = (() => {
     const slider = document.getElementById('vol-slider');
     if (slider) slider.value = Math.round(vol * 100);
     const icon = document.getElementById('vol-icon');
-    if (icon) icon.textContent = vol === 0 ? '🔇' : vol < 0.4 ? '🔉' : '🔊';
+    if (icon) icon.innerHTML = volIco(vol);
   }
 
   // ---- UI CLICK ----
@@ -373,7 +373,7 @@ const AUD = (() => {
     vol = Math.max(0, Math.min(1, v));
     if (masterGain && ctx) masterGain.gain.setTargetAtTime(vol, ctx.currentTime, 0.01);
     const icon = document.getElementById('vol-icon');
-    if (icon) icon.textContent = vol === 0 ? '🔇' : vol < 0.4 ? '🔉' : '🔊';
+    if (icon) icon.innerHTML = volIco(vol);
   }
 
   function toggleMute() {

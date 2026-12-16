@@ -159,16 +159,16 @@ function renderLockedPage(pageId) {
     <div style="text-align:center;padding:30px 20px;">
       <div style="font-size:36px;margin-bottom:12px">🔐</div>
       <div style="font-size:16px;color:var(--r);font-weight:700;letter-spacing:2px;margin-bottom:8px">ACCÈS REFUSÉ</div>
-      <div style="font-size:12px;color:var(--td);margin-bottom:16px;line-height:1.7">
+      <div style="font-size:14px;color:var(--td);margin-bottom:16px;line-height:1.7">
         ${pageName}<br>
         Cette section est protégée par un chiffrement de niveau 5.<br>
         Un <span style="color:var(--y)">Crackeur</span> est requis pour y accéder.
       </div>
       <button onclick="buyCrackeurForPage('${pageId}')"
-        style="padding:10px 20px;background:rgba(255,221,0,.08);border:1px solid var(--y);color:var(--y);font-family:var(--font);font-size:12px;cursor:pointer;border-radius:2px;letter-spacing:2px;">
+        style="padding:10px 20px;background:rgba(255,221,0,.08);border:1px solid var(--y);color:var(--y);font-family:var(--font);font-size:14px;cursor:pointer;border-radius:2px;letter-spacing:2px;">
         [ 🔓 ACHETER CRACKEUR — 120 💰 ]
       </button>
-      <div style="font-size:10px;color:var(--td);margin-top:10px">Débloque cette page pour toute la partie.</div>
+      <div style="font-size:12px;color:var(--td);margin-top:10px">Débloque cette page pour toute la partie.</div>
     </div>`;
 }
 

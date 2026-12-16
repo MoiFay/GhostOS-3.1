@@ -72,7 +72,7 @@ function virusFakeUI() {
   fake.style.cssText = realPurge.style.cssText;
   fake.className = realPurge.className;
   fake.innerHTML = '🧹 PURGE <span style="color:var(--g)">✓</span>';
-  fake.style.cssText = 'display:flex;align-items:center;gap:3px;padding:2px 8px;border-radius:2px;border:1px solid var(--gd);font-size:10px;cursor:pointer;';
+  fake.style.cssText = 'display:flex;align-items:center;gap:3px;padding:2px 8px;border-radius:2px;border:1px solid var(--gd);font-size:12px;cursor:pointer;';
   fake.onclick = () => {
     // Trap! Increases tracking instead of reducing
     trigGlitch(3);

@@ -22,7 +22,7 @@ function launchIntrusionMG(evId, evDef) {
   if (mgBox && !mgBox.querySelector('.intrusion-banner')) {
     const banner = document.createElement('div');
     banner.className = 'intrusion-banner';
-    banner.style.cssText = 'background:rgba(255,0,0,.1);border-bottom:1px solid var(--rd);padding:8px 14px;font-size:11px;color:var(--r);';
+    banner.style.cssText = 'background:rgba(255,0,0,.1);border-bottom:1px solid var(--rd);padding:8px 14px;font-size:13px;color:var(--r);';
     banner.innerHTML = '⚠ <strong>INTRUSION DÉTECTÉE</strong> — Réussissez ou perdez une preuve de votre dossier !';
     mgBox.querySelector('.wh').insertAdjacentElement('afterend', banner);
   }

@@ -16,8 +16,8 @@ function censoredImg(label, w='100%', h='120px') {
   return `<div style="width:${w};height:${h};background:linear-gradient(135deg,#1a0a0a,#0d0505);border:1px solid #3a1010;border-radius:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;margin:6px 0;position:relative;overflow:hidden;">
     <div style="position:absolute;inset:0;backdrop-filter:blur(8px);background:rgba(0,0,0,.4);"></div>
     <div style="position:relative;font-size:22px;">🚫</div>
-    <div style="position:relative;font-size:9px;color:#884444;letter-spacing:2px;text-transform:uppercase;">${label}</div>
-    <div style="position:relative;font-size:9px;color:#442222;">[ CONTENU CENSURÉ — CLASSIFIÉ ]</div>
+    <div style="position:relative;font-size:11px;color:#884444;letter-spacing:2px;text-transform:uppercase;">${label}</div>
+    <div style="position:relative;font-size:11px;color:#442222;">[ CONTENU CENSURÉ — CLASSIFIÉ ]</div>
   </div>`;
 }
 
@@ -32,36 +32,36 @@ Object.assign(PAGES, {
     return `<div class="pt">🫀 0RG4N-M4RK3T — MARCHÉ D'ORGANES</div>
     <div class="pw">⚠ CONTENU EXTRÊMEMENT SENSIBLE — Traçage +4.5%</div>
     <div class="ps" style="border-color:rgba(255,0,0,.2)">
-      <div style="font-size:10px;color:var(--r);letter-spacing:1px;margin-bottom:8px">PLATEFORME CERTIFIÉE THE CORPORATION — V4.2</div>
+      <div style="font-size:12px;color:var(--r);letter-spacing:1px;margin-bottom:8px">PLATEFORME CERTIFIÉE THE CORPORATION — V4.2</div>
       <div class="ptx">Vente d'organes humains prélevés sur des personnes vivantes ou décédées.<br>
       Opérationnel depuis 2041. 847 "transactions" enregistrées.<br>
       Coordinateur : <span style="color:var(--r)">TWEKAAZ</span></div>
     </div>
     <div class="ps">
-      <div style="font-size:10px;color:var(--td);letter-spacing:1px;margin-bottom:8px">CATALOGUE — STOCK DISPONIBLE</div>
+      <div style="font-size:12px;color:var(--td);letter-spacing:1px;margin-bottom:8px">CATALOGUE — STOCK DISPONIBLE</div>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
         <div style="background:#0a0505;border:1px solid #2a1010;padding:10px;border-radius:2px;text-align:center;">
           ${censoredImg('REIN ×2','100%','80px')}
-          <div style="font-size:11px;color:var(--r);margin-top:4px">REIN</div>
-          <div style="font-size:10px;color:var(--td)">Stock: 14 unités</div>
-          <div style="font-size:10px;color:var(--y)">Prix: 85,000 €</div>
+          <div style="font-size:13px;color:var(--r);margin-top:4px">REIN</div>
+          <div style="font-size:12px;color:var(--td)">Stock: 14 unités</div>
+          <div style="font-size:12px;color:var(--y)">Prix: 85,000 €</div>
         </div>
         <div style="background:#0a0505;border:1px solid #2a1010;padding:10px;border-radius:2px;text-align:center;">
           ${censoredImg('FOIE','100%','80px')}
-          <div style="font-size:11px;color:var(--r);margin-top:4px">FOIE</div>
-          <div style="font-size:10px;color:var(--td)">Stock: 7 unités</div>
-          <div style="font-size:10px;color:var(--y)">Prix: 120,000 €</div>
+          <div style="font-size:13px;color:var(--r);margin-top:4px">FOIE</div>
+          <div style="font-size:12px;color:var(--td)">Stock: 7 unités</div>
+          <div style="font-size:12px;color:var(--y)">Prix: 120,000 €</div>
         </div>
         <div style="background:#0a0505;border:1px solid #2a1010;padding:10px;border-radius:2px;text-align:center;">
           ${censoredImg('CORNÉES','100%','80px')}
-          <div style="font-size:11px;color:var(--r);margin-top:4px">CORNÉES</div>
-          <div style="font-size:10px;color:var(--td)">Stock: 22 paires</div>
-          <div style="font-size:10px;color:var(--y)">Prix: 18,000 €</div>
+          <div style="font-size:13px;color:var(--r);margin-top:4px">CORNÉES</div>
+          <div style="font-size:12px;color:var(--td)">Stock: 22 paires</div>
+          <div style="font-size:12px;color:var(--y)">Prix: 18,000 €</div>
         </div>
       </div>
     </div>
     <div class="ps">
-      <div class="ptx" style="color:var(--td);font-size:11px">
+      <div class="ptx" style="color:var(--td);font-size:13px">
       Les "donneurs" sont recrutés de force via le réseau de traite humaine.<br>
       Prélèvements effectués dans des cliniques clandestines (Belgique, Roumanie, Moldavie).<br>
       <span style="color:var(--r)">Parmi les victimes documentées : ELIAS, AUREL et EMREE — reins prélevés de force en 2047.</span>
@@ -76,7 +76,7 @@ Object.assign(PAGES, {
     return `<div class="pt">⛓️ H-TR4D3 — RÉSEAU DE TRAITE HUMAINE</div>
     <div class="pw">⚠ PAGE ULTRA SENSIBLE — Traçage +5.5% — DOCUMENT JURIDIQUE CRITIQUE</div>
     <div class="ps" style="border-color:rgba(255,0,0,.25)">
-      <div style="font-size:10px;color:var(--r);letter-spacing:1px;margin-bottom:6px">RÉSEAU OPÉRATIONNEL DEPUIS 2039 — MAMADOUSTAR &amp; TWEKAAZ</div>
+      <div style="font-size:12px;color:var(--r);letter-spacing:1px;margin-bottom:6px">RÉSEAU OPÉRATIONNEL DEPUIS 2039 — MAMADOUSTAR &amp; TWEKAAZ</div>
       <div class="ptx">
       Filière de traite humaine opérant dans 14 pays d'Europe et d'Afrique.<br>
       Victimes : adultes et mineurs arrachés à leurs familles.<br>
@@ -86,20 +86,20 @@ Object.assign(PAGES, {
       </div>
     </div>
     <div class="ps">
-      <div style="font-size:10px;color:var(--td);letter-spacing:1px;margin-bottom:8px">ARCHIVES — LOTS TRAITÉS EN 2049 [CENSURÉ]</div>
+      <div style="font-size:12px;color:var(--td);letter-spacing:1px;margin-bottom:8px">ARCHIVES — LOTS TRAITÉS EN 2049 [CENSURÉ]</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
         <div style="background:#0a0505;border:1px solid #2a1010;padding:10px;border-radius:2px;">
           ${censoredImg('DOSSIERS VICTIMES — ADULTES','100%','90px')}
-          <div style="font-size:10px;color:var(--td);margin-top:4px">Lot A — 847 dossiers adultes<br>Origines : Moldavie, Roumanie, Albanie</div>
+          <div style="font-size:12px;color:var(--td);margin-top:4px">Lot A — 847 dossiers adultes<br>Origines : Moldavie, Roumanie, Albanie</div>
         </div>
         <div style="background:#0a0505;border:1px solid #2a1010;padding:10px;border-radius:2px;">
           ${censoredImg('DOSSIERS VICTIMES — MINEURS','100%','90px')}
-          <div style="font-size:10px;color:var(--td);margin-top:4px">Lot B — 312 dossiers mineurs<br><span style="color:var(--r)">Classifié niveau 5 — accès MAMADOUSTAR only</span></div>
+          <div style="font-size:12px;color:var(--td);margin-top:4px">Lot B — 312 dossiers mineurs<br><span style="color:var(--r)">Classifié niveau 5 — accès MAMADOUSTAR only</span></div>
         </div>
       </div>
     </div>
     <div class="ps">
-      <div class="ptx" style="color:var(--r);font-size:11px">
+      <div class="ptx" style="color:var(--r);font-size:13px">
       Les femmes d'ELIAS, AUREL et EMREE figurent dans ce registre.<br>
       Vendues en 2047 via cette plateforme. Leur trace se perd en Lot A-2047-FR-447.
       </div>
@@ -115,7 +115,7 @@ Object.assign(PAGES, {
     <div class="ps">
       <div class="ptx">
       EXTRAIT — VICTIMES DIRECTES DE LA CORPORATION<br><br>
-      <pre style="font-size:10px;color:var(--td);line-height:1.9">ID       | NOM     | PRÉJUDICE SUBI
+      <pre style="font-size:12px;color:var(--td);line-height:1.9">ID       | NOM     | PRÉJUDICE SUBI
 ---------|---------|--------------------------------------------------
 V-2047-01 | ELIAS   | Rein gauche prélevé de force (07/2047)
          |         | Épouse enlevée et vendue — LOT A-2047-FR-447
@@ -129,7 +129,7 @@ V-2047-03 | EMREE   | Rein droit prélevé (11/2047)
       </div>
     </div>
     <div class="ps" style="border-color:rgba(0,255,238,.15)">
-      <div style="font-size:10px;color:var(--cy);letter-spacing:1px;margin-bottom:6px">NOTE DE SPECTR3</div>
+      <div style="font-size:12px;color:var(--cy);letter-spacing:1px;margin-bottom:6px">NOTE DE SPECTR3</div>
       <div class="ptx" style="color:var(--t)">
       Ces trois hommes vous ont engagé. Ils ont tout perdu à cause de MAMADOUSTAR et TWEKAAZ.<br>
       Ils financent votre opération dans l'espoir que justice soit rendue.<br>
@@ -145,31 +145,31 @@ V-2047-03 | EMREE   | Rein droit prélevé (11/2047)
     return `<div class="pt">🔫 4RM5-C4T4LOG — ARMEMENT LOURD</div>
     <div class="pw">⚠ ZONE TRÈS SURVEILLÉE — Traçage +4.5%</div>
     <div class="ps">
-      <div style="font-size:10px;color:var(--td);letter-spacing:1px;margin-bottom:8px">CATALOGUE COMPLET — Q4 2049 — THE CORPORATION ARMORY</div>
+      <div style="font-size:12px;color:var(--td);letter-spacing:1px;margin-bottom:8px">CATALOGUE COMPLET — Q4 2049 — THE CORPORATION ARMORY</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
         <div style="background:#0a0a05;border:1px solid #1a2a10;padding:10px;border-radius:2px;">
           ${censoredImg('RPG-7 / LANCE-ROQUETTES','100%','80px')}
-          <div style="font-size:11px;color:var(--o);margin-top:4px;font-weight:700">Lance-roquettes RPG-7</div>
-          <div style="font-size:10px;color:var(--td)">Stock: 47 unités + 230 ogives<br>Acheteurs confirmés: 3 milices actives</div>
-          <div style="font-size:10px;color:var(--y)">Prix unitaire: 4,200 €</div>
+          <div style="font-size:13px;color:var(--o);margin-top:4px;font-weight:700">Lance-roquettes RPG-7</div>
+          <div style="font-size:12px;color:var(--td)">Stock: 47 unités + 230 ogives<br>Acheteurs confirmés: 3 milices actives</div>
+          <div style="font-size:12px;color:var(--y)">Prix unitaire: 4,200 €</div>
         </div>
         <div style="background:#0a0a05;border:1px solid #1a2a10;padding:10px;border-radius:2px;">
           ${censoredImg('MISSILES SOL-AIR','100%','80px')}
-          <div style="font-size:11px;color:var(--o);margin-top:4px;font-weight:700">Missiles sol-air MANPADS</div>
-          <div style="font-size:10px;color:var(--td)">Stock: 12 systèmes complets<br>Provenance: stocks militaires détournés</div>
-          <div style="font-size:10px;color:var(--y)">Prix unitaire: 38,000 €</div>
+          <div style="font-size:13px;color:var(--o);margin-top:4px;font-weight:700">Missiles sol-air MANPADS</div>
+          <div style="font-size:12px;color:var(--td)">Stock: 12 systèmes complets<br>Provenance: stocks militaires détournés</div>
+          <div style="font-size:12px;color:var(--y)">Prix unitaire: 38,000 €</div>
         </div>
         <div style="background:#0a0a05;border:1px solid #1a2a10;padding:10px;border-radius:2px;">
           ${censoredImg('EXPLOSIFS C-4','100%','80px')}
-          <div style="font-size:11px;color:var(--o);margin-top:4px;font-weight:700">Explosifs militaires C-4</div>
-          <div style="font-size:10px;color:var(--td)">Stock: 340 kg / lots de 10kg<br>Livraison dans 14 pays</div>
-          <div style="font-size:10px;color:var(--y)">Prix/kg: 1,800 €</div>
+          <div style="font-size:13px;color:var(--o);margin-top:4px;font-weight:700">Explosifs militaires C-4</div>
+          <div style="font-size:12px;color:var(--td)">Stock: 340 kg / lots de 10kg<br>Livraison dans 14 pays</div>
+          <div style="font-size:12px;color:var(--y)">Prix/kg: 1,800 €</div>
         </div>
         <div style="background:#0a0a05;border:1px solid #1a2a10;padding:10px;border-radius:2px;">
           ${censoredImg('MITRAILLEUSES LOURDES','100%','80px')}
-          <div style="font-size:11px;color:var(--o);margin-top:4px;font-weight:700">Mitrailleuses M240 + munitions</div>
-          <div style="font-size:10px;color:var(--td)">Stock: 28 unités + 84,000 cartouches</div>
-          <div style="font-size:10px;color:var(--y)">Prix unitaire: 9,500 €</div>
+          <div style="font-size:13px;color:var(--o);margin-top:4px;font-weight:700">Mitrailleuses M240 + munitions</div>
+          <div style="font-size:12px;color:var(--td)">Stock: 28 unités + 84,000 cartouches</div>
+          <div style="font-size:12px;color:var(--y)">Prix unitaire: 9,500 €</div>
         </div>
       </div>
       <div class="ptx">Fournisseur principal : <span style="color:var(--r)">WRAITH (A-004)</span><br>
@@ -182,7 +182,7 @@ V-2047-03 | EMREE   | Rein droit prélevé (11/2047)
   arms_buyers: { url:'4rm5-c4t4log.onion/buyers', render() {
     addT(4); return `<div class="pt">🌍 RÉSEAU ACHETEURS — ARMEMENT</div>
     <div class="ps"><div class="ptx">
-    <pre style="font-size:10px;color:var(--td);line-height:1.9">ID    | TYPE               | PAYS         | TOTAL ACHATS 2049
+    <pre style="font-size:12px;color:var(--td);line-height:1.9">ID    | TYPE               | PAYS         | TOTAL ACHATS 2049
 ------|--------------------|--------------|-----------------
 B-001 | Cartel [CENSURÉ]   | Mexique      | 1,240,000 €
 B-002 | Milice [CENSURÉ]   | Libye        | 890,000 €
@@ -197,7 +197,7 @@ B-005 | [CENSURÉ]          | Europe Est   | 3,400,000 €
   clients: { url:'sp3ctr3-cl13nts.onion', render() {
     addT(1.44); return `<div class="pt">👥 VOS CLIENTS — ELIAS, AUREL &amp; EMREE</div>
     <div class="ps" style="border-color:rgba(0,255,238,.2)">
-      <div style="font-size:10px;color:var(--cy);letter-spacing:1px;margin-bottom:8px">DOSSIER TRANSMIS PAR SPECTR3</div>
+      <div style="font-size:12px;color:var(--cy);letter-spacing:1px;margin-bottom:8px">DOSSIER TRANSMIS PAR SPECTR3</div>
       <div class="ptx">
       Ces trois hommes sont vos commanditaires. Ils financent cette opération.<br>
       En 2047, THE CORPORATION a méthodiquement détruit leurs vies.<br>
@@ -241,7 +241,7 @@ B-005 | [CENSURÉ]          | Europe Est   | 3,400,000 €
       </div>
     </div>
     <div class="ps" style="border-color:rgba(255,0,0,.2)">
-      <div style="font-size:10px;color:var(--r);letter-spacing:1px;margin-bottom:5px">MESSAGE D'ELIAS — ENREGISTRÉ PAR SPECTR3</div>
+      <div style="font-size:12px;color:var(--r);letter-spacing:1px;margin-bottom:5px">MESSAGE D'ELIAS — ENREGISTRÉ PAR SPECTR3</div>
       <div class="ptx" style="color:var(--t);font-style:italic">
       "Nous ne vous demandons pas de la pitié. Nous vous demandons des preuves.<br>
       MAMADOUSTAR et TWEKAAZ doivent répondre de ce qu'ils ont fait.<br>

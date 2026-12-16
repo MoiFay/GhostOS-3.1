@@ -45,7 +45,7 @@ function renderPage(id, isRefresh = false){
     const cnt = document.getElementById('br-cnt');
     const urlEl = document.getElementById('br-url');
     if (urlEl && PAGES[id]) urlEl.value = PAGES[id].url || id;
-    if (cnt) cnt.innerHTML = `<div style="text-align:center;padding:30px 20px;"><div style="font-size:36px;margin-bottom:12px">🔐</div><div style="font-size:15px;color:var(--g);font-weight:700;letter-spacing:2px;margin-bottom:8px">AUTHENTIFICATION REQUISE</div><div style="font-size:12px;color:var(--td);margin-bottom:16px;line-height:1.7">Cette page nécessite des identifiants.<br>Trouvez les credentials dans vos <span style="color:var(--y)">preuves collectées</span>.</div><button onclick="showLoginModal('${id}')" style="padding:10px 20px;background:rgba(0,255,65,.08);border:1px solid var(--gd);color:var(--g);font-family:var(--font);font-size:12px;cursor:pointer;border-radius:2px;letter-spacing:2px;">[ 🔐 SE CONNECTER ]</button></div>`;
+    if (cnt) cnt.innerHTML = `<div style="text-align:center;padding:30px 20px;"><div style="font-size:36px;margin-bottom:12px">🔐</div><div style="font-size:15px;color:var(--g);font-weight:700;letter-spacing:2px;margin-bottom:8px">AUTHENTIFICATION REQUISE</div><div style="font-size:14px;color:var(--td);margin-bottom:16px;line-height:1.7">Cette page nécessite des identifiants.<br>Trouvez les credentials dans vos <span style="color:var(--y)">preuves collectées</span>.</div><button onclick="showLoginModal('${id}')" style="padding:10px 20px;background:rgba(0,255,65,.08);border:1px solid var(--gd);color:var(--g);font-family:var(--font);font-size:14px;cursor:pointer;border-radius:2px;letter-spacing:2px;">[ 🔐 SE CONNECTER ]</button></div>`;
     return;
   }
   // Apply network tracking multiplier for this page
@@ -57,11 +57,11 @@ function renderPage(id, isRefresh = false){
     if (cnt) cnt.innerHTML = `<div style="text-align:center;padding:30px 20px;">
       <div style="font-size:36px;margin-bottom:12px">🚫</div>
       <div style="font-size:15px;color:var(--r);font-weight:700;letter-spacing:2px;margin-bottom:8px">RÉSEAU HORS-LIGNE</div>
-      <div style="font-size:12px;color:var(--td);margin-bottom:12px;line-height:1.7">
+      <div style="font-size:14px;color:var(--td);margin-bottom:12px;line-height:1.7">
         Ce réseau est temporairement inaccessible ce run.<br>
         Cherchez un <span style="color:var(--y)">lien miroir</span> dans le forum darknet pour y accéder.
       </div>
-      <div style="font-size:10px;color:#444">Réseau : ${offDomain.toUpperCase()}</div>
+      <div style="font-size:12px;color:#444">Réseau : ${offDomain.toUpperCase()}</div>
     </div>`;
     const urlEl = document.getElementById('br-url');
     if (urlEl && PAGES[id]) urlEl.value = PAGES[id].url || id;
@@ -78,7 +78,7 @@ function renderPage(id, isRefresh = false){
   const pg=PAGES[id]||PAGES['404'];
   const url=document.getElementById('br-url');if(url)url.value=pg.url||'ghost://unknown';
   const cnt=document.getElementById('br-cnt');if(!cnt)return;
-  cnt.innerHTML='<div style="color:var(--td);padding:18px;font-size:11px;text-align:center;">Connexion en cours...<br><span style="font-size:9px;opacity:.5">Chiffrement TOR actif...</span></div>';
+  cnt.innerHTML='<div style="color:var(--td);padding:18px;font-size:13px;text-align:center;">Connexion en cours...<br><span style="font-size:11px;opacity:.5">Chiffrement TOR actif...</span></div>';
   // Apply network mult to this page's tracking costs
   const _pageMult = G._curNetMult || 1.0;
   G._renderNetMult = _pageMult; // pages read this during their render
@@ -94,9 +94,9 @@ const DOMAIN_LABELS = {corp:'c0rp-1nt3rn4l.onion',offshore:'0ffsh0r3.onion',mark
 function mirrorLinksHtml(){
   const off = Object.entries(G.netStatus).filter(([d,s]) => s==='offline');
   if (!off.length) return '';
-  return `<div class="ps"><div style="font-size:10px;color:var(--td);letter-spacing:1px;margin-bottom:8px">🪞 MIROIRS — RÉSEAUX HORS-LIGNE</div>
+  return `<div class="ps"><div style="font-size:12px;color:var(--td);letter-spacing:1px;margin-bottom:8px">🪞 MIROIRS — RÉSEAUX HORS-LIGNE</div>
     ${off.map(([d]) => G.unlockedPages?.has('net_'+d)
-      ? `<div style="font-size:11px;color:var(--gd)">✓ Miroir actif : ${DOMAIN_LABELS[d]||d}</div>`
+      ? `<div style="font-size:13px;color:var(--gd)">✓ Miroir actif : ${DOMAIN_LABELS[d]||d}</div>`
       : `<span class="pl" onclick="useMirror('${d}')">🪞 Miroir de ${DOMAIN_LABELS[d]||d} — accès alternatif</span>`).join('')}</div>`;
 }
 function useMirror(domain){

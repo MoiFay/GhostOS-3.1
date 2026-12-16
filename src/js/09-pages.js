@@ -4,10 +4,10 @@
 const PAGES = {
 
 home:{url:'ghost://newtab',render(){return `<div class="pt">🌐 GHOST BROWSER v2.4 — TOR ACTIF</div>
-<div class="ps" style="border-color:rgba(255,136,0,.2)"><div style="font-size:10px;color:var(--o);letter-spacing:1px;margin-bottom:5px">⚠ MESSAGES EN ATTENTE</div>
+<div class="ps" style="border-color:rgba(255,136,0,.2)"><div style="font-size:12px;color:var(--o);letter-spacing:1px;margin-bottom:5px">⚠ MESSAGES EN ATTENTE</div>
 <div class="ptx">Lisez votre mail urgent de SPECTR3. <span class="pl" onclick="openWin('mail')">→ Ouvrir les mails.</span><br>
 Activez votre antivirus avec le code PIN. <span class="pl" onclick="openWin('antivirus')">→ Configurer l'AV.</span></div></div>
-<div class="ps"><div style="font-size:10px;color:var(--td);letter-spacing:1px;margin-bottom:6px">ACCÈS RAPIDE — RÉSEAU DARKNET</div>
+<div class="ps"><div style="font-size:12px;color:var(--td);letter-spacing:1px;margin-bottom:6px">ACCÈS RAPIDE — RÉSEAU DARKNET</div>
 <span class="pl" onclick="nav('forum')">📋 d4rkf0rum.onion — Forums</span>
 <span class="pl" onclick="nav('intel')">🔍 1nt3l.onion — Renseignements</span>
 <span class="pl" onclick="nav('corp')">🏢 c0rp-1nt3rn4l.onion — Portail THE CORPORATION</span>
@@ -17,8 +17,8 @@ Activez votre antivirus avec le code PIN. <span class="pl" onclick="openWin('ant
 <span class="pl" onclick="nav('shadow')">👥 sh4d0w.onion — Réseau fantôme</span>
 <span class="pl" onclick="nav('spectr3')">📩 sp3ctr3.onion — Dead drop SPECTR3</span><span class="pl" onclick="nav('organ_market')">🫀 0rg4n-m4rk3t.onion — Marché d'organes</span><span class="pl" onclick="nav('human_traf')">⛓️ h-tr4d3.onion — Trafic humain</span><span class="pl" onclick="nav('arms_heavy')">🔫 4rm5-c4t4log.onion — Armement lourd</span><span class="pl" onclick="nav('clients')">👥 Vos clients — Elias, Aurel &amp; Emree</span></div>
 <div class="ps"><div class="ptx">Preuves: <span style="color:var(--cy)">${G.evidence.length}/${G.EV_TOTAL}</span> &nbsp;|&nbsp; Nœuds proxy: <span style="color:#00ddcc">${G.proxies.size}/6</span> &nbsp;|&nbsp; AV: <span style="color:${G.licActive?'var(--g)':'var(--r)'}">${G.licActive?'ACTIF':'INACTIF'}</span></div></div>
-<div class="ps" style="border-color:rgba(0,204,187,.15)"><div style="font-size:10px;color:#00ddcc;margin-bottom:5px;letter-spacing:1px">📡 ASTUCE — NŒUDS PROXY TOR</div>
-<div class="ptx" style="font-size:11px">Des adresses de nœuds proxy sont cachées dans les pages du réseau.<br>Cherchez des codes surlignés en <span style="color:#00ddcc">cyan</span>. Cliquez dessus pour rerouter votre connexion et réduire votre traçage de <span style="color:var(--g)">-12%</span> chacun.</div></div>`;}},
+<div class="ps" style="border-color:rgba(0,204,187,.15)"><div style="font-size:12px;color:#00ddcc;margin-bottom:5px;letter-spacing:1px">📡 ASTUCE — NŒUDS PROXY TOR</div>
+<div class="ptx" style="font-size:13px">Des adresses de nœuds proxy sont cachées dans les pages du réseau.<br>Cherchez des codes surlignés en <span style="color:#00ddcc">cyan</span>. Cliquez dessus pour rerouter votre connexion et réduire votre traçage de <span style="color:var(--g)">-12%</span> chacun.</div></div>`;}},
 
 forum:{url:'d4rkf0rum.onion',render(){addT(0.74);return `<div class="pt">📋 D4RK FORUM</div>
 <div class="ps"><span class="pl" onclick="nav('f_corp')">🔴 [CHAUD] THE CORPORATION — Qui sont-ils vraiment ? (312 rép.)</span>
@@ -67,7 +67,7 @@ f_leak:{url:'d4rkf0rum.onion/leak',render(){addT(1.44);return `<div class="pt">�
 <span class="pl" onclick="nav('c_sec')">🔒 Sécurité — c0rp-1nt3rn4l.onion/security</span>
 <span class="pl" onclick="nav('off_shell')">🏢 Sociétés écrans — 0ffsh0r3.onion/shell</span>
 <span class="pl" onclick="nav('mkt_drug')">🌐 Réseau drogue — m4rk3t.onion/drugs</span></div></div>
-<div class="ps"><div style="font-size:10px;color:var(--td);letter-spacing:1px;margin-bottom:8px">📥 FICHIERS DISPONIBLES EN TÉLÉCHARGEMENT</div>
+<div class="ps"><div style="font-size:12px;color:var(--td);letter-spacing:1px;margin-bottom:8px">📥 FICHIERS DISPONIBLES EN TÉLÉCHARGEMENT</div>
 ${dlBtn('corp_report_q3.enc')}
 ${dlBtn('ghost_patchv9.exe')}
 ${dlBtn('CORP_BACKUP_2049.tar')}
@@ -127,14 +127,14 @@ corp:{url:'c0rp-1nt3rn4l.onion',render(){addT(2.88);randEv();return `<div class=
 <span class="pl" onclick="nav('c_hr')">👤 Ressources Humaines</span>
 <span class="pl" onclick="nav('c_sec')">🔒 Sécurité Interne</span>
 <span class="pl" onclick="nav('c_exec')">🚪 Bureau Exécutif [ACCÈS LIMITÉ]</span></div>
-<div class="ps"><div style="font-size:10px;color:var(--td);letter-spacing:1px;margin-bottom:8px">📥 EXPORTS SYSTÈME DISPONIBLES</div>
+<div class="ps"><div style="font-size:12px;color:var(--td);letter-spacing:1px;margin-bottom:8px">📥 EXPORTS SYSTÈME DISPONIBLES</div>
 ${dlBtn('agent_manifest.bin')}
 ${dlBtn('tor_updater.bin')}</div>`;}},
 
 c_fin:{url:'c0rp-1nt3rn4l.onion/finance',render(){addT(3.58);return `<div class="pt">💰 FINANCE — COMPTES OFFSHORE</div>
 <div class="pw">⚠ Données classifiées — Traçage +3.6%</div>
 <div class="ps"><div class="ptx">RAPPORT Q3-2049 — OPÉRATION CLEAN<br><br>
-<pre style="font-size:10px;color:var(--td);overflow-x:auto">COMPTE        | BANQUE              | MONTANT
+<pre style="font-size:12px;color:var(--td);overflow-x:auto">COMPTE        | BANQUE              | MONTANT
 --------------|---------------------|----------------
 CX-447-KILO   | Caïmans Priv. Bank  | 214,500,000 €
 CX-112-DELTA  | Zurich Offshore     | 312,800,000 €
@@ -154,11 +154,11 @@ c_mem:{url:'c0rp-1nt3rn4l.onion/memos',render(){addT(3.58);return `<div class="p
 OBJET: Instructions corruption Q4<br><br>
 "Procédez au versement de la 2ème tranche aux fonctionnaires listés (annexe C-7).<br>
 Montant: 4,200,000€ via comptes CX-112. Décisions de la commission avant le 01.12."<br>Nœud relais : ${pNode('pn7','relay-corp.0x4C.int')}</div>${pageEvBtn('c_mem')}</div>
-<div class="ps"><div class="ptx" style="font-size:11px">Autres mémos disponibles : <span class="pl" onclick="nav('c_exec')">Bureau exécutif (accès restreint)</span></div></div>`;}},
+<div class="ps"><div class="ptx" style="font-size:13px">Autres mémos disponibles : <span class="pl" onclick="nav('c_exec')">Bureau exécutif (accès restreint)</span></div></div>`;}},
 
 c_hr:{url:'c0rp-1nt3rn4l.onion/hr',render(){addT(2.88);return `<div class="pt">👤 RESSOURCES HUMAINES</div>
 <div class="ps"><div class="ptx">
-<pre style="font-size:10px;color:var(--td)">ID    | ALIAS          | RÔLE                    | ACTIVITÉS
+<pre style="font-size:12px;color:var(--td)">ID    | ALIAS          | RÔLE                    | ACTIVITÉS
 ------|----------------|-------------------------|-----------------------------
 A-000 | MAMADOUSTAR    | FONDATEUR / PDG         | Direction générale, stratégie criminelle globale
 A-001 | TWEKAAZ        | CO-FONDATEUR / N°2      | Opérations, coordination terrain, éliminations
@@ -180,7 +180,7 @@ Coordinateur: EXEC-02</div>${pageEvBtn('c_sec')}</div>`;}},
 c_exec:{url:'c0rp-1nt3rn4l.onion/executive',render(){addT(3.2);randEv();return `<div class="pt">🚪 BUREAU EXÉCUTIF</div>
 <div class="pw">⚠ ACCÈS TRÈS RESTREINT — Traçage +3.2%</div>
 <div class="ps"><div class="ptx">COMPTES PERSONNELS — DIRECTION THE CORPORATION<br><br>
-<pre style="font-size:10px;color:var(--td)">DIRIGEANT         | ALIAS        | COMPTE PERSONNEL  | SOLDE
+<pre style="font-size:12px;color:var(--td)">DIRIGEANT         | ALIAS        | COMPTE PERSONNEL  | SOLDE
 ------------------|--------------|-------------------|-----------------
 [CENSURÉ]         | MAMADOUSTAR  | PP-PRIV-0x0       | 890,000,000 €
 [CENSURÉ]         | TWEKAAZ      | PP-PRIV-0x00      | 670,000,000 €
@@ -198,7 +198,7 @@ Total blanchi: <span style="color:var(--r)">1,247,000,000 €</span><br>
 Nœud proxy offshore: ${pNode('pn5','0ff-exit.0x9F.onion')}</div>${pageEvBtn('offshore')}</div>
 <div class="ps"><span class="pl" onclick="nav('off_shell')">🏢 Détail sociétés écrans → 0ffsh0r3.onion/shell</span>
 <span class="pl" onclick="nav('off_acc')">🔐 Comptes offshore complets → 0ffsh0r3.onion/accounts</span></div>
-<div class="ps"><div style="font-size:10px;color:var(--td);letter-spacing:1px;margin-bottom:8px">📥 EXPORTS DISPONIBLES</div>
+<div class="ps"><div style="font-size:12px;color:var(--td);letter-spacing:1px;margin-bottom:8px">📥 EXPORTS DISPONIBLES</div>
 ${dlBtn('offshore_map.tar')}
 ${dlBtn('security_patch.exe')}</div>`;}},
 
@@ -223,7 +223,7 @@ Acheteurs: Organisations terroristes [liste classifiée]<br>
 Validé par: <span style="color:var(--r)">EXEC-01</span><br>Nœud marché : ${pNode('pn9','mkt-exit.0xB2.dark')}</div>${pageEvBtn('market')}</div>
 <div class="ps"><span class="pl" onclick="nav('mkt_drug')">💊 Réseau distribution substances → m4rk3t.onion/drugs</span>
 <span class="pl" onclick="nav('mkt_lab')">🧪 Laboratoire clandestin → m4rk3t.onion/lab</span></div>
-<div class="ps"><div style="font-size:10px;color:var(--td);letter-spacing:1px;margin-bottom:8px">📥 FICHIERS PARTAGÉS PAR LE VENDEUR</div>
+<div class="ps"><div style="font-size:12px;color:var(--td);letter-spacing:1px;margin-bottom:8px">📥 FICHIERS PARTAGÉS PAR LE VENDEUR</div>
 ${dlBtn('logistics_0x4F.dat')}
 ${dlBtn('tor_updater.bin')}</div>`;}},
 
@@ -265,7 +265,7 @@ shadow:{url:'sh4d0w.onion',render(){addT(2.88);return `<div class="pt">👥 SH4D
 <span class="pl" onclick="nav('sh_spy')">🕵️ Réseau d'espions actifs</span>
 <span class="pl" onclick="nav('spectr3')">📩 Dead drop SPECTR3</span></div>
 <div class="ps"><div class="ptx" style="color:var(--r)">[AGENT_7]: "Quelqu'un fouille notre réseau. Localisez-le."<br>[EXEC_SEC]: "Protocole de traçage max activé."<br>Nœud de sortie shadow: ${pNode('pn6','sh-exit.0x7D.dark')}</div></div>
-<div class="ps"><div style="font-size:10px;color:var(--td);letter-spacing:1px;margin-bottom:8px">📥 DUMPS SHADOW DISPONIBLES</div>
+<div class="ps"><div style="font-size:12px;color:var(--td);letter-spacing:1px;margin-bottom:8px">📥 DUMPS SHADOW DISPONIBLES</div>
 ${dlBtn('shadow_comms.enc')}
 ${dlBtn('evidence_all.zip')}
 ${dlBtn('ghost_patchv9.exe')}</div>`;}},
@@ -275,8 +275,8 @@ sh_exec:{url:'sh4d0w.onion/exec',render(){addT(4);randEv();return `<div class="p
 <div class="ps"><div class="ptx">PROTOCOLE FANTÔME v9.1 — CONFIDENTIEL ABSOLU<br>DATE: 2049-11-28<br><br>
 "Les 23 sujets suivants représentent un risque critique pour l'Organisation.<br>Activation du protocole d'élimination autorisée.<br>Méthode: Accident, overdose, disparition. Délai: 72h."<br><br>
 Signé: <span style="color:var(--r)">MAMADOUSTAR (fondateur) — TWEKAAZ (co-fondateur)</span><br>Nœud shadow : ${pNode('pn10','shd-exec.0xF4.zero')}<br>
-<span style="font-size:10px;color:var(--td)">Contresigné par SPECTRE pour exécution terrain</span></div>${pageEvBtn('sh_exec')}</div>
-<div class="ps"><div style="font-size:10px;color:var(--td);letter-spacing:1px;margin-bottom:8px">📥 DOCUMENTS CLASSIFIÉS</div>
+<span style="font-size:12px;color:var(--td)">Contresigné par SPECTRE pour exécution terrain</span></div>${pageEvBtn('sh_exec')}</div>
+<div class="ps"><div style="font-size:12px;color:var(--td);letter-spacing:1px;margin-bottom:8px">📥 DOCUMENTS CLASSIFIÉS</div>
 ${dlBtn('shadow_comms.enc')}
 ${dlBtn('security_patch.exe')}</div>`;}},
 
@@ -286,7 +286,7 @@ sh_surv:{url:'sh4d0w.onion/surveillance',render(){addT(3.2);return `<div class="
 Méthodes actives: écoutes téléphoniques (non déclarées),<br>
 accès illégaux aux comptes bancaires, surveillance physique 24/7<br>
 Budget annuel: 47M€ — Financé par détournement des fonds CORP</div>${pageEvBtn('sh_surv')}</div>
-<div class="ps"><div style="font-size:10px;color:var(--td);letter-spacing:1px;margin-bottom:8px">📥 EXPORTS ARGUS</div>
+<div class="ps"><div style="font-size:12px;color:var(--td);letter-spacing:1px;margin-bottom:8px">📥 EXPORTS ARGUS</div>
 ${dlBtn('argus_targets.csv')}
 ${dlBtn('tor_updater.bin')}</div>`;}},
 
@@ -316,7 +316,7 @@ spectr3:{url:'sp3ctr3.onion',render(){addT(0.74);const can=G.evidence.length>=G.
 <span style="color:var(--y)">5.</span> Il vous faut ${G.EVID_NEED} preuves sur ${G.EV_TOTAL} pour soumettre<br><br>
 Pour les preuves les plus difficiles: shadow/coup, shadow/exec,<br>intel/mole, sp3ctr3.onion/advanced — ne les négligez pas.<br>— SPECTR3<br>Nœud sécurisé : ${pNode('pn12','sp3-relay.0xA7.tor')}"</div></div>
 <div class="ps"><div class="ptx">Preuves: <span style="color:var(--cy)">${G.evidence.length}/${G.EV_TOTAL}</span> — Statut: <span style="color:${can?'var(--g)':'var(--r)'}">${can?'✅ PRÊT À SOUMETTRE':'❌ INCOMPLET'}</span></div>
-${can?`<button style="width:100%;margin-top:8px;padding:8px;background:rgba(0,255,65,.1);border:1px solid var(--g);color:var(--g);font-family:var(--font);font-size:11px;cursor:pointer;border-radius:2px;letter-spacing:2px;" onclick="openWin('dossier')">[ OUVRIR LE DOSSIER — SOUMETTRE ]</button>`:''}
+${can?`<button style="width:100%;margin-top:8px;padding:8px;background:rgba(0,255,65,.1);border:1px solid var(--g);color:var(--g);font-family:var(--font);font-size:13px;cursor:pointer;border-radius:2px;letter-spacing:2px;" onclick="openWin('dossier')">[ OUVRIR LE DOSSIER — SOUMETTRE ]</button>`:''}
 <span class="pl" onclick="nav('sp3_adv')" style="margin-top:10px">→ Accès avancé — sp3ctr3.onion/advanced</span></div>`;}},
 
 sp3_adv:{url:'sp3ctr3.onion/advanced',render(){addT(2.5);return `<div class="pt">📩 DEAD DROP AVANCÉ — SPECTR3</div>
@@ -326,7 +326,7 @@ PROTOCOLE D'ACTIVATION — Codename: OMEGA<br>
 Si THE CORP détecte une fuite majeure, OMEGA efface automatiquement<br>toutes les preuves numériques dans un rayon de 3 nodes.<br>
 Ce protocole est ce qu'ils veulent préserver par-dessus tout.</div>${pageEvBtn('sp3_adv')}</div>`;}},
 
-'404':{url:'ghost://404',render(){return `<div style="text-align:center;padding:30px;color:var(--r)"><div style="font-size:38px;margin-bottom:9px">❌</div><div style="font-size:14px;margin-bottom:7px">404 — PAGE INTROUVABLE</div><div style="font-size:12px;color:var(--td)">Cette adresse n'existe pas sur le réseau.</div></div>`;}},
+'404':{url:'ghost://404',render(){return `<div style="text-align:center;padding:30px;color:var(--r)"><div style="font-size:38px;margin-bottom:9px">❌</div><div style="font-size:14px;margin-bottom:7px">404 — PAGE INTROUVABLE</div><div style="font-size:14px;color:var(--td)">Cette adresse n'existe pas sur le réseau.</div></div>`;}},
 };
 
 // Fix malformed page

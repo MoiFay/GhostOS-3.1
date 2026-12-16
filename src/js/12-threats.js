@@ -33,15 +33,15 @@ function updateCloakWidget() {
   w.style.display = 'flex';
   if (G.cloakActive) {
     const rem = Math.max(0, Math.ceil((G.cloakExpiry - CLOCK.now()) / 1000));
-    w.style.cssText += ';border-color:var(--cy);color:var(--cy);background:rgba(0,255,238,.12);animation:avBlink .5s infinite;';
-    l.textContent = 'ACTIF ' + rem + 's';
+    w.className = 'active';
+    l.textContent = 'FURTIF ' + rem + 's';
   } else if (CLOCK.now() < G.cloakCooldown) {
     const rem = Math.ceil((G.cloakCooldown - CLOCK.now()) / 1000);
-    w.style.cssText = 'display:flex;align-items:center;gap:3px;padding:2px 8px;border-radius:2px;border:1px solid #333;font-size:10px;cursor:not-allowed;white-space:nowrap;color:#555;background:transparent;';
-    l.textContent = 'CD ' + rem + 's';
+    w.className = 'cd';
+    l.textContent = 'CLOAK ' + rem + 's';
   } else {
-    w.style.cssText = 'display:flex;align-items:center;gap:3px;padding:2px 8px;border-radius:2px;border:1px solid rgba(0,255,238,.35);font-size:10px;cursor:pointer;white-space:nowrap;color:#00ddcc;background:rgba(0,255,238,.04);transition:all .3s;';
-    l.textContent = 'PRÊT';
+    w.className = 'ready';
+    l.textContent = 'CLOAK PRÊT';
   }
 }
 
@@ -64,8 +64,12 @@ function addC(n){G.coins+=n;updateCoins();}
 function updateCoins(){document.getElementById('coins-disp').textContent=G.coins;const sb=document.getElementById('sbal');if(sb)sb.textContent=G.coins;}
 function updateTrackUI(){
   const bar=document.getElementById('track-bar');const pct=document.getElementById('track-pct');
-  if(bar){bar.style.width=G.tracking+'%';if(G.tracking>75)bar.style.background='var(--r)';else if(G.tracking>50)bar.style.background='linear-gradient(90deg,#aa0000,#ff6600)';else bar.style.background='linear-gradient(90deg,#660000,var(--r))';}
+  if(bar)bar.style.width=G.tracking+'%';
   if(pct)pct.textContent=Math.round(G.tracking)+'%';
+  // Plus le traçage monte, plus l'écran le fait sentir
+  document.getElementById('track-w')?.classList.toggle('hot',G.tracking>=75);
+  const vg=document.getElementById('danger-vignette');
+  if(vg)vg.style.opacity=G.tracking<50?0:Math.min(1,(G.tracking-50)/45);
 }
 
 function trigVirus(){

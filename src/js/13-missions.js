@@ -158,7 +158,7 @@ function showMissionModal() {
     </div>
     <div class="m-btns">
       <button class="m-accept" onclick="closeMissionModal();if(G.activeMission)launchMinigame(G.activeMission)">[ ▶ LANCER LE HACK ]</button>
-      <button class="m-skip" style="font-size:10px;padding:9px 10px;" onclick="closeMissionModal()">Fermer</button>
+      <button class="m-skip" style="font-size:12px;padding:9px 10px;" onclick="closeMissionModal()">Fermer</button>
     </div>`;
   modal.classList.add('on');
   // Live countdown in modal
@@ -192,7 +192,7 @@ function updateMissionWidget() {
   const rs  = Math.floor((rem % 60000) / 1000);
   const timeStr = `${rm}:${String(rs).padStart(2,'0')}`;
   if (rem < 60000) w.classList.add('urgent'); else w.classList.remove('urgent');
-  l.innerHTML = `▶ LANCER HACK — ${m.client.name} <span style="font-size:9px;opacity:.8">(${timeStr})</span>`;
+  l.innerHTML = `MISSION · ${m.client.name} — lancer le hack <b style="margin-left:6px">${timeStr}</b>`;
   w.onclick = () => { const cur = G.activeMission; if (cur) launchMinigame(cur); else showMissionModal(); };
 }
 
